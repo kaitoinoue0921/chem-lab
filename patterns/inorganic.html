@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="canonical" href="https://kaitoinoue0921.github.io/chem-lab/patterns/inorganic.html">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>高校化学 パターン図鑑 無機化学</title>
+<meta name="claude:search" content="高校化学の「無機化学」を、問題文の合図から7つのパターンに分けた図鑑。沈殿からイオンを決める、陽イオンの系統分離、過剰に加えると溶ける沈殿、発生した気体を当てる、気体の製法の反応式を書く、工業的製法の量の計算、金属の単体を決める。">
+<style>
+:root{--serif-ja:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;--serif-en:"Baskerville","Times New Roman","Georgia",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--top:64px;--rail:258px;
+color-scheme:dark;--bg:#09090a;--surface:#121213;--raised:#19191c;--line:#303032;--ink:#f4f2ed;--sub:#c8c6c2;--mute:#a6a4a0;--gold:#c2aa86;--figbg:#0e0e12;
+--red:#ec8a80;--blue:#8fbbe3;--grn:#7fd1a4;--amb:#e6b06a;--rs:#2a1b1b;--bs:#16212d;--hl:#4a4224;--soft:#161618;--card:#121213}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--surface:#ffffff;--raised:#efece5;--line:#d9d5cc;--ink:#17161a;--sub:#45434a;--mute:#6c6a70;--gold:#8a6d3b;--figbg:#fbfaf7;
+--red:#b4261e;--blue:#1d5a94;--grn:#1e7a4f;--amb:#9a5a00;--rs:#fbecea;--bs:#e8f0f8;--hl:#fff0a6;--soft:#f6f4ef;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);letter-spacing:.015em;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.4}
+sub,sup{font-size:.7em;line-height:0}
+i.v{font-family:var(--serif-en);font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* top */
+header.top{height:var(--top);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;font:600 16px var(--serif-en);letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.logo{width:29px;height:29px;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif-en);border-radius:2px}
+.brand small{font:500 10px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.tbtn{min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--sub);padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--mute);color:var(--ink)}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#menu{display:none}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+#q{min-height:40px;width:min(36vw,240px);background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 12px;font-size:16px}
+/* layout */
+.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.side{position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px}
+.side .grp{font:700 10px var(--sans);color:var(--mute);letter-spacing:.15em;margin:20px 10px 6px}
+.side a{display:flex;gap:12px;align-items:baseline;font-size:13px;line-height:1.5;padding:10px;color:var(--sub);border-radius:6px;text-decoration:none}
+.side a:hover,.side a.cur{background:var(--raised);color:var(--ink)}
+.side a.cur{box-shadow:inset 2px 0 var(--ink)}
+.side a.done .num::after{content:" ✓";color:var(--grn)}
+.side a small{display:block;color:var(--mute);font-size:11px}
+.num{font:11px var(--mono);color:var(--mute);flex:none}
+.overlay{display:none}
+.main{min-width:0;max-width:1160px;padding:48px clamp(20px,4.5vw,64px) 90px}
+/* hero */
+.crumbs{display:flex;gap:9px;font-size:12px;color:var(--mute);margin-bottom:22px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.hero{border-bottom:1px solid var(--line);padding:6px 0 30px}
+.hero h1{font:400 clamp(52px,7vw,90px)/.98 var(--serif-en);letter-spacing:-.05em}
+.hero .jp{font:600 22px/1.5 var(--serif-ja);letter-spacing:.08em;margin:20px 0 10px}
+.hero p{font-size:14px;color:var(--sub);max-width:640px;margin:0}
+.stats{display:flex;gap:24px;margin:20px 0 0;color:var(--mute);font-size:12px}
+.stats b{color:var(--ink);font:600 20px var(--mono);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin:38px 0 12px}
+.group-head h2{font:600 22px/1.5 var(--serif-ja);letter-spacing:.045em}
+.group-head span{font:11px var(--mono);color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s,background .15s}
+.tile:hover{border-color:var(--mute);background:var(--raised)}
+.tile svg{display:block;width:100%;height:auto;margin:8px 0 10px}
+.tile .card-top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.tile.done .card-top span:last-child{color:var(--grn)}
+.tile b{font:600 17px/1.5 var(--serif-ja);letter-spacing:.04em}
+.tile small{font-size:12px;color:var(--sub);margin-top:4px}
+.finder{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:6px 18px}
+.cuelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.cuelist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px}
+.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.cuelist q{flex:1;color:var(--sub)}
+.cuelist q::before,.cuelist q::after{content:""}
+.cuelist a{flex:none;font:12px var(--mono);color:var(--gold);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cuelist a:hover{text-decoration:underline}
+.cnt{margin:10px 0 0;font-size:13px;color:var(--mute)}.cnt:empty{margin:0}
+/* sections */
+.sechead{margin:44px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sechead h2{font:600 clamp(26px,4vw,40px)/1.45 var(--serif-ja);letter-spacing:.045em}
+.sechead p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:5px;margin:14px 0;padding:26px 28px;scroll-margin-top:80px}
+.sh{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sh .n{flex:none;font:12px var(--mono);color:var(--mute);padding-top:9px}
+.sh>div{flex:1}
+.sh h3{font:600 24px/1.55 var(--serif-ja);letter-spacing:.025em}
+.cue{margin:6px 0 0;color:var(--sub);font-size:14px}
+.gist{margin:10px 0 0;border-left:2px solid var(--ink);padding:2px 0 2px 13px;font:600 17px/1.8 var(--serif-ja)}
+.gist b{font-weight:600}
+.gist::before{content:"合言葉";display:block;font:700 10px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.got{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);min-height:40px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 11px}
+.got input{width:18px;height:18px;accent-color:var(--grn)}
+.got:has(input:checked){color:var(--grn);border-color:var(--grn)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+.dg{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:8px;background:var(--figbg)}
+.dg figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:8px}
+svg.d{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+svg .r{fill:var(--red)}svg .b{fill:var(--blue)}svg .m{fill:var(--mute)}svg .g{fill:var(--grn)}svg .a{fill:var(--amb)}
+svg .big{font-size:16px;font-weight:700}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+svg .aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
+svg .cr{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .cb{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .ck{stroke:var(--ink);stroke-width:2.6;fill:none}
+svg .arR{stroke:var(--red);stroke-width:2.2;fill:none;marker-end:url(#mR)}
+svg .arB{stroke:var(--blue);stroke-width:2.2;fill:none;marker-end:url(#mB)}
+svg .arK{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#mK)}
+svg .fr{fill:var(--rs);stroke:var(--red);stroke-width:1.5}
+svg .fb{fill:var(--bs);stroke:var(--blue);stroke-width:1.5}
+svg .fh{fill:var(--hl);stroke:none}
+svg .fk{fill:var(--raised);stroke:var(--line);stroke-width:1.4}
+svg .band-p{fill:color-mix(in srgb,#d6338a 20%,transparent)}
+svg .band-o{fill:color-mix(in srgb,var(--amb) 24%,transparent)}
+.txt h4{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--ink)}
+.txt h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.txt h4:not(:first-child){margin-top:20px}
+.pt{padding-left:1.4em;margin:0;font:15px/1.95 var(--serif-ja);letter-spacing:.02em}
+.pt li{margin:3px 0}
+.pt b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:600 16px/1.8 var(--serif-ja)}
+.eq small{display:block;color:var(--mute);font:400 12px/1.7 var(--sans);margin-top:4px}
+.why{margin:0;font:15px/2 var(--serif-ja);letter-spacing:.03em;color:var(--ink)}
+.trap{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--mute);font-size:13px;line-height:1.85;color:var(--sub)}
+.trap::before{content:"ひっかけ注意";display:block;font:700 12px var(--sans);letter-spacing:.06em;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+th{background:var(--raised);font-weight:700}
+td:last-child,th:last-child{border-right:0}
+.ex{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ex h4{display:flex;align-items:baseline;gap:9px;margin:14px 0 6px;font:700 12px var(--sans);letter-spacing:.06em}
+.ex h4:first-child{margin-top:0}
+.ex h4::before{content:"";width:14px;height:1px;background:var(--gold);align-self:center}
+.pr{background:var(--raised);border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.pr>summary{display:flex;gap:12px;align-items:baseline;padding:11px 14px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.75;list-style:none}
+.pr>summary::-webkit-details-marker{display:none}
+.pr>summary::after{content:"答え";margin-left:auto;flex:none;font:11px var(--mono);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.pr[open]>summary::after{content:"閉じる"}
+.pr .k{flex:none;font:11px var(--mono);color:var(--mute)}
+.ans{padding:4px 16px 12px;border-top:1px solid var(--line);font:14px/1.95 var(--serif-ja)}
+.ans p{margin:.5em 0}
+.res{background:var(--hl);color:var(--ink);padding:0 6px;border-radius:3px;font-weight:700;white-space:nowrap}
+.hide{display:none!important}
+.lead{font-size:14px;color:var(--sub);max-width:680px;margin:10px 0 0}
+.chipkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12px;color:var(--mute)}
+.chipkey span{display:inline-flex;align-items:center;gap:6px}
+.roots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.root{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px 18px 14px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.root .rh{display:flex;align-items:baseline;gap:12px}
+.root .L{font:400 40px/1 var(--serif-en);color:var(--gold)}
+.root h3{font:600 18px/1.5 var(--serif-ja);letter-spacing:.03em}
+.root .rg{margin:10px 0;border-left:2px solid var(--ink);padding:2px 0 2px 12px;font:600 15px/1.8 var(--serif-ja)}
+.root svg{margin:4px 0 8px;background:var(--figbg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.root p{margin:0;font:14px/1.95 var(--serif-ja);color:var(--ink)}
+.root .ru{margin-top:auto;padding-top:10px;font:12px var(--sans);color:var(--mute)}
+.ru a,.uses a{font:12px var(--mono);color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:4px;display:inline-block;min-height:24px}
+.uses{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.scene{margin:0 0 22px;padding:14px 16px 12px}
+.scene .kick{margin:0 0 10px;font:700 11px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px}
+.st{position:relative;text-align:center}
+.st svg{max-width:230px;margin:0 auto}
+.stl{line-height:1.45;margin-bottom:4px}
+.stl b{display:block;font:600 14px var(--serif-ja)}
+.stl small{display:block;font-size:12px;color:var(--mute);min-height:1.45em}
+.stc{font-size:12px;color:var(--sub);margin-top:2px}
+@media(min-width:760px){.st:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:52%;color:var(--mute);font-size:14px}}
+.scene figcaption{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scene .snote{margin:8px 0 0;font-size:12px;color:var(--mute)}
+svg .fs{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+svg .fx{fill:var(--figbg);stroke:var(--gold);stroke-width:1.4}
+svg .gd{fill:var(--gold)}
+svg .bk{fill:none;stroke:var(--sub);stroke-width:2;stroke-linejoin:round}
+svg .lq{fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+svg .tk{font-size:12.5px;font-weight:600}
+body.quick .scene,body.quick .roots .root>p:not(.rg),body.quick .root svg{display:none}
+
+body.quick .body .dg,body.quick .why,body.quick .trap,body.quick .ex,body.quick .eqh,body.quick .eq,body.quick .whyh,body.quick table{display:none}
+body.quick .body{grid-template-columns:minmax(0,1fr)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--mute)}
+.footer p{max-width:60em}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav-bottom a{padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:13px;text-decoration:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){:root{--top:58px}.layout{display:block}.main{padding:26px 16px 60px}
+.side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);transition:transform .2s}
+.menu-open .side{transform:none}.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
+#menu{display:inline-block}header.top{padding:0 12px;gap:8px}.brand small{display:none}
+.sit{padding:18px 15px}.sh{flex-wrap:wrap}.sh h3{font-size:20px}.got{margin-left:auto}
+.cuelist{grid-template-columns:minmax(0,1fr)}.cuelist li:nth-last-child(-n+1){border-bottom:0}
+.hero h1{font-size:clamp(46px,12vw,64px)}.hero .jp{font-size:18px}}
+@media(max-width:560px){.brand{font-size:13px}.brand .tx{display:none}#q{width:min(40vw,150px)}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}.tile small{display:none}.tile b{font-size:14px}}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#111}header.top,.side,.map,.finder,.got,.overlay{display:none!important}.layout{display:block}.sit{break-inside:avoid}}
+.dg.tf svg.d{max-width:380px;margin:0 auto}
+
+svg .fe{fill:color-mix(in srgb,var(--amb) 16%,var(--figbg));stroke:var(--amb);stroke-width:1.5}
+svg .pl{fill:var(--raised);stroke:var(--sub);stroke-width:1.4}
+svg .dep{fill:#b87333;stroke:none}
+svg .arA{stroke:var(--amb);stroke-width:2.2;fill:none;marker-end:url(#mA)}
+.sbox{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 10px;font:600 15px/1.9 var(--serif-ja);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.sbox small{font:400 12px/1.6 var(--sans);color:var(--mute)}
+.sbox .hl{background:var(--hl);border-radius:3px;padding:0 3px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.halfs td{font-family:var(--serif-ja)}
+.st.wide svg{max-width:560px}
+svg .wire{stroke:var(--sub);stroke-width:1.8;fill:none}
+svg .bat{stroke:var(--ink);stroke-width:2.4}
+svg .hal{paint-order:stroke;stroke:var(--figbg);stroke-width:3px;stroke-linejoin:round}
+
+body.traps .sit>.dg.scene,body.traps .sit>.ex,body.traps .sh .uses,body.traps .txt>:not(.trap){display:none}
+body.traps .trap{margin-top:0;padding-top:0;border-top:0;font-size:14px;color:var(--ink)}
+body.traps .sit{padding-bottom:18px}
+@media(max-width:560px){header.top .brand{display:none}.tools{flex:1;min-width:0}#q{flex:1 1 60px;width:auto;min-width:0}.tools .tbtn{padding:6px 8px;font-size:12px}}
+
+.howto{margin:10px 0 0;font-size:13px;line-height:1.8;color:var(--sub)}
+.cq{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface);margin-top:12px}.cq-lead{margin:0;font-size:13px;color:var(--sub);line-height:1.8}.cq-sc{margin:10px 0 0;font-size:12px;color:var(--mute);font-family:var(--mono)}.cq-q{margin:4px 0 10px;font-size:16px;line-height:1.7;color:var(--ink)}.cq-q:empty,.cq-sc:empty,.cq-fb:empty{display:none}.cq-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.cq-ch:empty{display:none}.cq-ch button{display:flex;gap:8px;align-items:baseline;text-align:left;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5;cursor:pointer}.cq-ch button:disabled{cursor:default;opacity:1;color:var(--ink)}.cq-ch button span{font-family:var(--mono);color:var(--mute);font-size:11px}.cq-ch button.ok{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.cq-ch button.ng{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.cq-fb{margin:10px 0 0;font-size:14px;line-height:1.9}.cq-fb .y{color:var(--blue)}.cq-fb .n{color:var(--red)}.cq-fb a{color:var(--blue);margin:0 8px}.cq-start{margin-top:10px}</style>
+<link rel="stylesheet" href="spread.css">
+<script>try{var t=localStorage.getItem("pattern-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--amb)"/></marker>
+</defs></svg>
+<header class="top"><button class="tbtn" id="menu" type="button" aria-controls="side" aria-expanded="false" aria-label="パターンの目次">☰</button><a class="brand" href="#top"><span class="logo">C</span><span class="tx">CHEMISTRY</span> <small>PATTERNS / 無機化学</small></a>
+<div class="tools"><input id="q" type="search" placeholder="言葉で探す" aria-label="パターンを言葉で探す"><button id="quick" class="tbtn" type="button" aria-pressed="false">合言葉だけ</button><button id="traps" class="tbtn" type="button" aria-pressed="false" title="各パターンのやりがちなミスだけを表示">ミスだけ</button><button id="theme" class="tbtn" type="button" aria-label="明るい表示と暗い表示を切り替える">明るく</button></div></header>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="パターンの目次"><a href="#top">INDEX / パターン一覧</a><div class="grp">根本原理</div><a href="#rA"><span class="num">A</span><span>引き合いが強い組は沈む</span></a><a href="#rB"><span class="num">B</span><span>錯イオンになると溶ける</span></a><a href="#rC"><span class="num">C</span><span>原子の数は変わらない</span></a><div class="grp">パターン</div><div id="sidelist"></div><div class="grp">ほかの資料</div><a href="./index.html"><span class="num">≡</span><span>解き方パターンの目次<small>単元の一覧</small></span></a><a href="../atlas/"><span class="num">REF</span><span>化学Atlas<small>用語と知識の辞書</small></span></a></nav>
+<main class="main" id="top">
+<div class="crumbs"><a href="../atlas/">Chemistry Atlas</a><span>/</span><a href="./index.html">解き方パターン</a><span>/</span><span>無機化学</span></div>
+<section class="hero"><h1>無機化学：7つの型</h1><p>問題文にある言葉から型を選びます。開くと、手順と問題が並びます。</p></section>
+<div class="group-head" id="roots"><h2>型のもとになる3つの原理</h2><span>3 PRINCIPLES</span></div><p class="lead">無機の問題は、沈殿・気体・酸化還元のどれかに分けると手順が決まります。</p><div class="roots"><section class="root" id="rA"><div class="rh"><span class="L">A</span><h3>引き合いが強い組は沈む</h3></div><p class="rg">イオンどうしの結びつきが強く、水に溶けにくい組み合わせは沈殿する。</p><p>陽イオンごとに、沈む相手の陰イオンが決まっている。どの試薬で沈み、どの試薬で沈まないかを重ねると、イオンが 1 つにしぼれる。</p><p class="ru">使うパターン <a href="#p01">01</a> <a href="#p02">02</a> <a href="#p07">07</a></p></section><section class="root" id="rB"><div class="rh"><span class="L">B</span><h3>錯イオンになると溶ける</h3></div><p class="rg">沈殿も、NH<sub>3</sub> や OH<sup>−</sup> が金属イオンを囲むと溶ける。</p><p>金属イオンが配位結合で取り囲まれると、沈殿の相手から引きはがされて水に溶ける。NH<sub>3</sub> と結びつくか、OH<sup>−</sup> と結びつくかは金属ごとに違う。</p><p class="ru">使うパターン <a href="#p03">03</a> <a href="#p04">04</a> <a href="#p05">05</a> <a href="#p07">07</a></p></section><section class="root" id="rC"><div class="rh"><span class="L">C</span><h3>原子の数は変わらない</h3></div><p class="rg">途中が何段階あっても、注目した原子の物質量は同じ。</p><p>工業的製法の量の計算は、途中の式を全部書かなくても、S や N のような 1 種類の原子を追えば、はじめと終わりの比がわかる。</p><p class="ru">使うパターン <a href="#p04">04</a> <a href="#p05">05</a> <a href="#p06">06</a></p></section></div>
+<div class="group-head"><h2>パターン一覧</h2><span>07 PATTERNS</span></div>
+<nav class="map" id="map" aria-label="パターンの一覧"></nav>
+<div class="group-head"><h2>問題文の言葉から引く</h2><span>CUE → PATTERN</span></div>
+<section class="finder" aria-label="問題文の言葉から引く"><ul class="cuelist"><li><q>塩酸で白い沈殿／希硫酸で白い沈殿</q><a href="#p01">→ 01</a></li><li><q>操作の流れ図で沈殿とろ液に分ける</q><a href="#p02">→ 02</a></li><li><q>過剰に加えると沈殿が溶けた</q><a href="#p03">→ 03</a></li><li><q>無色で刺激臭／空気に触れると赤褐色</q><a href="#p04">→ 04</a></li><li><q>この試薬で発生する気体と反応式</q><a href="#p05">→ 05</a></li><li><q>原料 ○ kg から製品は何 kg</q><a href="#p06">→ 06</a></li><li><q>どの酸に溶けるかで金属 A〜C を決める</q><a href="#p07">→ 07</a></li></ul></section>
+<div class="group-head"><h2>合図クイズ</h2><span>CUE QUIZ</span></div><section class="cq" id="cq" aria-label="合図クイズ"><p class="cq-lead">問題文の言葉を見て、どのパターンで解くかを選びます。上の一覧の合図が、順番を変えて出ます。</p><p class="cq-sc" aria-live="polite"></p><p class="cq-q"></p><div class="cq-ch"></div><p class="cq-fb" aria-live="polite"></p><button type="button" class="tbtn cq-start">はじめる</button></section>
+<p class="cnt" id="cnt" role="status"></p>
+<div class="sechead"><h2>無機化学</h2><p>沈むか、溶けるか、気体になるか。変化を 1 つずつ追う。</p></div>
+<section class="sit" id="p01" data-k="沈殿 硫化水素 陽イオン 色"><div class="sh"><span class="n">PATTERN 01</span><div><h3>沈殿からイオンを決める</h3><p class="cue">合図：「塩酸を加えると白色沈殿」「希硫酸を加えると」「水溶液に含まれる金属イオンは」</p><p class="gist"><b>加えた陰イオンごとに、沈む陽イオンを挙げて重ねる</b></p><p class="uses">使う原理<a href="#rA">A 引き合いが強い組は沈む</a></p></div><label class="got"><input type="checkbox" data-id="p01">覚えた</label></div><figure class="dg scene"><p class="kick">なぜそうなるか</p><svg class="d" viewBox="0 0 360 160" role="img" aria-label="陰イオンごとの沈殿"><rect x="10" y="20" width="70" height="26" rx="5" class="fb"/><text x="45.0" y="37.3" text-anchor="middle" class=" hal" style="font-size:12px">Cl⁻</text><rect x="10" y="52" width="70" height="26" rx="5" class="fb"/><text x="45.0" y="69.3" text-anchor="middle" class=" hal" style="font-size:12px">SO₄²⁻</text><rect x="10" y="84" width="70" height="26" rx="5" class="fb"/><text x="45.0" y="101.3" text-anchor="middle" class=" hal" style="font-size:12px">S²⁻ 酸性</text><rect x="10" y="116" width="70" height="26" rx="5" class="fb"/><text x="45.0" y="133.3" text-anchor="middle" class=" hal" style="font-size:12px">S²⁻ 塩基性</text><path class="arK" d="M84 33L106 33"/><path class="arK" d="M84 65L106 65"/><path class="arK" d="M84 97L106 97"/><path class="arK" d="M84 129L106 129"/><text x="114" y="38" text-anchor="start" class=" hal" style="font-size:10.5px">AgCl 白（光で黒く）・PbCl₂ 白（熱水に溶ける）</text><text x="114" y="70" text-anchor="start" class=" hal" style="font-size:10.5px">CaSO₄ 白・BaSO₄ 白・PbSO₄ 白</text><text x="114" y="102" text-anchor="start" class=" hal" style="font-size:10.5px">CuS 黒・PbS 黒・Ag₂S 黒・CdS 黄</text><text x="114" y="134" text-anchor="start" class=" hal" style="font-size:10.5px">上の 4 つに加えて ZnS 白・FeS 黒</text></svg><figcaption><p class="why">イオンどうしの引き合いが水の分子に囲まれるより強い組は、結晶になって沈む（原理 A）。硫化物は、酸性だと S<sup>2−</sup> がとても少なくなるので、特に溶けにくいもの（Cu<sup>2+</sup> など）だけが沈む。</p></figcaption></figure><div class="body"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>加えた試薬の<b>陰イオン</b>を見る（Cl<sup>−</sup>・SO<sub>4</sub><sup>2−</sup>・S<sup>2−</sup>・OH<sup>−</sup>・CO<sub>3</sub><sup>2−</sup>）</li><li>その陰イオンで沈む陽イオンを候補に挙げる</li><li>沈殿の色と、次の操作（熱水・過剰の試薬・炎色）で 1 つにする</li></ol><h4 class="eqh">立てる式・覚えること</h4><div class="eq">Cl<sup>−</sup> → Ag<sup>+</sup>・Pb<sup>2+</sup>　　SO<sub>4</sub><sup>2−</sup> → Ca<sup>2+</sup>・Ba<sup>2+</sup>・Pb<sup>2+</sup><small>CO<sub>3</sub><sup>2−</sup> → Ca<sup>2+</sup>・Ba<sup>2+</sup> など。S<sup>2−</sup> は酸性でも沈む Ag<sup>+</sup>・Cu<sup>2+</sup>・Pb<sup>2+</sup>・Cd<sup>2+</sup> と、中性・塩基性で沈む Zn<sup>2+</sup>・Fe<sup>2+</sup> に分ける</small></div><p class="trap">「沈殿しない」も情報。候補から<b>消す</b>のに使う。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>ある無色の水溶液に塩酸を加えると白い沈殿ができ、熱水を加えると溶けた。陽イオンは。</span></summary><div class="ans"><p>Cl<sup>−</sup> で沈むのは Ag<sup>+</sup> と Pb<sup>2+</sup>。熱水に溶けるのは PbCl<sub>2</sub> なので <span class="res">Pb<sup>2+</sup></span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>塩酸では変化がなく、希硫酸で白い沈殿ができた。炎色反応は黄緑色だった。陽イオンは。</span></summary><div class="ans"><p>SO<sub>4</sub><sup>2−</sup> で沈む Ca<sup>2+</sup>・Ba<sup>2+</sup>・Pb<sup>2+</sup> のうち、塩酸で沈まず黄緑色を示すのは <span class="res">Ba<sup>2+</sup></span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Cu<sup>2+</sup> と Zn<sup>2+</sup> を含む水溶液から、Cu<sup>2+</sup> だけを沈殿させるにはどうするか。</span></summary><div class="ans"><p><span class="res">酸性にして H<sub>2</sub>S を通じる</span>（CuS だけが沈む。ZnS は酸性では沈まない）</p></div></details></div></section><section class="sit" id="p02" data-k="系統分析 ろ液 流れ図"><div class="sh"><span class="n">PATTERN 02</span><div><h3>陽イオンの系統分離</h3><p class="cue">合図：「次の操作で沈殿 A、ろ液 B に分けた」「煮沸して硝酸を加える」</p><p class="gist"><b>塩酸 → H<sub>2</sub>S → NH<sub>3</sub> → H<sub>2</sub>S → (NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub> の順に引き算</b></p><p class="uses">使う原理<a href="#rA">A 引き合いが強い組は沈む</a></p></div><label class="got"><input type="checkbox" data-id="p02">覚えた</label></div><figure class="dg scene"><p class="kick">なぜそうなるか</p><svg class="d" viewBox="0 0 360 214" role="img" aria-label="系統分離の流れ"><rect x="20" y="8" width="130" height="26" rx="5" class="fb"/><text x="85.0" y="25.0" text-anchor="middle" class=" hal" style="font-size:11px">塩酸</text><path class="arR" d="M154 21L196 21"/><rect x="202" y="8" width="140" height="26" rx="5" class="fr"/><text x="272.0" y="25.0" text-anchor="middle" class=" hal" style="font-size:11px">AgCl・PbCl₂</text><path class="arK" d="M85 35L85 42"/><rect x="20" y="44" width="130" height="26" rx="5" class="fb"/><text x="85.0" y="61.0" text-anchor="middle" class=" hal" style="font-size:11px">H₂S（酸性）</text><path class="arR" d="M154 57L196 57"/><rect x="202" y="44" width="140" height="26" rx="5" class="fr"/><text x="272.0" y="61.0" text-anchor="middle" class=" hal" style="font-size:11px">CuS・CdS</text><path class="arK" d="M85 71L85 78"/><rect x="20" y="80" width="130" height="26" rx="5" class="fb"/><text x="85.0" y="97.0" text-anchor="middle" class=" hal" style="font-size:11px">煮沸・硝酸・NH₃ 水</text><path class="arR" d="M154 93L196 93"/><rect x="202" y="80" width="140" height="26" rx="5" class="fr"/><text x="272.0" y="97.0" text-anchor="middle" class=" hal" style="font-size:11px">Fe(OH)₃・Al(OH)₃</text><path class="arK" d="M85 107L85 114"/><rect x="20" y="116" width="130" height="26" rx="5" class="fb"/><text x="85.0" y="133.0" text-anchor="middle" class=" hal" style="font-size:11px">H₂S（塩基性）</text><path class="arR" d="M154 129L196 129"/><rect x="202" y="116" width="140" height="26" rx="5" class="fr"/><text x="272.0" y="133.0" text-anchor="middle" class=" hal" style="font-size:11px">ZnS・NiS</text><path class="arK" d="M85 143L85 150"/><rect x="20" y="152" width="130" height="26" rx="5" class="fb"/><text x="85.0" y="169.0" text-anchor="middle" class=" hal" style="font-size:11px">(NH₄)₂CO₃</text><path class="arR" d="M154 165L196 165"/><rect x="202" y="152" width="140" height="26" rx="5" class="fr"/><text x="272.0" y="169.0" text-anchor="middle" class=" hal" style="font-size:11px">CaCO₃・BaCO₃</text><path class="arK" d="M85 179L85 186"/><text x="85" y="202" text-anchor="middle" class="b hal" style="font-size:11px">Na⁺・K⁺ が残る</text><text x="272" y="202" text-anchor="middle" class="m hal" style="font-size:10.5px">右へ：沈殿　下へ：ろ液</text></svg><figcaption><p class="why">沈みやすいイオンから順に取り除けば、後の試薬で別のイオンがまざって沈むことがない（原理 A）。煮沸は残った H<sub>2</sub>S を追い出す操作で、残っていると次の段で硫化物が沈んでしまう。</p></figcaption></figure><div class="body"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>流れ図の各段で、<b>そこで沈むイオン</b>を消していく</li><li>塩酸：Ag<sup>+</sup>・Pb<sup>2+</sup></li><li>酸性で H<sub>2</sub>S：Cu<sup>2+</sup>・Cd<sup>2+</sup> など</li><li>煮沸して硝酸、過剰の NH<sub>3</sub> 水：Fe<sup>3+</sup>・Al<sup>3+</sup> の水酸化物</li><li>塩基性で H<sub>2</sub>S：Zn<sup>2+</sup> など</li><li>(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub>：Ca<sup>2+</sup>・Ba<sup>2+</sup>。残りは Na<sup>+</sup>・K<sup>+</sup></li></ol><h4 class="eqh">立てる式・覚えること</h4><div class="eq">ろ液に残るイオン ＝ はじめ − 沈んだもの<small>最後に残った Na<sup>+</sup>・K<sup>+</sup> は炎色反応で確かめる</small></div><p class="trap">硝酸を忘れると Fe<sup>2+</sup> のまま。H<sub>2</sub>S に還元された Fe<sup>2+</sup> を <b>Fe<sup>3+</sup> に戻す</b>ための操作。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>Ag<sup>+</sup>・Cu<sup>2+</sup>・Fe<sup>3+</sup>・Ca<sup>2+</sup>・Na<sup>+</sup> を含む水溶液に、図の順に試薬を加えた。各段の沈殿を答えよ。</span></summary><div class="ans"><p>塩酸で <span class="res">AgCl</span>、H<sub>2</sub>S（酸性）で <span class="res">CuS</span>、煮沸・硝酸・NH<sub>3</sub> 水で <span class="res">Fe(OH)<sub>3</sub></span>（水酸化鉄(Ⅲ)）、(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub> で <span class="res">CaCO<sub>3</sub></span>。Na<sup>+</sup> が残る</p></div></details><details class="pr"><summary><span class="k">例2</span><span>H<sub>2</sub>S を通じたあと、煮沸してから硝酸を加える理由をそれぞれ述べよ。</span></summary><div class="ans"><p>煮沸：<span class="res">残った H<sub>2</sub>S を除く</span></p><p>硝酸：<span class="res">H<sub>2</sub>S で還元された Fe<sup>2+</sup> を Fe<sup>3+</sup> に酸化する</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Al(OH)<sub>3</sub> と水酸化鉄(Ⅲ) が混ざった沈殿を分けるには。</span></summary><div class="ans"><p><span class="res">過剰の NaOH 水溶液</span>を加える。Al(OH)<sub>3</sub> だけが テトラヒドロキシドアルミン酸イオン になって溶ける</p></div></details></div></section><section class="sit" id="p03" data-k="両性 錯イオン アンモニア 水酸化ナトリウム"><div class="sh"><span class="n">PATTERN 03</span><div><h3>過剰に加えると溶ける沈殿</h3><p class="cue">合図：「過剰に加えると沈殿が溶けた」「深青色の溶液になった」</p><p class="gist"><b>NaOH で溶けるのは両性、NH<sub>3</sub> で溶けるのは Cu・Ag・Zn</b></p><p class="uses">使う原理<a href="#rB">B 錯イオンになると溶ける</a></p></div><label class="got"><input type="checkbox" data-id="p03">覚えた</label></div><figure class="dg scene"><p class="kick">なぜそうなるか</p><svg class="d" viewBox="0 0 360 150" role="img" aria-label="過剰の試薬で溶ける金属イオン"><ellipse cx="135" cy="75" rx="105" ry="55" class="fr" fill-opacity=".5"/><ellipse cx="225" cy="75" rx="105" ry="55" class="fb" fill-opacity=".5"/><text x="85" y="16" text-anchor="middle" class="r hal" style="font-size:12px">過剰の NaOH</text><text x="275" y="16" text-anchor="middle" class="b hal" style="font-size:12px">過剰の NH₃ 水</text><text x="76" y="72" text-anchor="middle" class=" hal" style="font-size:12px">Al³⁺ Sn²⁺</text><text x="76" y="92" text-anchor="middle" class=" hal" style="font-size:12px">Pb²⁺</text><text x="180" y="82" text-anchor="middle" class=" hal" style="font-size:14px">Zn²⁺</text><text x="284" y="72" text-anchor="middle" class=" hal" style="font-size:12px">Cu²⁺（深青）</text><text x="284" y="92" text-anchor="middle" class=" hal" style="font-size:12px">Ag⁺</text><text x="180" y="146" text-anchor="middle" class="m hal" style="font-size:11px">どちらでも溶けない：Fe²⁺・Fe³⁺</text></svg><figcaption><p class="why">過剰の OH<sup>−</sup> や NH<sub>3</sub> が金属イオンを取り囲んで錯イオンになると、沈殿から離れて溶ける（原理 B）。Zn<sup>2+</sup> はどちらとも錯イオンをつくるので、両方で溶ける。</p></figcaption></figure><div class="body"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>少量で沈んだ水酸化物（Ag<sup>+</sup> は酸化銀）の<b>色</b>を見る</li><li><b>過剰の NaOH</b> で溶ける：Al<sup>3+</sup>・Zn<sup>2+</sup>・Sn<sup>2+</sup>・Pb<sup>2+</sup></li><li><b>過剰の NH<sub>3</sub> 水</b>で溶ける：Cu<sup>2+</sup>・Ag<sup>+</sup>・Zn<sup>2+</sup></li><li>両方の結果を重ねて 1 つにする</li></ol><h4 class="eqh">立てる式・覚えること</h4><div class="eq">両方で溶ける → Zn<sup>2+</sup>　　どちらでも溶けない → Fe<sup>2+</sup>・Fe<sup>3+</sup><small>ハロゲン化銀では AgCl が NH<sub>3</sub> 水に溶け、AgI は溶けない</small></div><p class="trap">Al<sup>3+</sup> は NH<sub>3</sub> 水では<b>溶けない</b>。Zn<sup>2+</sup> との見分けはここ。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>塩酸で沈殿しない無色の水溶液がある。NaOH 水溶液を加えると白い沈殿ができ、過剰で溶けた。NH<sub>3</sub> 水では白い沈殿ができ、過剰でも溶けなかった。陽イオンは（Al<sup>3+</sup>・Zn<sup>2+</sup>・Pb<sup>2+</sup>・Ag<sup>+</sup> のどれか）。</span></summary><div class="ans"><p>NaOH 過剰で溶ける：Al・Zn・Pb。NH<sub>3</sub> 過剰で溶けない：Zn を除く。塩酸で沈まない：Pb を除く。<span class="res">Al<sup>3+</sup></span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>AgCl の沈殿に NH<sub>3</sub> 水を加えると溶けた。生じた錯イオンの名前と形は。</span></summary><div class="ans"><p><span class="res">ジアンミン銀(Ⅰ)イオン</span>、NH<sub>3</sub> 2 個が銀をはさむ <span class="res">直線形</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>NH<sub>3</sub> 水を加えると青白色の沈殿ができ、過剰で深青色の溶液になった。陽イオンと、深青色のもとは。</span></summary><div class="ans"><p><span class="res">Cu<sup>2+</sup></span>。深青色は <span class="res">テトラアンミン銅(Ⅱ)イオン</span></p></div></details></div></section><section class="sit" id="p04" data-k="検出 リトマス 白煙 石灰水"><div class="sh"><span class="n">PATTERN 04</span><div><h3>発生した気体を当てる</h3><p class="cue">合図：「無色刺激臭の気体」「赤褐色になった」「石灰水が白く濁る」</p><p class="gist"><b>色 → におい → 酸性か塩基性か → 決め手の反応</b></p><p class="uses">使う原理<a href="#rB">B 錯イオンになると溶ける</a><a href="#rC">C 原子の数は変わらない</a></p></div><label class="got"><input type="checkbox" data-id="p04">覚えた</label></div><figure class="dg scene"><p class="kick">なぜそうなるか</p><svg class="d" viewBox="0 0 360 156" role="img" aria-label="気体の見分け方の分岐"><rect x="8" y="60" width="64" height="30" rx="5" class="fk"/><text x="40.0" y="79.3" text-anchor="middle" class=" hal" style="font-size:12px">色は？</text><path class="arK" d="M74 66L112 26"/><path class="arK" d="M74 84L112 118"/><rect x="116" y="8" width="110" height="34" rx="5" class="fk"/><text x="171.0" y="29.3" text-anchor="middle" class=" hal" style="font-size:12px">あり</text><text x="234" y="22" text-anchor="start" class="g hal" style="font-size:11px">黄緑 Cl₂</text><text x="234" y="38" text-anchor="start" class="r hal" style="font-size:11px">赤褐 NO₂</text><rect x="116" y="102" width="110" height="34" rx="5" class="fk"/><text x="171.0" y="123.3" text-anchor="middle" class=" hal" style="font-size:12px">なし → におい</text><text x="234" y="66" text-anchor="start" class="a hal" style="font-size:11px">腐卵臭 H₂S</text><text x="234" y="88" text-anchor="start" class="b hal" style="font-size:11px">刺激・塩基性 NH₃</text><text x="234" y="110" text-anchor="start" class="r hal" style="font-size:11px">刺激・酸性 HCl、SO₂</text><text x="234" y="132" text-anchor="start" class="m hal" style="font-size:11px">無臭 H₂ O₂ N₂</text><text x="234" y="148" text-anchor="start" class="m hal" style="font-size:11px">無臭 CO₂ NO CO</text></svg><figcaption><p class="why">においがある気体の多くは水に溶け、酸か塩基としてはたらく。無色・無臭のものは、燃えるか（H<sub>2</sub>・CO）、燃やすか（O<sub>2</sub>）、石灰水（CO<sub>2</sub>）、空気との反応（NO）で分ける。</p></figcaption></figure><div class="body"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li><b>色</b>：黄緑 Cl<sub>2</sub>、赤褐 NO<sub>2</sub>、淡青 O<sub>3</sub>。ほかはほぼ無色</li><li><b>におい</b>：腐卵臭 H<sub>2</sub>S、刺激臭 NH<sub>3</sub>・HCl・SO<sub>2</sub>・Cl<sub>2</sub>・NO<sub>2</sub></li><li><b>水溶液</b>：塩基性は NH<sub>3</sub> だけ</li><li>決め手の反応で確定する</li></ol><h4 class="eqh">立てる式・覚えること</h4><div class="eq">塩基性の気体は NH<sub>3</sub> だけ<small>NO：空気で赤褐色　CO<sub>2</sub>：石灰水で白濁　HCl と NH<sub>3</sub>：白煙　H<sub>2</sub>S：酢酸鉛(Ⅱ)紙が黒変</small></div><p class="trap">SO<sub>2</sub> と H<sub>2</sub>S はどちらも還元剤。においで分ける。SO<sub>2</sub> は漂白作用もある。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>無色・刺激臭で、水で湿らせた赤色リトマス紙を青くし、濃塩酸を近づけると白煙が出る気体は。</span></summary><div class="ans"><p>塩基性の気体は <span class="res">NH<sub>3</sub></span>。白煙は NH<sub>4</sub>Cl の固体</p></div></details><details class="pr"><summary><span class="k">例2</span><span>銅に希硝酸を加えると無色の気体が出て、空気に触れると赤褐色になった。はじめの気体は。</span></summary><div class="ans"><p>2NO ＋ O<sub>2</sub> → 2NO<sub>2</sub> で色がつくので <span class="res">NO</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>無色で腐卵臭があり、酢酸鉛(Ⅱ)水溶液をしみこませたろ紙を黒くする気体は。黒い物質は。</span></summary><div class="ans"><p><span class="res">H<sub>2</sub>S</span>。黒いのは <span class="res">PbS</span></p></div></details></div></section><section class="sit" id="p05" data-k="弱酸の遊離 揮発性 濃硫酸 加熱"><div class="sh"><span class="n">PATTERN 05</span><div><h3>気体の製法の反応式を書く</h3><p class="cue">合図：「次の試薬から発生する気体」「加熱が必要か」「反応式を書け」</p><p class="gist"><b>弱いものを追い出す・揮発・酸化還元・分解のどれか</b></p><p class="uses">使う原理<a href="#rB">B 錯イオンになると溶ける</a><a href="#rC">C 原子の数は変わらない</a></p></div><label class="got"><input type="checkbox" data-id="p05">覚えた</label></div><figure class="dg scene"><p class="kick">なぜそうなるか</p><svg class="d" viewBox="0 0 360 160" role="img" aria-label="気体の製法の4つの型"><rect x="8" y="6" width="136" height="30" rx="5" class="fk"/><text x="76.0" y="25.0" text-anchor="middle" class=" hal" style="font-size:11px">弱酸・弱塩基を追い出す</text><text x="152" y="25" text-anchor="start" class=" hal" style="font-size:11px">FeS ＋ H₂SO₄</text><path class="arB" d="M272 21L296 21"/><text x="304" y="25" text-anchor="start" class="b hal" style="font-size:13px">H₂S</text><rect x="8" y="44" width="136" height="30" rx="5" class="fk"/><text x="76.0" y="63.0" text-anchor="middle" class=" hal" style="font-size:11px">揮発性の酸を追い出す</text><text x="152" y="63" text-anchor="start" class=" hal" style="font-size:11px">NaCl ＋ 濃 H₂SO₄</text><path class="arB" d="M272 59L296 59"/><text x="304" y="63" text-anchor="start" class="b hal" style="font-size:13px">HCl</text><rect x="8" y="82" width="136" height="30" rx="5" class="fk"/><text x="76.0" y="101.0" text-anchor="middle" class=" hal" style="font-size:11px">酸化還元</text><text x="152" y="101" text-anchor="start" class=" hal" style="font-size:11px">MnO₂ ＋ 濃 HCl</text><path class="arB" d="M272 97L296 97"/><text x="304" y="101" text-anchor="start" class="b hal" style="font-size:13px">Cl₂</text><rect x="8" y="120" width="136" height="30" rx="5" class="fk"/><text x="76.0" y="139.0" text-anchor="middle" class=" hal" style="font-size:11px">分解</text><text x="152" y="139" text-anchor="start" class=" hal" style="font-size:11px">2H₂O₂（触媒 MnO₂）</text><path class="arB" d="M272 135L296 135"/><text x="304" y="139" text-anchor="start" class="b hal" style="font-size:13px">O₂</text></svg><figcaption><p class="why">試薬を 1 つずつ覚えるより、型で覚えると反応式まで自分で書ける。強い酸は H<sup>+</sup> を弱い酸のイオンに渡すので、弱い酸が分子になって気体で出てくる。</p></figcaption></figure><div class="body"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>試薬の組を見て型を決める</li><li>弱酸（弱塩基）の塩 ＋ 強酸（強塩基）→ <b>弱いほうが出る</b></li><li>揮発性の酸の塩 ＋ 濃硫酸（加熱）→ 揮発性の酸が出る</li><li>酸化剤 ＋ 還元剤 → 酸化還元（Cu ＋ 硝酸、MnO<sub>2</sub> ＋ 濃塩酸）</li><li>1 種類だけなら分解（H<sub>2</sub>O<sub>2</sub>、KClO<sub>3</sub>、NH<sub>4</sub>NO<sub>2</sub>）</li></ol><h4 class="eqh">立てる式・覚えること</h4><div class="eq">固体どうし、濃硫酸を使う反応、MnO<sub>2</sub> ＋ 濃塩酸は加熱が必要<small>弱酸の遊離：CO<sub>2</sub>・SO<sub>2</sub>・H<sub>2</sub>S　弱塩基の遊離：NH<sub>3</sub></small></div><p class="trap">Cu は塩酸や希硫酸に溶けない。濃硝酸で NO<sub>2</sub>、希硝酸で NO、熱濃硫酸で SO<sub>2</sub>。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>塩化アンモニウムと水酸化カルシウムの混合物を加熱した。反応式、捕集法、乾燥剤を答えよ。</span></summary><div class="ans"><p>弱塩基の遊離：<span class="res">2NH<sub>4</sub>Cl ＋ Ca(OH)<sub>2</sub> → CaCl<sub>2</sub> ＋ 2NH<sub>3</sub> ＋ 2H<sub>2</sub>O</span></p><p>水に溶けて空気より軽いので <span class="res">上方置換</span>、塩基性なので <span class="res">ソーダ石灰</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>銅に濃硝酸を加えたときの反応式は。</span></summary><div class="ans"><p>酸化還元：<span class="res">Cu ＋ 4HNO<sub>3</sub> → Cu(NO<sub>3</sub>)<sub>2</sub> ＋ 2NO<sub>2</sub> ＋ 2H<sub>2</sub>O</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>MnO<sub>2</sub> と濃塩酸で Cl<sub>2</sub> をつくり、水、濃硫酸の順に通す。それぞれ何を除くか。逆にするとどうなるか。</span></summary><div class="ans"><p>水で <span class="res">HCl</span>、濃硫酸で <span class="res">水蒸気</span>を除く。逆にすると、最後に通した水から <span class="res">水蒸気が混ざる</span></p></div></details></div></section><section class="sit" id="p06" data-k="接触法 オストワルト ハーバー ソルベー 溶鉱炉 収率"><div class="sh"><span class="n">PATTERN 06</span><div><h3>工業的製法の量の計算</h3><p class="cue">合図：「○ kg の原料から濃硫酸は何 kg」「接触法」「オストワルト法」</p><p class="gist"><b>途中を飛ばして、注目する原子の数で結ぶ</b></p><p class="uses">使う原理<a href="#rC">C 原子の数は変わらない</a></p></div><label class="got"><input type="checkbox" data-id="p06">覚えた</label></div><figure class="dg scene"><p class="kick">なぜそうなるか</p><svg class="d" viewBox="0 0 360 150" role="img" aria-label="接触法とオストワルト法で原子を追う"><rect x="20" y="24" width="58" height="30" rx="5" class="fb"/><text x="49.0" y="43.3" text-anchor="middle" class=" hal" style="font-size:12px">S</text><rect x="104" y="24" width="58" height="30" rx="5" class="fb"/><text x="133.0" y="43.3" text-anchor="middle" class=" hal" style="font-size:12px">SO₂</text><rect x="188" y="24" width="58" height="30" rx="5" class="fb"/><text x="217.0" y="43.3" text-anchor="middle" class=" hal" style="font-size:12px">SO₃</text><rect x="272" y="24" width="58" height="30" rx="5" class="fb"/><text x="301.0" y="43.3" text-anchor="middle" class=" hal" style="font-size:12px">H₂SO₄</text><path class="arK" d="M80 39L100 39"/><path class="arK" d="M164 39L184 39"/><path class="arK" d="M248 39L268 39"/><text x="20" y="17" text-anchor="start" class="m hal" style="font-size:11px">接触法：S は 1 個のまま</text><rect x="20" y="86" width="58" height="30" rx="5" class="fr"/><text x="49.0" y="105.3" text-anchor="middle" class=" hal" style="font-size:12px">NH₃</text><rect x="104" y="86" width="58" height="30" rx="5" class="fr"/><text x="133.0" y="105.3" text-anchor="middle" class=" hal" style="font-size:12px">NO</text><rect x="188" y="86" width="58" height="30" rx="5" class="fr"/><text x="217.0" y="105.3" text-anchor="middle" class=" hal" style="font-size:12px">NO₂</text><rect x="272" y="86" width="58" height="30" rx="5" class="fr"/><text x="301.0" y="105.3" text-anchor="middle" class=" hal" style="font-size:12px">HNO₃</text><path class="arK" d="M80 101L100 101"/><path class="arK" d="M164 101L184 101"/><path class="arK" d="M248 101L268 101"/><text x="20" y="79" text-anchor="start" class="m hal" style="font-size:11px">オストワルト法：NO を回収して、N は 1 個のまま</text><text x="180" y="140" text-anchor="middle" class="a hal" style="font-size:11px">途中の式を全部足さなくても、はじめと終わりの比は 1：1</text></svg><figcaption><p class="why">化学反応では原子は増えも減りもしない（原理 C）。途中で別の物質になっても、S や N は必ずどこかにあるので、はじめと終わりだけで物質量の比が決まる。</p></figcaption></figure><div class="body"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>最後まで残る<b>原子を 1 つ</b>選ぶ（硫酸なら S、硝酸なら N）</li><li>はじめと終わりの式を並べて、その原子の数をそろえる</li><li>物質量の比で計算する</li><li>純度・濃度・収率は最後に割る（かける）</li></ol><h4 class="eqh">立てる式・覚えること</h4><div class="eq">S 1 mol → H<sub>2</sub>SO<sub>4</sub> 1 mol　　NH<sub>3</sub> 1 mol → HNO<sub>3</sub> 1 mol<small>FeS<sub>2</sub> → 2H<sub>2</sub>SO<sub>4</sub>　　Fe<sub>2</sub>O<sub>3</sub> → 2Fe　　2NaCl → Na<sub>2</sub>CO<sub>3</sub></small></div><p class="trap">98 % の硫酸の質量は、H<sub>2</sub>SO<sub>4</sub> の質量を 0.98 で<b>割る</b>。かけると小さくなってしまう。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>硫黄 16 kg をすべて硫酸にすると、98 % 濃硫酸は何 kg できるか。S ＝ 32、H<sub>2</sub>SO<sub>4</sub> ＝ 98。</span></summary><div class="ans"><p>S 500 mol → H<sub>2</sub>SO<sub>4</sub> 500 mol ＝ 49 kg　→　49 ÷ 0.98 ＝ <span class="res">50 kg</span></p></div></details><details class="pr"><summary><span class="k">例2</span><span>アンモニア 1.7 kg をオストワルト法ですべて硝酸にすると、63 % 硝酸は何 kg できるか。HNO<sub>3</sub> ＝ 63。</span></summary><div class="ans"><p>NH<sub>3</sub> 100 mol → HNO<sub>3</sub> 100 mol ＝ 6.3 kg　→　6.3 ÷ 0.63 ＝ <span class="res">10 kg</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Fe<sub>2</sub>O<sub>3</sub>（式量 160）を 80 % 含む鉄鉱石 1.0 kg から得られる鉄は最大何 g か。Fe ＝ 56。</span></summary><div class="ans"><p>800 ÷ 160 ＝ 5.0 mol → Fe 10 mol ＝ <span class="res">560 g</span></p></div></details></div></section><section class="sit" id="p07" data-k="イオン化傾向 不動態 両性 王水"><div class="sh"><span class="n">PATTERN 07</span><div><h3>金属の単体を決める</h3><p class="cue">合図：「常温の水と反応」「希塩酸には溶けず硝酸に溶ける」「濃硝酸には溶けない」</p><p class="gist"><b>水 → 希酸 → 硝酸 → 塩基 の順にふるいにかける</b></p><p class="uses">使う原理<a href="#rA">A 引き合いが強い組は沈む</a><a href="#rB">B 錯イオンになると溶ける</a></p></div><label class="got"><input type="checkbox" data-id="p07">覚えた</label></div><figure class="dg scene"><p class="kick">なぜそうなるか</p><svg class="d" viewBox="0 0 360 150" role="img" aria-label="イオン化傾向と溶ける相手"><path class="ax" d="M15 40L345 40"/><text x="15" y="18" text-anchor="start" class="m hal" style="font-size:11px">イオン化傾向 大</text><text x="345" y="18" text-anchor="end" class="m hal" style="font-size:11px">小</text><text x="24" y="58" text-anchor="middle" class=" hal" style="font-size:11px">K</text><text x="52" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Ca</text><text x="80" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Na</text><text x="108" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Mg</text><text x="136" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Al</text><text x="164" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Zn</text><text x="192" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Fe</text><text x="220" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Ni</text><text x="248" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Pb</text><text x="276" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Cu</text><text x="304" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Ag</text><text x="332" y="58" text-anchor="middle" class=" hal" style="font-size:11px">Au</text><rect x="12" y="72" width="82" height="28" rx="5" class="fr"/><text x="53.0" y="90.0" text-anchor="middle" class=" hal" style="font-size:11px">常温の水</text><rect x="98" y="72" width="138" height="28" rx="5" class="fk"/><text x="167.0" y="90.0" text-anchor="middle" class=" hal" style="font-size:11px">塩酸・希硫酸</text><rect x="264" y="72" width="54" height="28" rx="5" class="fb"/><text x="291.0" y="90.0" text-anchor="middle" class=" hal" style="font-size:11px">硝酸</text><rect x="322" y="72" width="32" height="28" rx="5" class="fk"/><text x="338.0" y="89.6" text-anchor="middle" class=" hal" style="font-size:10px">王水</text><text x="180" y="124" text-anchor="middle" class="b hal" style="font-size:11px">両性（NaOH にも溶ける）：Al Zn Sn Pb</text><text x="180" y="142" text-anchor="middle" class="r hal" style="font-size:11px">不動態（濃硝酸に溶けない）：Al Fe Ni</text></svg><figcaption><p class="why">電子を手放しやすい金属ほど、弱い相手とも反応する。Al・Fe・Ni は本来溶けるはずだが、濃硝酸では表面に緻密な酸化物の膜ができて、内側が守られる（不動態）。</p></figcaption></figure><div class="body"><div class="txt"><h4>解き方の型</h4><ol class="pt"><li>常温の<b>水</b>と反応：K・Ca・Na</li><li><b>塩酸・希硫酸</b>に溶けて H<sub>2</sub>：Mg・Al・Zn・Fe など</li><li>希酸に溶けず<b>硝酸・熱濃硫酸</b>に溶ける：Cu・Ag</li><li><b>NaOH 水溶液</b>にも溶ける：Al・Zn・Sn・Pb</li><li>濃硝酸に溶けない（不動態）：Al・Fe・Ni</li></ol><h4 class="eqh">立てる式・覚えること</h4><div class="eq">水溶液の色：Cu<sup>2+</sup> 青、Fe<sup>2+</sup> 淡緑、Fe<sup>3+</sup> 黄褐<small>Pt・Au は王水だけに溶ける</small></div><p class="trap">Pb は塩酸や希硫酸にほとんど溶けない（水に溶けにくい PbCl<sub>2</sub>・PbSO<sub>4</sub> が表面をおおう）。</p></div></div><div class="ex"><h4>例題</h4><details class="pr"><summary><span class="k">例1</span><span>金属 A〜C は Na・Al・Cu のどれか。A は常温の水と激しく反応、B は希塩酸に溶けず濃硝酸に溶け、C は希塩酸に溶けるが濃硝酸には溶けない。</span></summary><div class="ans"><p><span class="res">A：Na　B：Cu　C：Al</span>（C は不動態）</p></div></details><details class="pr"><summary><span class="k">例2</span><span>ある金属は希硝酸に溶けて無色の水溶液になり、塩酸を加えると白い沈殿ができた。沈殿は光で黒くなった。金属は。</span></summary><div class="ans"><p>光で黒くなるのは AgCl。<span class="res">Ag</span></p></div></details><h4>確認問題</h4><details class="pr"><summary><span class="k">問</span><span>Fe・Zn・Ag の粉末の混合物に、NaOH 水溶液を十分に加えてろ過し、残りに希硫酸を加えた。最後に残る金属は。</span></summary><div class="ans"><p>NaOH で Zn が溶け、希硫酸で Fe が溶ける。<span class="res">Ag</span> が残る</p></div></details></div></section>
+<div class="footer"><p>沈殿と錯イオンの出方は、高校の教科書で扱う濃度と条件のものです。</p><p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p></div>
+</main></div>
+<script>
+{
+const P=[["p01","沈殿からイオンを決める","加えた試薬と色で絞る"],
+ ["p02","陽イオンの系統分離","決まった順に沈める"],
+ ["p03","過剰に加えると溶ける沈殿","NaOH か NH₃ か"],
+ ["p04","発生した気体を当てる","色・におい・水溶液の性質"],
+ ["p05","気体の製法の反応式を書く","4 つの型に分ける"],
+ ["p06","工業的製法の量の計算","1 種類の原子を追う"],
+ ["p07","金属の単体を決める","水・酸・塩基への溶け方"]];
+const map=document.getElementById('map');
+map.innerHTML=P.map(([id,t,g])=>`<a class="tile" href="#${id}" data-id="${id}"><span class="card-top"><span>${id.slice(1)} / PATTERN</span><span></span></span><b>${t}</b><small>${g}</small></a>`).join('');
+document.getElementById('sidelist').innerHTML=P.map(([id,t])=>`<a href="#${id}" data-id="${id}"><span class="num">${id.slice(1)}</span><span>${t}</span></a>`).join('');
+/* menu */
+const mb=document.getElementById('menu'),ov=document.getElementById('ov');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+ov.addEventListener('click',()=>setMenu(false));
+document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* theme */
+const tb=document.getElementById('theme'),root=document.documentElement;
+const label=()=>{tb.textContent=root.dataset.theme==='light'?'暗く':'明るく'};
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pattern-theme',root.dataset.theme)}catch(e){}label()});
+label();
+/* current in side */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('cur',a.dataset.id===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sit').forEach(c=>io.observe(c));
+/* 覚えた */
+let got={};try{got=JSON.parse(localStorage.getItem('chem-pat-inorg')||'{}')}catch(e){}
+const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('chem-pat-inorg',JSON.stringify(got))}catch(e){}sync()})});
+sync();
+/* 合言葉だけ */
+const qb=document.getElementById('quick');
+qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
+/* 検索 */
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),cards=[...document.querySelectorAll('.sit')];
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const hit=!w||(c.dataset.k+' '+c.textContent).toLowerCase().includes(w);c.classList.toggle('hide',!hit);
+  const tile=map.querySelector(`[data-id="${c.id}"]`);if(tile)tile.classList.toggle('hide',!hit);if(hit)n++});
+ cnt.textContent=w?`「${q.value.trim()}」に当てはまるパターン：${n}`:''});
+}
+
+
+{/* ミスだけ */const tb=document.getElementById('traps'),qb2=document.getElementById('quick');const set=(b,cls,on)=>{b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on)};tb.addEventListener('click',()=>{const on=tb.getAttribute('aria-pressed')!=='true';set(tb,'traps',on);if(on)set(qb2,'quick',false)});qb2.addEventListener('click',()=>{if(qb2.getAttribute('aria-pressed')==='true')set(tb,'traps',false)});try{if(new URLSearchParams(location.search).get('view')==='traps')tb.click()}catch(e){}}
+
+{/* 合図クイズ */const box=document.getElementById('cq');if(box){
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C=[...document.querySelectorAll('.cuelist li')].map(li=>{const a=li.querySelector('a'),q=li.querySelector('q');return{q:q?q.textContent:'',id:a?(a.getAttribute('href')||'').slice(1):''}}).filter(x=>x.q&&x.id);
+const T={};document.querySelectorAll('section.sit').forEach(s=>{const h=s.querySelector('h3');if(h&&s.id)T[s.id]=h.textContent});
+const ids=Object.keys(T);let order=[],k=0,ok=0;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const q=box.querySelector('.cq-q'),ch=box.querySelector('.cq-ch'),fb=box.querySelector('.cq-fb'),sc=box.querySelector('.cq-sc'),st=box.querySelector('.cq-start');
+const show=()=>{fb.innerHTML='';if(k>=order.length){sc.textContent='';q.textContent=order.length+' 問中 '+ok+' 問正解。';ch.innerHTML='';st.textContent='もう一度';st.hidden=false;return}
+const c=order[k];sc.textContent=(k+1)+' / '+order.length;q.textContent='「'+c.q+'」';
+ch.innerHTML=ids.map(id=>'<button type="button" data-id="'+esc(id)+'"><span>'+esc(id.slice(1))+'</span>'+esc(T[id])+'</button>').join('')};
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const c=order[k],right=b.dataset.id===c.id;if(right)ok++;
+ch.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.id===c.id)x.classList.add('ok');else if(x===b)x.classList.add('ng')});
+fb.innerHTML=(right?'<b class="y">○ 正解</b>':'<b class="n">× 正しくは '+esc(c.id.slice(1))+' '+esc(T[c.id]||'')+'</b>')+'<a href="#'+esc(c.id)+'">カードを見る</a><button type="button" class="tbtn cq-next">'+(k+1<order.length?'次へ':'結果を見る')+'</button>';
+const nx=fb.querySelector('.cq-next');if(nx)nx.focus()});
+fb.addEventListener('click',e=>{if(e.target.closest('.cq-next')){k++;show()}});
+st.addEventListener('click',()=>{order=shuf(C.filter(c=>T[c.id]));k=0;ok=0;st.hidden=true;show()});}}
+</script>
+<script src="links.js"></script><script src="spread.js"></script>
+</body>
+</html>
