@@ -39,6 +39,7 @@ def formula(it):
 def chapter(u):
     c = json.loads((ROOT / f'src/content/{u}.json').read_text()); kit.FIGS.clear(); M = importlib.import_module(u)
     err = [f'{k}: {b}' for k, L in kit.FIGS.items() for F, _ in L for b in F.lint()]
+    for i in c['items']: i['title'] = i['title'].replace('（化学基礎の範囲では）', '')
     by = {i['id']: i for i in c['items']}; ids = [i for _, L in M.SECS for i in L]
     assert sorted(ids) == sorted(by), set(by) ^ set(ids)
     no = ORDER.index(u) + 1; pat = c['pat']; pt = {p['id']: p for p in c['pats']}; S = []
