@@ -4,7 +4,7 @@
 .sp .side{position:fixed;z-index:15;top:var(--top);left:0;width:min(320px,86vw);height:calc(100dvh - var(--top));background:var(--bg);transform:translateX(-105%);visibility:hidden;transition:transform .2s}
 .sp.menu-open .side{transform:none;visibility:visible}.sp.menu-open .overlay{display:block;position:fixed;inset:var(--top) 0 0;background:#0009;z-index:14}
 .sp #menu{display:inline-block}
-.sp[data-v=one] .main>*:not(.sp-nav):not(.sit.on):not(.sp-pager),.sp[data-v=start] .main>.sit,.sp[data-v=start] .main>.sechead,.sp[data-v=start] .main>.sp-pager,.sp[data-v=list] .main>*:not(.sit):not(.cnt):not(.sp-nav),.sp .sp-gone{display:none!important}
+.sp[data-v=one] .main>*:not(.sp-nav):not(.sit.on):not(.sp-pager):not(.sp-go2),.sp[data-v=start] .main>.sit,.sp[data-v=start] .main>.sechead,.sp[data-v=start] .main>.sp-pager,.sp[data-v=list] .main>*:not(.sit):not(.cnt):not(.sp-nav),.sp .sp-gone{display:none!important}
 .sp[data-v=start] .sp-nav{display:none}
 /* 一覧 */
 .sp .hero{padding:0 0 18px}.sp .hero h1{font:600 clamp(24px,3.4vw,34px)/1.4 var(--serif-ja);letter-spacing:.03em}.sp .hero p{font-size:15px;margin-top:6px}
@@ -51,3 +51,9 @@
 .sp .res{white-space:normal}.sp .ans,.sp .ans p{overflow-wrap:anywhere}
 .sp.traps .sit .trap{border-top:1px solid var(--red);padding-top:12px}
 .sp .pr>summary span{white-space:normal;overflow-wrap:anywhere;min-width:0}
+/* 手順ごとの知識・次の項目 */
+.sp-q{width:28px;height:28px;margin-left:8px;border:1px solid var(--gold);border-radius:50%;background:var(--surface);color:var(--gold);font:700 13px/1 var(--sans);cursor:pointer;vertical-align:middle;padding:0;position:relative}.sp-q::after{content:"";position:absolute;inset:-7px}.sp-q[aria-expanded=true]{background:var(--gold);color:var(--bg)}
+.sp-kn{margin:8px 0 6px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font:14px/1.8 var(--sans)}.sp-kn ol,.sp-kn ul{margin:6px 0;padding-left:1.4em}.sp .sp-kn li{padding:1px 0;counter-increment:none}.sp .sp-kn li::before{content:none}.sp-kn ol{list-style:decimal}.sp-kn a{color:var(--gold);font-weight:700}.sp-kn small,.sp-know a small{color:var(--mute);font-size:12px;margin-left:6px}
+.sp .sp-kn b{text-decoration:none}
+.sp.quick .sp-q,.sp.quick .sp-kn,.sp.quick .sp-l .sp-h small{display:none}
+.sp-go2:empty{display:none}.sp-go2{margin-top:12px;border:1px solid var(--gold);border-radius:8px;padding:14px 16px;background:var(--surface)}.sp-go2 small{display:block;color:var(--mute);font-size:12.5px}.sp-go2 a{font-weight:700;font-size:15px;text-decoration:none;color:var(--gold)}
