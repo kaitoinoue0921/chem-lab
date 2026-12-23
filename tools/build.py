@@ -19,6 +19,7 @@ esc = html.escape
 def plain(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>|\\[()\[\]]', '', s))).strip()
 def ck(m, s): return f'<label class="ck"><input type="checkbox" data-m="{m}"><span>{s}</span></label>'
 def done(m, s): return f'<label class="done"><input type="checkbox" data-m="{m}"><span>{s}</span></label>'
+def ref(s): return re.sub(r'パターン 0?(\d+)', r'型\1', re.sub(r'（原理 ([A-D])）', lambda m: f'（章の芯 {"ABCD".index(m[1]) + 1}）', s))
 def tex(s): return re.sub(r'\$(.+?)\$', r'\\(\1\\)', s)
 def q(i, name, body, ans, m): return f'<li class="q" id="{i}"><div class="q-h"><b>{name}</b>{ck(m, "解けた")}</div><div class="q-t">{body}</div><details><summary>答え</summary><div class="ans">{ans}</div></details></li>'
 def sec(id, title, g, no, L, R, mark='', tier='', cls=''):
@@ -50,10 +51,10 @@ def chapter(u):
         toc += f'<h4>{s}</h4><ol>'
         for i in L: k += 1; toc += f'<li><a href="#{i}" data-i="done:{i}"><b>{k}</b><span>{by[i]["title"]}</span><i class="tier {by[i]["tier"]}">{TIER[by[i]["tier"]]}</i></a></li>'
         toc += '</ol>'
-    three = f'''<div class="three"><a href="#formula"><b>覚える</b><span>公式と条件を、隠して思い出す</span><em>覚えた <i data-n="{n_f}"></i></em></a>
-<a href="#{ids[0]}"><b>理解する</b><span>図で見て、短い問題で確かめる</span><em>覚えた <i data-n="{n_i}"></i><br>解けた <i data-n="{n_s}"></i></em></a>
-<a href="#cue"><b>解く</b><span>問題文の言葉から、解き方の型を選ぶ</span><em>解けた <i data-n="{n_p}"></i></em></a></div>'''
-    S.append(sec('top', 'この章の地図', '', '', hd(no, c['field'], c['name'], 'h1') + f'<p class="focus">{M.LEAD}</p>{three}<div class="todo"><h4>次にやる所</h4><ul id="todo"></ul></div><h3 style="margin-top:20px">この章の芯</h3><ol class="core">{core}</ol>',
+    three = f'''<div class="three"><div><b><a href="#formula">覚える</a></b><span>公式と条件を、隠して思い出す<i data-next="f"></i></span><em>覚えた <i data-n="{n_f}"></i></em></div>
+<div><b><a href="#{ids[0]}">理解する</a></b><span>図で見て、短い問題で確かめる<i data-next="u"></i></span><em>覚えた <i data-n="{n_i}"></i><br> 解けた <i data-n="{n_s}"></i></em></div>
+<div><b><a href="#cue">解く</a></b><span>問題文の言葉から、解き方の型を選ぶ<i data-next="p"></i></span><em>解けた <i data-n="{n_p}"></i></em></div></div>'''
+    S.append(sec('top', 'この章の地図', '', '', hd(no, c['field'], c['name'], 'h1') + f'<p class="focus">{M.LEAD}</p>{three}<h3 style="margin-top:16px">この章の芯</h3><ol class="core">{core}</ol>',
         f'<h3>理解する見開き {len(ids)}枚</h3><nav class="toc">{toc}</nav>', cls=' open'))
     # 覚える
     h = (len(c['sheet']) + 1) // 2; f = [formula(i) for i in c['sheet']]
@@ -67,21 +68,21 @@ def chapter(u):
             if not it['qs']: err.append(f'{i}: 問題がない')
             steps = ''.join(f'<li>{re.sub("^[①-⑨] *", "", x)}</li>' for x in it['steps'])
             eq = f'<div class="eq1">\\[{M.EQ[i]}\\]</div>' if i in M.EQ else ''
-            tab = f'<div class="tbl">{it["table"]}</div>' if it['table'] and i in M.TABLE else ''
-            tip = f'<p class="tip"><b>ポイント</b>{it["tip"]}</p>' if it['tip'] else ''; warn = f'<p class="warn"><b>まちがえやすい所</b>{it["warn"]}</p>' if it['warn'] else ''
+            tab = f'<div class="tbl">{M.TABLE[i] or it["table"]}</div>' if i in M.TABLE else ''; hide = M.SKIP.get(i, ())
+            tip = f'<p class="tip"><b>ポイント</b>{it["tip"]}</p>' if it['tip'] and 'tip' not in hide else ''; warn = f'<p class="warn"><b>まちがえやすい所</b>{it["warn"]}</p>' if it['warn'] and 'warn' not in hide else ''
             to = ''.join(f'<a href="#{b}">型{int(b[1:])}　{pt[b]["title"]} →</a>' if a == pat else f'<a href="../patterns/{a}.html#{b}">{t}（{PATNAME[a]}）→</a>' for a, b, t in it['links'])
-            to = f'<p class="go2">この知識で解く型：{to}</p>' if to else ''
+            to = f'<p class="go2">{to}<a href="../atlas/#i={i}">くわしい解説（知識ノート）→</a></p>'
             qs = ''.join(q(x['id'], f'問 {n}', x['q'], x['a'], 'kz:' + x['id']) for n, x in enumerate(it['qs'], 1))
-            S.append(sec(i, it['title'], 'u', k, hd(k, f'{s}<i class="tier {it["tier"]}">{TIER[it["tier"]]}</i>', it['title']) + f'<p class="focus">{M.FOCUS[i]}</p>{figs}<ol class="how">{steps}</ol>{eq}',
-                f'<h3>解いてみる</h3><ol class="qs">{qs}</ol>{tab}{tip}{warn}{to}{done("done:" + i, "この見開きは覚えた")}<p class="go2"><a href="../atlas/#i={i}">くわしい解説（知識ノート）→</a></p>', 'done:' + i, it['tier']))
+            S.append(sec(i, it['title'], 'u', k, hd(k, f'{s}<i class="tier {it["tier"]}">{TIER[it["tier"]]}</i>', it['title']) + f'<p class="focus">{M.FOCUS[i]}</p>{figs}<ol class="how">{steps}</ol>{eq}{tab if i in M.LEFT else ""}',
+                f'<h3>解いてみる</h3><ol class="qs">{qs}</ol>{tab if i not in M.LEFT else ""}{tip}{warn}{to}{done("done:" + i, "この見開きは覚えた")}', 'done:' + i, it['tier']))
     # 解く
     cues = ''.join(f'<li><a href="#{b}"><span>{a}</span><i>型{int(b[1:])}　{pt[b]["title"]}</i></a></li>' for a, b in c['cues'])
     S.append(sec('cue', '言葉から型を選ぶ', 'p', '言葉', hd('?', '解く', '問題文の言葉から、型を選ぶ') + f'<p class="focus">問題文でこの言葉を見たら、どの型で解くか。先に自分で言ってから、右側を確かめる。</p><label class="hidei"><input type="checkbox" id="hidei"><span>型の名前を隠して試す</span></label>', f'<ul class="cues">{cues}</ul>'))
     for p in c['pats']:
         n = int(p['id'][1:]); steps = ''.join(f'<li>{x}</li>' for x in p['steps'])
         kn = {'例1': '例題 1', '例2': '例題 2', '問': '確認'}; qs = ''.join(q(x['id'], kn.get(x['k'], x['k']), x['q'], x['a'], 'q:' + x['id']) for x in p['qs'])
-        S.append(sec(p['id'], p['title'], 'p', n, hd(f'型{n}', '解く', p['title']) + f'<p class="cue1"><b>合図</b>{p["cue"]}</p><p class="focus">{p["gist"]}</p>{p["scene"]}' + (f'<p class="snote">{p["note"]}</p>' if p['note'] else '') + f'<p class="lbl">解き方の手順</p><ol class="how">{steps}</ol>',
-            f'<h3>解いてみる</h3><ol class="qs">{qs}</ol><p class="warn"><b>まちがえやすい所</b>{p["trap"]}</p><details class="why1"><summary>なぜこの手順か</summary><div class="ans">{p["why"]}{p["fig"]}<figcaption>{p["figcap"]}</figcaption></div></details>{done("pat:" + p["id"], "この型は覚えた")}', 'pat:' + p['id']))
+        S.append(sec(p['id'], p['title'], 'p', n, hd(f'型{n}', '解く', p['title']) + f'<p class="cue1"><b>合図</b>{p["cue"]}</p><p class="focus">{p["gist"]}</p>{p["scene"]}' + (f'<p class="snote">{p["note"]}</p>' if p['note'] else '') + f'<p class="lbl">解き方の手順</p><ol class="how" style="margin-top:2px">{steps}</ol><div class="eq2">{p["eq"]}</div>',
+            f'<h3>解いてみる</h3><ol class="qs">{qs}</ol><p class="warn"><b>まちがえやすい所</b>{ref(p["trap"])}</p><details class="why1"><summary>なぜこの手順か</summary><div class="ans">{ref(p["why"])}{p["fig"]}<figcaption>{p["figcap"]}</figcaption></div></details>{done("pat:" + p["id"], "この型は覚えた")}', 'pat:' + p['id']))
     lab = dict(nav=1, last='chem-lab:last', stores=dict(done=dict(k='sci-sheet-v1-chemistry', p='done', v='time'), kz=dict(k='chem-atlas-quiz-v1'), q=dict(k='chem-lab:q'), pat=dict(k=PATKEY[pat], v=True)))
     desc = f'高校化学「{c["name"]}」を、公式・図の見開き{len(ids)}枚・解き方の型{len(pt)}つで。' + M.LEAD
     tabs = ''.join(f'<a href="#{a}" data-g="{g}" data-name="{n}">{n}<span data-n="{m}"></span></a>' for g, a, n, m in (('f', 'formula', '覚える', n_f), ('u', ids[0], '理解する', n_i), ('p', 'cue', '解く', n_p)))

@@ -33,7 +33,7 @@ async function one([w,h]){
     // 印を付けても、ほかの記録を消さないか。もとのページと同じ形で残るか
     await pg.goto(base+c+'#ch-gas-boyle');if(nar)await pg.click('#nx');await pg.check('#ch-gas-boyle [data-m^="done:"]');await pg.check('#ch-gas-boyle [data-m^="kz:"]');
     const k=await pg.evaluate(()=>[localStorage.getItem('sci-sheet-v1-chemistry'),localStorage.getItem('chem-atlas-quiz-v1'),localStorage.getItem('chem-pat-gas')].map(x=>JSON.parse(x)));
-    if(!(k[0].done['ch-gas-eos']&&k[0].done['ch-gas-boyle']>1e12&&k[0].laps.c1a.length===1&&k[0].set.hide===true&&k[1]['ch-mol-mol-1']&&k[1]['ch-gas-boyle-1']&&k[2].p01===true))bad.push(`${name()} 記録がこわれた ${JSON.stringify(k)}`);
+    if(!(k[0].done['ch-gas-eos']&&k[0].done['ch-gas-boyle']>1e12&&k[0].laps.c1a.length===1&&k[0].set.hide===true&&k[1]['ch-mol-mol-1']&&k[1]['ch-gas-boyle-1b']&&k[2].p01===true))bad.push(`${name()} 記録がこわれた ${JSON.stringify(k)}`);
     await pg.reload();if(!await pg.$eval('#ch-gas-boyle [data-m^="done:"]',x=>x.checked))bad.push(`${name()} 記録が残らない`);
     for(const l of await pg.$$eval('a[href^="#"]',a=>[...new Set(a.map(x=>x.getAttribute('href').slice(1)))]))if(!await pg.evaluate(i=>!!document.getElementById(i),l))bad.push(`${name()} 行き先なし #${l}`);
     // 右側を隠す
