@@ -55,3 +55,6 @@
 .unit .quiz43 .follow43 summary{display:block;white-space:normal}
 .unit .trail43{margin-bottom:1rem}
 @media(max-width:480px){.unit .kz-q label.grade43{font-size:.85rem}.trunk a{font-size:.83rem}}
+#field-atlas .here43{color:var(--sea)}
+.fork::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5rem;background:linear-gradient(var(--sea),var(--sea)) center top/1px 50% no-repeat,linear-gradient(var(--sea),var(--sea)) center center/50% 1px no-repeat,linear-gradient(var(--sea),var(--sea)) 25% bottom/1px 50% no-repeat,linear-gradient(var(--sea),var(--sea)) 75% bottom/1px 50% no-repeat}
+@media(max-width:700px){.fork::before{background:linear-gradient(var(--sea),var(--sea)) left center/2px 100% no-repeat}.fork{gap:0}.fork section{padding-bottom:.7em}}
