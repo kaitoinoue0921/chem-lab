@@ -46,3 +46,12 @@
 .unit .item>.nx-top{display:none}
 #home .home-sj#field-index{margin-bottom:0}
 #home #field-atlas a[aria-current]{font-size:inherit;background:var(--soft)}
+.unit .kz-q label.grade43{padding:0;white-space:normal;overflow-wrap:anywhere}
+.unit .kz-q .grade43 select{max-width:100%}
+#home .graph43>*{min-width:0}
+.unit .quiz43 .kz-q summary>span:last-child::after{content:" ＋";margin-left:4px}
+.unit .quiz43 .kz-q details[open]>summary>span:last-child::after{content:" −"}
+#home .trunk a{white-space:nowrap}
+.unit .quiz43 .follow43 summary{display:block;white-space:normal}
+.unit .trail43{margin-bottom:1rem}
+@media(max-width:480px){.unit .kz-q label.grade43{font-size:.85rem}.trunk a{font-size:.83rem}}

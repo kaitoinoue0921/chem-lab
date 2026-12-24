@@ -9,7 +9,7 @@ function fold(nodes,title,cl='read43'){
 }
 const one=(e,s)=>$( ':scope > '+s,e);
 const articles=all('article.item,.p-article');
-const questions=all('article.item .kz-q[data-kz]'), lookup=new Map(questions.map(x=>[x.dataset.kz,x]));
+const questions=all('article.item .kz-q[data-kz]');
 const key='chem-atlas-review-43';
 let memory={},volatile=false;
 function load(){try{const v=JSON.parse(localStorage.getItem(key));if(v&&typeof v==='object')memory=v}catch{}}
@@ -57,6 +57,7 @@ for(const a of articles){
  fold([heading?.matches('.p-label')?heading:null,links,one(a,'.r23-feature'),one(a,'.inquiry-set')],'関連する知識と、考えてみる問い')
  }else{
  const quiz=one(a,'.kz-set'),next=one(a,'.kz-next'),more=one(a,'.kz-more');
+ const top=one(a,'.nx-top');if(top&&next)next.prepend(top);
  const wrap=fold([quiz,next],'短問で確かめる・入試問題に進む','read43 quiz43');
  if(more&&wrap)wrap.before(more);
  const related=all(':scope > .r23-link,:scope > .knowledge-related',a);
@@ -120,7 +121,7 @@ function start(){
  const f=filter.value;queue=questions.filter(q=>f==='all'||(f==='due'?due(q):f==='weak'?memory[q.dataset.kz]?.grade<2:q.closest('.item').dataset.tier===f));
  for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}next()
 }
-filter.onchange=start;study.ontoggle=()=>{if(study.open){stats();if(!questions.some(due))filter.value='all';else filter.value='due';start()}};
+filter.onchange=start;study.ontoggle=()=>{if(study.open){stats();if(questions.some(due))filter.value='due';else if(questions.some(q=>memory[q.dataset.kz]?.grade<2))filter.value='weak';else filter.value='all';start()}};
 const box=$('#experiment43');
 const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="14" fill="currentColor" text-anchor="middle">'+t+'</text>';
 const path=p=>'<path stroke="currentColor" fill="none" stroke-width="2" d="'+p+'"/>';
@@ -144,7 +145,7 @@ const sims=[
  return ['A '+(c*v).toFixed(2)+' mol　B '+b.toFixed(2)+' mol','2A ⇄ B の理想気体モデル。一定温度で [B]/[A]² = 1 L/mol とする。圧縮すると粒子数の少ない B 側に移る。',path('M20 133H290')+'<rect x="60" y="'+(133-c*v*14)+'" width="65" height="'+c*v*14+'" fill="currentColor"/><rect x="170" y="'+(133-b*14)+'" width="65" height="'+b*14+'" fill="currentColor"/>'+txt(92,153,'A')+txt(203,153,'B')]
  }],
  ['反応速度と触媒','equil-ea',[['温度 K',280,400,300],['触媒による障壁の低下 kJ/mol',0,30,10]],(t,e)=>['同じ温度で速度定数は約 '+Math.exp(e*1000/(8.314*t)).toPrecision(3)+' 倍','頻度因子を一定とするモデル。活性化エネルギーは '+(60-e)+' kJ/mol。触媒があっても反応熱は同じ。',path('M18 105 Q70 105 105 60 T155 15 Q190 15 220 85 T290 130').replace('stroke=', 'opacity=".32" stroke=')+path('M18 105 C85 105 100 '+(15+e*1.5)+' 155 '+(15+e*1.5)+' S210 130 290 130')+txt(150,155,'反応の進行 →　縦軸 エネルギー')]],
- ['電池と電気分解','electro-daniell',[['外部電源（0 無し・1 銅の電解精錬）',0,1,0],['電子 mmol',0,10,2]],(mode,n)=>[(mode?'陽極 Cu → Cu²⁺ + 2e⁻':'負極 Zn → Zn²⁺ + 2e⁻')+' ／ 銅の析出 '+(n*31.75).toFixed(2)+' mg','右極で Cu²⁺ + 2e⁻ → Cu。銅のモル質量63.5 g/mol、電流効率100%と仮定。'+(mode?'電源が左極から電子を引き抜き、右極に供給。':'亜鉛が溶け、外部回路を電子が右へ流れる。液間は塩橋でつなぐ。'),path('M55 88V32H255V88M245 22L255 32L245 42M10 60V133H300V60'+(mode?'':'M145 78V133M165 78V133'))+txt(155,20,mode?'− 電源 ＋（左が＋極に接続）'.replace('− 電源 ＋（左が＋極に接続）','＋　電源　−'):'電子 →')+txt(55,111,mode?'粗銅':'Zn')+txt(255,111,'Cu')+txt(155,155,mode?'硫酸銅水溶液':'Zn²⁺　｜ 塩橋 ｜　Cu²⁺')]],
+ ['電池と電気分解','electro-daniell',[['外部電源（0 無し・1 銅の電解精錬）',0,1,0],['電子 mmol',0,10,2]],(mode,n)=>[(mode?'陽極 Cu → Cu²⁺ + 2e⁻':'負極 Zn → Zn²⁺ + 2e⁻')+' ／ 銅の析出 '+(n*31.75).toFixed(2)+' mg','右極で Cu²⁺ + 2e⁻ → Cu。銅のモル質量63.5 g/mol、電流効率100%と仮定。'+(mode?'電源が左極から電子を引き抜き、右極に供給。':'亜鉛が溶け、外部回路を電子が右へ流れる。液間は塩橋でつなぐ。'),path('M55 88V32H255V88M245 22L255 32L245 42M10 60V133H300V60'+(mode?'':'M145 78V133M165 78V133'))+txt(155,20,mode?'＋　電源　−':'電子 →')+txt(55,111,mode?'粗銅':'Zn')+txt(255,111,'Cu')+txt(155,155,mode?'硫酸銅水溶液':'Zn²⁺　｜ 塩橋 ｜　Cu²⁺')]],
  ['官能基と酸化','org-aliph-alcohol',[['アルコールの級数',1,3,1],['酸化の段階',0,2,1]],(x,y)=>{
  const f=[['CH₃CH₂OH','CH₃CHO','CH₃COOH'],['CH₃CH(OH)CH₃','CH₃COCH₃','CH₃COCH₃'],['(CH₃)₃COH','(CH₃)₃COH','(CH₃)₃COH']][x-1];
  return [f[y],'炭素骨格の切断を伴わない典型的な酸化。第1級はアルデヒドを経て酸へ、第2級はケトンへ。第3級は OH のつく炭素に水素がなく、この条件では進まない。',txt(155,43,f[0])+txt(155,80,y?'↓ 酸化条件':'↓ 酸化前')+txt(155,116,f[y])]
@@ -179,16 +180,25 @@ function route(){
  }
  if(hash==='field-study'){study.open=true;requestAnimationFrame(()=>study.scrollIntoView())}
  if(hash==='field-atlas')requestAnimationFrame(()=>map.scrollIntoView());
- const a=target?.closest('article.item,.p-article')||target?.querySelector('article.item,.p-article');
- if(a)remember(a);else stats()
+ const a=target?.closest('article.item,.p-article')||(target?.matches('.unit')?target.querySelector('article.item,.p-article'):null);
+ if(a)remember(a);else {
+ const prev=articles.find(x=>x.id===memory.last);if(prev)remember(prev);stats()
+ }
 }
 function remember(a){
  if(memory.last!==a.id){memory.last=a.id;save()}
  all('[aria-current]',map).forEach(x=>x.removeAttribute('aria-current'));
  const u=a.closest('.unit').dataset.unit;
  const link=$('a[href="#u='+u+'"]',map)||$('a[href="#i='+a.id+'"]',map);
- if(link)link.setAttribute('aria-current','location')
+ if(link)link.setAttribute('aria-current','location');
+ let here=$('.here43',map);
+ if(!here){here=el('p','here43');$('#atlasTitle').after(here)}
+ here.textContent='前回の位置　'+$('h3',a).textContent
 }
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#field-"]');
+ if(link&&location.hash===link.hash){e.preventDefault();route();if(link.hash==='#field-index')ids('field-index').scrollIntoView()}
+});
 addEventListener('hashchange',route);route();
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&!e.target.closest('[hidden]'))remember(e.target)},{rootMargin:'-15% 0px -60% 0px'});
