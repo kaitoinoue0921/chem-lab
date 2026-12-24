@@ -20,6 +20,8 @@ function make(unit){
   if(a.querySelector(':scope>.pz'))parts.unshift(...parts.splice(1,1)); // 周期表は表そのものを先に見せる
   parts.forEach(part=>pages.push({art:a,part}));
  }
+ const exam=examPage(unit,arts),examId=unit.id.slice(2)+'-exam';
+ if(exam)pages.push({art:null,part:'exam'});
  let at=0,want=null;
  const bar=el('nav','sp-bar');bar.setAttribute('aria-label','見開きの移動');
  const prev=button('sp-prev','← 前へ',()=>go(at-1)),next=button('sp-next','次へ →',()=>go(at+1));
@@ -32,6 +34,7 @@ function make(unit){
  const cover=button('sp-tick sp-cover','目次',()=>go(0));ticks.append(cover);
  const tick=arts.map((a,i)=>{const b=button('sp-tick',String(i+1),()=>go(pages.findIndex(p=>p.art===a)));
   b.title=a.querySelector('h3').textContent;b.setAttribute('aria-label',(i+1)+' '+b.title);ticks.append(b);return b});
+ const etick=button('sp-tick sp-etick','入試問題',()=>go(pages.length-1));if(exam)ticks.append(etick);
  bar.append(prev,where,ticks,view,next);unit.prepend(bar);
 
  function current(){ // 一覧表示で今読んでいる項目
@@ -58,16 +61,18 @@ function make(unit){
  }
  function show(n){
   at=Math.max(0,Math.min(pages.length-1,n));const {art,part}=pages[at],i=arts.indexOf(art);
-  unit.classList.toggle('sp-on-cover',!art);
+  const onExam=part==='exam';
+  unit.classList.toggle('sp-on-cover',!art&&!onExam);exam?.classList.toggle('sp-now',onExam);
   arts.forEach(a=>{a.classList.toggle('sp-now',a===art);if(a===art)a.dataset.part=part});
   const same=pages.filter(p=>p.art===art);
-  where.textContent=art?(i+1)+' / '+arts.length+(same.length>1?'（'+(same.indexOf(pages[at])+1)+'/'+same.length+'）':'')+'　'+(sec.get(art)?.textContent||''):'目次';
+  where.textContent=art?(i+1)+' / '+arts.length+(same.length>1?'（'+(same.indexOf(pages[at])+1)+'/'+same.length+'）':'')+'　'+(sec.get(art)?.textContent||''):onExam?'入試問題':'目次';
   prev.disabled=at===0;next.disabled=at===pages.length-1;
-  [cover,...tick].forEach((b,k)=>b.toggleAttribute('aria-current',k===i+1));
+  [cover,...tick].forEach((b,k)=>b.toggleAttribute('aria-current',!onExam&&k===i+1));
+  etick.toggleAttribute('aria-current',onExam);
  }
  function go(n){
   if(n<0||n>=pages.length)return;
-  const p=pages[n],hash=p.art?'#i='+p.art.id:'#u='+unit.id.slice(2);
+  const p=pages[n],hash=p.art?'#i='+p.art.id:p.part==='exam'?'#'+examId:'#u='+unit.id.slice(2);
   if(location.hash===hash){show(n);scrollTo(0,0)}else{want=n;location.hash=hash}
  }
  function sync(){
@@ -76,6 +81,7 @@ function make(unit){
   let t=document.getElementById(id);
   if(want!==null){const n=want;want=null;show(n);return requestAnimationFrame(()=>scrollTo(0,0))}
   if(t?.matches('h3.sec')){const a=arts.find(a=>sec.get(a)===t);t=a||t}
+  if(exam&&id===examId){show(pages.length-1);return requestAnimationFrame(()=>scrollTo(0,0))}
   const a=t?.closest('article.item');
   if(!a||!arts.includes(a)){show(0);return requestAnimationFrame(()=>scrollTo(0,0))}
   const x=t!==a&&t.closest('.sp-x'),inner=t!==a&&t.closest('.sp-pair');
@@ -89,6 +95,23 @@ function make(unit){
  const toc=unit.querySelector(':scope>.all-topics');if(toc&&!list)toc.open=true;
  layout();done();show(0);
  return {unit,layout,sync,step:d=>go(at+d)};
+}
+// 単元の最後に入試問題の見開きを作り、目次からも同じ問題へ直接飛べるようにする
+function examPage(unit,arts){
+ const box=unit.querySelector('.exam-box');if(!box)return null;
+ const fold=box.closest('details.paths43'),page=el('section','sp-exam'),l=el('div'),r=el('div');
+ l.append(box);page.append(el('h3','sp-h','入試問題'),l);unit.append(page);if(fold)fold.remove();
+ const jump=(href,text)=>{const a=el('a');a.href=href;a.append(el('span','sp-t',text),el('span','','→'));return a};
+ const g=el('div','topic-group sp-toc-exam');g.append(el('h4','','入試問題'));
+ box.querySelectorAll('.nx-l a').forEach(a=>g.append(jump(a.getAttribute('href'),a.querySelector('b').textContent)));
+ const pre=arts.map(a=>a.querySelector(':scope>.exam46[id]')).filter(Boolean);
+ if(pre.length){
+  r.append(el('b','','共通テストで次に問われるなら'),el('p','','過去問の着眼点を変えた予想問題です。押すと、その項目の見開きで問題が開きます。'));
+  pre.forEach(d=>r.append(jump('#i='+d.id,d.querySelector('summary').textContent.replace(/^.*?　/,''))));
+  r.className='topic-group';page.append(r);
+ }
+ unit.querySelector(':scope>.all-topics .all-topic-grid')?.append(g);
+ return page
 }
 const sync=()=>books.forEach(b=>b.sync());
 addEventListener('hashchange',sync);

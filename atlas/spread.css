@@ -14,7 +14,7 @@
 .unit:not(.sp) .sp-bar>:not(.sp-view){display:none}
 @media screen{
 .main:has(>.unit.sp:not([hidden])){padding-top:8px}
-.unit.sp:not(.sp-on-cover)>:not(.sp-bar):not(.sp-now),.unit.sp.sp-on-cover>:is(article.item,h3.sec),.unit.sp .item>.trail43{display:none}
+.unit.sp:not(.sp-on-cover)>:not(.sp-bar):not(.sp-now),.unit.sp.sp-on-cover>:is(article.item,h3.sec,.sp-exam),.unit.sp .item>.trail43{display:none}
 .unit.sp article.item{max-width:none;border:0;padding:.4rem 0 2rem}
 .unit.sp .item:not([data-part=main])>.sp-pair,.unit.sp .item:not([data-part=extra])>.sp-x[data-p=extra],.unit.sp .item:not([data-part=table])>.sp-x[data-p=table]{display:none}
 }
@@ -40,3 +40,29 @@
 .unit.sp .sp-r .kz-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start}
 .unit.sp .sp-r .kz-q>label{display:flex;align-items:center;gap:5px;font-size:.8rem;white-space:nowrap;padding:12px 0;cursor:pointer}
 .unit.sp .sp-r .kz-q>details{min-width:0}
+/* 単元の表紙：題名を小さくし、目次を最初の画面に収める */
+.unit .unit-head h2{font-size:clamp(23px,2.4vw,29px);line-height:1.45}
+.unit .unit-head h2 small{display:block;font-size:.54em;letter-spacing:.02em;color:var(--sub);margin-top:3px}
+.unit .unit-head{padding-bottom:14px;margin-bottom:12px}
+.unit .unit-head .lead{margin-top:6px;font-size:14px}
+.unit.sp .unit-head{display:block}
+.unit.sp .unit-head .eyebrow{display:none}
+.unit.sp .unit-head .unit-meta{margin-top:4px}
+.unit.sp>.paths43{margin:0 0 10px;padding:6px 0;border-top:0}
+.unit.sp>.all-topics{display:block}
+.unit.sp .all-topics>summary span{font-size:11px}
+.sp-exam{padding:.4rem 0 2rem}
+.sp-h{font-family:var(--serif-ja);font-size:24px;font-weight:600;padding-bottom:10px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.sp-exam .exam-box{border:0;padding:0;margin:0;background:none}
+.sp-exam .topic-group{font-size:14px}
+.sp-exam .topic-group p{color:var(--sub);margin:6px 0}
+.sp-exam .topic-group a{font-size:15px;color:var(--ink);padding:12px 3px}
+@media(min-width:1000px){.sp-exam{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.sp-exam .sp-h{grid-column:1/-1}.sp-exam>:nth-child(2){padding-right:28px}.sp-exam>:nth-child(3){padding-left:28px;border-left:1px solid var(--line)}.unit.sp:not(.sp-on-cover)>.sp-exam:not(.sp-now){display:none}}
+/* 使い方の見本 */
+.gd-demo{padding:18px 20px}
+.gd-demo .gd-n{float:none;margin:0 0 6px;width:22px;height:22px;font-size:12px}
+.gd-demo .item{border:0;background:none;padding:0;max-width:none}
+.gd-demo .kz-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}
+.gd-demo .kz-q>label{display:flex;align-items:center;gap:5px;font-size:.8rem;white-space:nowrap}
+@media(min-width:1000px){.gd-demo .kz-fig svg{min-width:0;width:100%}}
+.unit .topic-group a .sp-t{font:inherit;color:inherit}

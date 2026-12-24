@@ -40,7 +40,9 @@ const bio={
  'ch-polymer-nucleic':'DNA の相補的な塩基対を調べ、分子間の水素結合と糖・リン酸骨格の共有結合を区別しよう。'
 };
 for(const u of all('.unit:has([data-kzbar])')){
- fold([one(u,'.exam-box'),one(u,'.kz-bar'),one(u,'.p-unit-links'),one(u,'.topic-toc')],'演習設定・入試問題・関連する原理','paths43')
+ const exam=one(u,'.exam-box');
+ fold([exam],'入試問題　'+(exam?all('.nx-l a',exam).length:0)+'の型','paths43');
+ fold([one(u,'.kz-bar'),one(u,'.p-unit-links'),one(u,'.topic-toc')],'演習設定・関連する原理','paths43')
 }
 fold([$('.p-index'),$('.p-model')],'7原理の目次と関係図','paths43');
 for(const a of articles){
