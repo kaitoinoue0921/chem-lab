@@ -125,3 +125,11 @@ html[data-theme="light"] .main .inorg-swatch .sample{filter:invert(1) hue-rotate
 .sp-r>.knowledge-table{margin-top:26px}
 /* 要点の文中の太字は、本文と同じ大きさで続ける */
 .unit .focus>b:not(:first-child){display:inline;font-size:inherit;letter-spacing:inherit;color:inherit;margin:0}
+/* 入試の形の問題 */
+.unit .ex-lab{margin-top:22px}
+.ex-o{display:block;margin-top:5px;line-height:1.6;text-indent:-1.3em;padding-left:2.3em}
+.ex-a,.ex-h,.ex-t{display:block}
+.ex-h,.ex-t{margin-top:7px}
+.ex-t{color:var(--sub);font-size:.94em}
+.ex-s{display:block;margin-top:9px;padding-top:7px;border-top:1px solid var(--line);font-size:.8em;line-height:1.7;color:var(--sub)}
+.ex-o.ex-2{display:inline-block;width:47%;vertical-align:top}
