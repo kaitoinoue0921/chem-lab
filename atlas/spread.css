@@ -1,0 +1,42 @@
+.sp-bar{position:sticky;top:64px;z-index:5;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:10px 0;margin-bottom:14px;background:var(--bg);border-bottom:1px solid var(--line);font-size:.86rem;color:var(--sub)}
+:root[data-theme=light] .sp-bar{background:#0f0d08}
+.sp-bar button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:7px;min-height:36px;padding:4px 12px;cursor:pointer}
+.sp-bar button:hover:enabled{border-color:var(--ink)}
+.sp-bar button:disabled{opacity:.35;cursor:default}
+.sp-bar .sp-next{border-color:var(--ink);font-weight:700}
+.sp-where{white-space:nowrap}
+.sp-ticks{display:flex;flex-wrap:wrap;gap:4px;margin:0 auto}
+.sp-bar .sp-tick{min-width:30px;min-height:30px;padding:2px 6px;font-size:.8rem;border-color:transparent}
+.sp-bar .sp-tick.done{text-decoration:underline 2px var(--ink);text-underline-offset:4px}
+.sp-bar .sp-tick[aria-current]{border-color:var(--ink);font-weight:700}
+:root .unit:not(.sp) .sp-bar{justify-content:flex-end;background:none;border:0;margin:0;pointer-events:none}
+.unit:not(.sp) .sp-view{pointer-events:auto;background:var(--surface)}
+.unit:not(.sp) .sp-bar>:not(.sp-view){display:none}
+@media screen{
+.main:has(>.unit.sp:not([hidden])){padding-top:8px}
+.unit.sp:not(.sp-on-cover)>:not(.sp-bar):not(.sp-now),.unit.sp.sp-on-cover>:is(article.item,h3.sec),.unit.sp .item>.trail43{display:none}
+.unit.sp article.item{max-width:none;border:0;padding:.4rem 0 2rem}
+.unit.sp .item:not([data-part=main])>.sp-pair,.unit.sp .item:not([data-part=extra])>.sp-x[data-p=extra],.unit.sp .item:not([data-part=table])>.sp-x[data-p=table]{display:none}
+}
+.sp .item .item-head{margin-bottom:14px;padding-bottom:10px}
+.sp-l>*,.sp-r>*{max-width:none}
+.sp-l>:first-child,.sp-r>:first-child,.sp-x>:first-child{margin-top:0}
+.sp-l figure{margin-inline:0}
+@media(min-width:1000px){.unit.sp .sp-l figure svg{min-width:0;width:100%;height:auto}}
+.unit.sp .sp-r .quiz43{margin:0;padding:0;border:0}
+.unit.sp .quiz43>summary,.unit.sp .kz-next .nx-go{display:none}
+.unit.sp .sp-r .kz-q details[open]{display:block}
+@media(min-width:1000px){
+.sp-pair{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.sp-l{padding-right:28px}
+.sp-r{padding-left:28px;border-left:1px solid var(--line)}
+.sp-x>.story45{max-width:none;margin:0;columns:2;column-gap:56px;column-rule:1px solid var(--line)}
+.sp-x>.story45 :is(figure,table,aside,h4,h5){break-inside:avoid}
+.sp-x>.story45 :is(h4,h5){break-after:avoid}
+.sp-x>.story45>:first-child{margin-top:0}
+}
+@media(max-width:850px){.sp-ticks{order:9;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto}.sp-bar .sp-tick{flex:none}.sp-where{flex:1;overflow:hidden;text-overflow:ellipsis}.sp-bar{gap:6px 8px}.sp-bar button{padding:4px 9px}}
+/* 各問の右にチェック欄。答えは問題の真下に開く */
+.unit.sp .sp-r .kz-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start}
+.unit.sp .sp-r .kz-q>label{display:flex;align-items:center;gap:5px;font-size:.8rem;white-space:nowrap;padding:12px 0;cursor:pointer}
+.unit.sp .sp-r .kz-q>details{min-width:0}
