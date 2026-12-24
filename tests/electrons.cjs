@@ -25,7 +25,7 @@ try{
   assert.equal(await story.locator('.source45 a[href^="topics/"]').count(),1);
  }
  assert.equal(await p.locator('.lab45').count(),11);
- for(const id of ['ch-acidbase-curve','ch-bond-polar','ch-equil-k','ch-matter-filter']){
+ for(const id of ['ch-solution-solubility','ch-matter-filter','ch-acidbase-curve','ch-gas-eos','ch-equil-lechatelier','ch-equil-k','ch-equil-ea','ch-electro-daniell','ch-org-aliph-alcohol','ch-bond-shape','ch-bond-polar']){
  await p.evaluate(id=>location.hash='i='+id,id);
  await p.click('#'+id+' .lab45>summary');
  await p.waitForSelector('#'+id+' .lab45 input');
