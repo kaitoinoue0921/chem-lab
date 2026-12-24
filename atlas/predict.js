@@ -196,7 +196,7 @@ const data=[
   ],
   1,
   "当量点は12.0 mLと12.4 mLの間。酸と塩基は1対1なので、0.100×12.0/20.0と0.100×12.4/20.0が境界。単位はmol/L。",
-  "①は酸を二価として処理。③は試料体積の取り違え、④は体積比が逆。区間から厳密な一点は決まらない。",
+  "①は酸を二価として処理。③は試料体積を半分にして計算した範囲。④は体積比が逆。区間から厳密な一点は決まらない。",
   "弱酸に置き換えたとき、pH 7を当量点に使える？",
   "一般には使えない。弱酸と強塩基の当量点では共役塩基の加水分解を考える。"
  ],
@@ -427,7 +427,11 @@ function save(id,right){
  totals()
 }
 function paper(row,where,batch=false){
- const [id,title,source,old,change,stem,grid,choices,correct,why,trap,challenge,answer]=row;
+ const [id,title,source,old,change,stem,grid,original,keyIndex,why,trap,challenge,answer]=row;
+ const permutation=[0,1,2,3];
+ for(let k=3;k>0;k--){const j=Math.floor(Math.random()*(k+1));[permutation[k],permutation[j]]=[permutation[j],permutation[k]]}
+ const choices=permutation.map(k=>original[k]),correct=permutation.indexOf(keyIndex);
+ const remap=t=>t.replace(/[①②③④]/g,c=>nums[permutation.indexOf(nums.indexOf(c))]);
  const part=make('div','','problem46'),head=make('p',(batch?(i+1)+' / '+order.length+'　':'')+title+'　·　オリジナル予想問題','tag46');
  const group=make('fieldset'),legend=make('legend',stem);group.append(legend);
  if(grid){
@@ -446,8 +450,8 @@ function paper(row,where,batch=false){
  group.disabled=true;save(id,ok);
  [...options.children].forEach((o,k)=>{o.dataset.mark=k===correct?'yes':k===j?'no':''});
  const msg=make('strong',(ok?'正解':'再確認　選択 '+nums[j])+'　答え '+nums[correct]+' '+choices[correct]);msg.tabIndex=-1;
- result.append(msg,make('p',why),make('p',trap,'trap46'));
- const extension=make('details');extension.append(make('summary','もう一段　'+challenge),make('p',answer));result.append(extension);
+ result.append(msg,make('p',why),make('p',remap(trap),'trap46'));
+ const extension=make('details');extension.append(make('summary','もう一段　'+challenge),make('p',remap(answer)));result.append(extension);
  const y=source[0],year=2018+Number(y),subject=source[1]==='基'?'化学基礎':'化学',ref=source.slice(2).split('-');
  const path='https://www.dnc.ac.jp/kyotsu/kakomondai/r'+y+'/r'+y;
  const note=make('aside','','origin46');
@@ -482,7 +486,7 @@ home.addEventListener('toggle',()=>{if(home.open){totals();if(!stage.children.le
 for(const row of data){
  const a=byId('ch-'+row[0]);if(!a)continue;
  const d=make('details','','exam46 inside46'),box=make('div');
- d.append(make('summary','共テで次に問われるなら　'+row[1]),box);
+ d.id='predict-'+row[0];d.append(make('summary','共テで次に問われるなら　'+row[1]),box);
  a.append(d);d.ontoggle=()=>{if(d.open&&!box.children.length)paper(row,box)}
 }
 const principle=byId('principle-electrons');
@@ -492,6 +496,8 @@ if(principle){
  d.ontoggle=()=>{if(d.open&&!box.children.length)paper(data[0],box)}
 }
 function route(){
+ if(location.hash.startsWith('#i=predict-')){
+ const d=byId(location.hash.slice(3));if(d&&d.matches('details.inside46')){d.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:'start'}))}}
  if(location.hash==='#field-predict'){home.open=true;if(!stage.children.length)start();requestAnimationFrame(()=>home.scrollIntoView({block:'start'}))}
 }
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#field-predict"]')&&location.hash==='#field-predict')route()});
