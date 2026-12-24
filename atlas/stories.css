@@ -1,0 +1,25 @@
+.story45{--dot:#ffb378;--wash:color-mix(in srgb,var(--sea) 6%,var(--bg));max-width:44rem;margin:1.6rem auto 2rem;line-height:1.95;overflow-wrap:anywhere;color:var(--ink);font-size:clamp(1rem,1.2vw,1.075rem)}
+:root[data-theme=light] .story45{--dot:#a53f09}
+.story45 h4,.story45 h1{font-family:"Hiragino Mincho ProN",serif;font-weight:700;font-size:clamp(1.28rem,2.2vw,1.72rem);line-height:1.58;letter-spacing:.01em;margin:1.3em 0 .7em}
+.story45 h5,.story45 h2{font-size:1.12em;margin:1.8em 0 .5em;line-height:1.6}
+.story45 p{margin:.9em 0;line-height:inherit;color:inherit;font-size:inherit}
+.story45 figure{background:var(--wash);margin:1.45em 0;padding:1.1em .65em;border-radius:10px;overflow:auto}
+.story45 svg{width:100%;display:block;max-width:480px;height:auto;margin:auto}
+.story45 figcaption,.story45 .source45,.ref45,.index45{font-size:.87rem;color:var(--sub);line-height:1.8}
+.story45 figcaption{margin-top:1em;padding:0 .45rem}
+.story45 table{font-size:clamp(.8rem,1.2vw,1rem);border-collapse:collapse;width:100%;min-width:0;line-height:1.6}
+.story45 td,.story45 th{text-align:start;padding:.6em .35em;border-bottom:1px solid var(--line);white-space:normal;vertical-align:middle}
+.story45 aside{margin:1.2rem 0;padding:.35em 1em;border-left:2px solid var(--sea);font-size:.98em}
+.story45 details{margin:1rem 0}
+.story45 summary,.index45 summary{cursor:pointer;padding:.45em 0;color:var(--sub)}
+.story45 strong{color:var(--sea)}
+.story45 a,.ref45 a,.index45 a,.trail45 a,.foot45 a{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+.story45 .source45{font-size:.78rem;margin-top:1.4em}
+.foot45,.trail45,.ref45{font-size:.9rem;line-height:2.05;color:var(--sub);margin:1em 0}
+.foot45{border-top:1px solid var(--line);padding-top:1rem;display:flex;gap:1em;flex-wrap:wrap;justify-content:space-between}
+.index45{margin:1.15em 0}.index45 ol{padding-inline-start:1.7rem}.index45 li{padding:.35em 0}
+.episode45{max-width:46rem;margin:auto}
+.episode45 .story45{margin-top:0}
+.episode45 .story45 h1{font-size:clamp(1.55rem,2.8vw,2.1rem);margin-top:.8em}
+.episode45 .trail45{margin-top:0}
+@media(max-width:560px){.story45 figure{padding:.9em .25em}.story45 td,.story45 th{padding:.5em .22em}.story45 aside{padding:.3em .7em}}
