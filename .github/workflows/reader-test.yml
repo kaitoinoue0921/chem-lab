@@ -1,0 +1,22 @@
+name: Reader validation
+on:
+  push:
+    branches: [atlas-common-test-r046]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --ignore-scripts --no-save playwright@1.56.1
+          node tools/build-readers.cjs --check
+          node tests/atlas-model.cjs
+          python3 -m http.server 8123 --bind 127.0.0.1 &
+          node tests/atlas-browser.cjs
+          node tests/predict.cjs
+          node tests/electrons.cjs

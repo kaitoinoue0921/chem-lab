@@ -1,0 +1,22 @@
+.exam46{margin:1.2em auto;padding:.7em 0;border-top:1px solid var(--line);max-width:49rem;line-height:1.9;scroll-margin-top:12px}
+.exam46 summary{font-weight:600;cursor:pointer;padding:.4em 0}
+.exam46 .problem46{font-size:1rem;color:var(--ink);line-height:1.85;margin:1rem 0;overflow-wrap:anywhere}
+.exam46 .problem46 fieldset{padding:0;min-width:0;margin:0;border:none}
+.exam46 .problem46 legend{display:block;padding:0;width:100%;max-width:100%;margin:0 0 1rem;font-weight:550;line-height:1.85}
+.exam46 .problem46 table{border-collapse:collapse;width:100%;min-width:0;font-size:.91rem;margin:0 0 1.15rem}
+.exam46 .problem46 th,.exam46 .problem46 td{font-variant-numeric:tabular-nums;padding:.45em .65em;text-align:left;border-bottom:1px solid var(--line);white-space:normal}
+.exam46 .problem46 th{background:var(--soft)}
+.exam46 .options46{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
+.exam46 .options46 button,.exam46 .next46{display:block;line-height:1.65;text-align:left;padding:.7em .85em;min-height:46px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;white-space:normal;overflow-wrap:anywhere}
+.exam46 button:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+.exam46 button[data-mark=yes],.exam46 .next46,.exam46 button:enabled:hover{color:var(--sea);border-color:var(--sea);background:var(--soft)}
+.exam46 button[data-mark=no]{border-color:#cc825f;text-decoration:line-through}
+.exam46 .result46 strong{display:block;color:var(--sea);margin:1.3em 0 .7em}
+.exam46 .result46 p,.exam46 .result46 details{line-height:1.9;margin:.7em 0;font-size:.98rem}
+.exam46 .origin46{margin:1em 0;padding:1em 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--sub)}
+.exam46 .origin46 a,.exam46 .problem46 .tag46{color:var(--sea)}
+.exam46 .origin46 a{text-decoration:underline;text-underline-offset:4px}
+.exam46 .problem46 .tag46,.exam46 .result46 .origin46 p,.exam46 #counts46,.exam46 .intro46{font-size:.88rem;line-height:1.85;margin:.55em 0;color:var(--sub)}
+.exam46 .result46 .trap46{border-inline-start:2px solid var(--muted);padding-inline-start:.8rem;color:var(--sub)}
+#field-predict{max-width:none}
+@media(max-width:820px){.exam46 .options46{grid-template-columns:1fr}.exam46 .problem46 th,.exam46 .problem46 td{font-size:.82rem;padding:.4em .3em}}
