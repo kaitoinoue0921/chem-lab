@@ -45,7 +45,7 @@ try{
  await p.click('.foot45 a:last-child');
  await p.waitForSelector('#quiz-ch-atom-config');
  await p.locator('#quiz-ch-atom-config .kz-q summary').first().click();
- await p.locator('#quiz-ch-atom-config select').first().selectOption('3');
+ await p.locator('#quiz-ch-atom-config .row43 [data-g="3"]').first().click();
  await p.reload();await p.waitForSelector('#quiz-ch-atom-config');
  assert(await p.locator('#quiz-ch-atom-config input').first().isChecked());
  await p.goto(root+'topics/ch-atom-en/');

@@ -22,16 +22,32 @@ function write(q,n){
  memory[id]={grade:n,next:Date.now()+[1,1,3,7][n]*86400000,count:(prev.count||0)+1,correct:(prev.correct||0)+Number(n>=2)};
  save();
  const cb=$('input[type=checkbox]',q);cb.checked=n>=2;cb.dispatchEvent(new Event('change',{bubbles:true}));
- stats()
+ stats();
+ if(typeof dispatchEvent==='function')dispatchEvent(new Event('chem-review'))
 }
+const say=v=>marks[v.grade]+'　'+(v.next<=Date.now()?'今日が復習日':Math.ceil((v.next-Date.now())/86400000)+'日後に復習');
 function grade(q,after){
- const label=el('label','grade43'),sel=el('select');
- label.append('理解度　',sel);sel.add(new Option('選ぶ',''));marks.forEach((t,i)=>sel.add(new Option(t,i)));
- const last=memory[q.dataset.kz]?.grade??($('input',q).checked?2:null);
- if(last!=null)label.append('　前回 '+marks[last]);
- sel.onchange=e=>{e.stopPropagation();if(sel.value==='')return;const n=+sel.value;write(q,n);label.replaceChildren(document.createTextNode((volatile?'一時記録':'記録済み')+' · '+marks[n]+' ／ '+[1,1,3,7][n]+'日後に復習'));after(n)};
- return label
+ const id=q.dataset.kz,base=memory[id]&&{...memory[id]};
+ const box=el('div','grade43'),out=el('p','out43'),row=el('div','row43');
+ box.setAttribute('role','group');box.setAttribute('aria-label','理解度');out.setAttribute('aria-live','polite');
+ out.textContent=base?'前回　'+say(base):'どこまでできた？';
+ const bs=marks.map((t,n)=>{
+ const b=el('button');b.type='button';b.textContent=t;b.dataset.g=n;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{
+ if(base)memory[id]=base;else delete memory[id]; // 押し直しは1回分として数える
+ write(q,n);bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ out.textContent=(volatile?'一時記録　':'記録しました　')+say(memory[id]);after(n)
+ };
+ return b});
+ row.append(...bs);box.append(row,out);return box
 }
+document.addEventListener('change',e=>{ // 「できた」を直接押したとき
+ const q=e.isTrusted&&e.target.matches('.kz-q>label input')&&e.target.closest('.kz-q[data-kz]');if(!q)return;
+ if(e.target.checked)write(q,2);else{delete memory[q.dataset.kz];save();stats();dispatchEvent(new Event('chem-review'))}
+ const old=$('.grade43',q);if(old&&$('details',q).open)old.replaceWith(grade(q,follow(q,$('details',q))))
+});
+const follow=(q,d)=>n=>{$(':scope>.follow43',d)?.remove();if(n<2){const box=el('div','follow43');d.append(box);transfer(q,box)}};
+window.chemReview=()=>memory;
 const bio={
  'ch-acidbase-buffer':'血液では CO₂ と HCO₃⁻ の比が pH に関わる。肺から CO₂ が出入りする開放系である点を、ビーカーの緩衝液と比べよう。',
  'ch-solution-osmotic':'赤血球の膜では水と溶質の通りやすさが異なる。水が移動して細胞の体積が変わるとき、膜を通りにくい溶質に注目しよう。',
@@ -75,7 +91,7 @@ for(const q of questions){
  d.addEventListener('toggle',()=>{
  if(!d.open)return;
  $('.grade43',d)?.remove();$('.follow43',d)?.remove();
- d.append(grade(q,n=>{if(n<2){const box=el('div','follow43');d.append(box);transfer(q,box)}}))
+ d.append(grade(q,follow(q,d)))
  })
 }
 function stats(){
@@ -98,7 +114,7 @@ function transfer(q,host){
  const v=variant(aid,q);
  const t=el('div');host.append(t);
  if(v){const d=el('details'),s=el('summary'),p=el('p');s.textContent='類題　'+v[0];p.textContent=v[1];d.append(s,p);t.append(d)}
- if(alt){const d=el('details'),s=el('summary');s.textContent=(alt.closest('article')===q.closest('article')?'同じ項目':'同じ単元')+'でもう一問　'+$('summary',alt).textContent;d.append(s,$('.kz-a',alt).cloneNode(true),grade(alt,()=>{}));t.append(d)}
+ if(alt){const d=el('details'),s=el('summary');s.textContent=(alt.closest('article')===q.closest('article')?'同じ項目':'同じ単元')+'でもう一問　'+$('summary>span:last-child',alt).textContent;d.append(s,$('.kz-a',alt).cloneNode(true),grade(alt,()=>{}));t.append(d)}
 }
 function variant(id,q){
  const k=2+Math.floor(Math.random()*8);
@@ -124,7 +140,7 @@ function next(){
  if(!q){stage.textContent='この範囲に残っている問題はありません。範囲を変えると新しく始められます。';return}
  const a=q.closest('article'),pair=el('div','pair43'),stem=el('div'),ans=el('details'),s=el('summary'),r=el('a');
  r.href='#i='+a.id;r.textContent='解説へ　'+$('h3',a).textContent;
- stem.textContent=$('summary',q).textContent;s.textContent='答えを見る';ans.append(s,$('.kz-a',q).cloneNode(true),grade(q,n=>{if(n<2)transfer(q,ans)}),r);pair.append(stem,ans);
+ stem.textContent=$('summary',q).textContent;s.textContent='答えを見る';ans.append(s,$('.kz-a',q).cloneNode(true),grade(q,follow(q,ans)),r);pair.append(stem,ans);
  const b=el('button','go43');b.textContent='次へ　残り '+queue.length+'問';b.onclick=next;stage.append(pair,b)
 }
 function start(){

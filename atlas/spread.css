@@ -66,3 +66,62 @@
 .gd-demo .kz-q>label{display:flex;align-items:center;gap:5px;font-size:.8rem;white-space:nowrap}
 @media(min-width:1000px){.gd-demo .kz-fig svg{min-width:0;width:100%}}
 .unit .topic-group a .sp-t{font:inherit;color:inherit}
+/* 理解度の4ボタン */
+.row43{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.row43 button{font:inherit;font-size:.8rem;line-height:1.4;min-height:40px;padding:5px 4px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer}
+.row43 button:hover{border-color:var(--ink)}
+.row43 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.unit .out43,#home .out43{font-size:.8rem;color:var(--sub);margin:6px 0 0}
+.unit .kz-q .grade43{margin:10px 0 14px}
+@media(max-width:600px){.row43{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 答えを開いたら、理解度と類題は問題の全幅を使う */
+.sp-r .kz-q>label:has(input:checked){color:var(--ink);font-weight:600}
+/* 苦手・復習 */
+.sp-pick{font:inherit;font-size:.88rem;font-weight:600;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:7px;padding:8px 14px;margin:0 0 12px;cursor:pointer}
+.sp-pick:disabled{opacity:.45;border-color:var(--line);cursor:default}
+.sp-pick[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.unit:not(.sp) .sp-pick,.unit.sp:not(.sp-on-cover)>.sp-pick{display:none}
+.unit .topic-group a .sp-badge{margin-left:auto;font:600 11px/1.5 inherit;font-size:11px;color:#e6a06a;white-space:nowrap}
+.unit .topic-group a .sp-badge+span{margin-left:0}
+.sp-bar .sp-tick{position:relative}
+.sp-bar .sp-tick.mark::after{content:"";position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#e6a06a}
+.sp-bar .sp-tick.off{opacity:.3}
+.sp-long .sp-ticks{order:9;width:100%;margin:0}
+/* 左ページの中は1列 */
+.sp-l :is(.graph43,.cols,.it-side){grid-template-columns:minmax(0,1fr)}
+/* 図の拡大 */
+.sp-can{position:relative}
+.sp-can svg{cursor:zoom-in}
+.unit .sp-zoomin{display:block;margin:4px 0 0 auto;font:inherit;font-size:12px;color:var(--sub);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+.sp-zoom{width:min(1180px,94vw);max-width:none;max-height:92vh;overflow:auto;padding:16px 20px 24px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.sp-zoom::backdrop{background:rgb(0 0 0/.55)}
+html[data-theme="light"] .sp-zoom{filter:invert(1) hue-rotate(180deg)}
+.sp-zoom .sp-shut{display:block;margin:0 0 8px auto;font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:7px;padding:6px 14px;cursor:pointer}
+.sp-zoom figure{margin:0;max-width:none}
+.sp-zoom figure svg{width:100%;max-width:none;max-height:none;height:auto;cursor:default}
+@media(min-width:800px){.sp-zoom figure svg{max-height:74vh}}
+@media(max-width:799px){.sp-zoom figure{overflow-x:auto}.sp-zoom figure svg{min-width:680px}}
+@media print{.sp-bar,.sp-zoomin,.sp-pick{display:none}}
+/* 目次：節の長さがそろわなくても詰めて並べる */
+@media screen and (min-width:851px){.sp .sp-toc{display:block;columns:2;column-gap:20px}.sp .sp-toc .topic-group{break-inside:avoid;margin-bottom:10px}}
+@media screen and (min-width:1000px){
+.sp .sp-toc{columns:3}
+.sp .sp-toc a{font-size:12.5px;padding:6px 3px;line-height:1.5}
+.sp .sp-toc h4{padding-top:4px}
+.sp-exam.sp-full{grid-template-columns:minmax(0,1fr)}
+.unit .sp-exam.sp-full>*{padding-inline:0;border-left:0}
+.sp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+.sp-two>*{margin:0;max-width:none}
+}
+/* 実際の色を示す見本は、明るい表示でも反転させない */
+html[data-theme="light"] .main .inorg-swatch .sample{filter:invert(1) hue-rotate(180deg)}
+.sp-where{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sp-ticks{margin:0}
+.unit:not(.sp) .sp-bar{display:flex}
+/* 答えと理解度は問題の全幅を使い、「できた」は右上に置く */
+.unit.sp .sp-r .kz-q{display:block;position:relative}
+.unit.sp .sp-r .kz-q>label{position:absolute;right:0;top:0}
+.unit.sp .sp-r .kz-q>details>summary{padding-right:78px}
+.sp-r>.knowledge-table{margin-top:26px}
+/* 要点の文中の太字は、本文と同じ大きさで続ける */
+.unit .focus>b:not(:first-child){display:inline;font-size:inherit;letter-spacing:inherit;color:inherit;margin:0}
