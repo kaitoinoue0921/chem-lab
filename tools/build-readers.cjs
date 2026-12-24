@@ -27,7 +27,7 @@ function generate(s){
 <form class="search-panel" id="search-panel" action="../../" hidden><input type="search" aria-label="知識検索" name="q" id="q" placeholder="用語・化学式を入力してEnter" required></form>
 <div class="episode45"><nav class="trail45"><a href="../../#field-atlas">全体マップ</a>　/　<a href="../../#i=read-${id}">${label}</a></nav>
 <article class="story45"><h1>${title}</h1>${body}</article>
-<nav class="foot45"><a href="../../#i=${id}">単元ノートへ</a><a href="../../#i=quiz-${id}">短問で確かめる →</a></nav></div></main></div>
+<nav class="foot45"><a href="../../#i=${id}">単元ノートへ</a><a href="../../#i=predict-${id.slice(3)}">共テ予想を解く</a><a href="../../#i=quiz-${id}">短問で確かめる →</a></nav></div></main></div>
 ${controls}
 <script>
 const btn=document.querySelector('#search-toggle'),panel=document.querySelector('#search-panel');
