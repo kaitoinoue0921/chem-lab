@@ -31,7 +31,8 @@ await p.goto(root+'#i=principle-electrons');
 await p.click('#principle-electrons .inside46>summary');
 await p.locator('#principle-electrons .inside46 button').filter({hasText:answers[0]}).click();
 assert.match(await p.locator('#principle-electrons .inside46 strong').innerText(),/正解/);
-await p.goto(root+'#i=predict-matter-filter');
+await p.goto(root+'topics/ch-matter-filter/');
+await p.click('.foot45 a[href="../../#i=predict-matter-filter"]');
 await p.waitForSelector('#predict-matter-filter[open] .options46 button');
 assert.deepEqual(errors,[]);console.log('PASS predictions',width,'12/12 keys checked, storage and review');await p.close()
 }}finally{await b.close()}
