@@ -11,6 +11,8 @@ try{
  await p.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
  await p.goto(root+'#i=principle-electrons');
  await p.waitForSelector('#principle-electrons .story45');
+ assert.equal(await p.locator('.story45').count(),10);
+ assert.equal(await p.locator('#ch-atom-config .ref45 a[href="#i=principle-electrons"]').count(),1);
  assert.equal(await p.locator('#principle-electrons .story45 svg circle[transform]').count(),30);
  assert.equal(await p.locator('article.item [data-kz]').count(),584);
  assert.equal(await p.locator('.story45').count(),10);
