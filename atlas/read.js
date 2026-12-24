@@ -100,6 +100,14 @@ function transfer(q,host){
 }
 function variant(id,q){
  const k=2+Math.floor(Math.random()*8);
+ if(id==='ch-atom-config'){
+ const names=['Mg','Al','Si','P','S','Cl'],z=12+(k-2)%6;
+ return [names[z-12]+'（原子番号'+z+'）の中性原子の電子配置と価電子の数は？','内側から2・8・'+(z-10)+'。この典型元素の価電子は'+(z-10)+'個。電子数の合計は原子番号に一致します。']
+ }
+ if(id==='ch-mol-mol')return ['水'+9*k+' gに水素原子は何mol含まれる？（H＝1、O＝16）','水分子は'+9*k+' ÷ 18 = '+k/2+' mol。水素原子はその2倍で '+k+' mol。'];
+ if(id==='ch-acidbase-curve')return ['0.10 mol/L の酢酸'+5*k+' mLを0.050 mol/LのNaOHで中和するとき、当量点の滴下量と液性は？','1対1で反応するため '+10*k+' mL。生成した酢酸イオンが加水分解するため塩基性です。'];
+ if(id==='ch-equil-k')return ['A ⇄ B の平衡時に [A] = 0.10、[B] = 0.'+k+'0 mol/L。濃度平衡定数は？','K = [B] / [A] = '+k+'。速度が等しいことから濃度が等しいとはいえません。'];
+ if(id==='ch-solution-solubility'&&k%2===0)return ['高温の飽和水溶液'+90*k+' gを冷却。水100 gあたりの溶解度は80 gから20 gへ。蒸発せず無水物が析出すると何g？','飽和水溶液180 gにつき水100 gなので、水は'+50*k+' g。析出量は60 × '+k/2+' = '+30*k+' g。溶液の質量をそのまま水の質量として使わない。'];
  if(id==='ch-solution-solubility'||(id==='ch-matter-filter'&&$('summary',q).textContent.includes('硝酸')))return ['水'+100*k+' gに物質を飽和させて冷やす。溶解度が水100 gあたり80 gから25 gになるときの析出量は？（蒸発なし、無水物）','(80 − 25) × '+k+' = '+55*k+' g。溶液ではなく水の質量に合わせて換算する。'];
  if(/ch-mol-(conc|dilute|prep)$/.test(id))return ['1.0 mol/Lの溶液'+10*k+' mLを全量500 mLにした。濃度は？','溶質の量は一定。1.0 × '+10*k+' / 500 = '+(k*.02).toFixed(2)+' mol/L。'];
  if(/ch-gas-(boyle|eos)$/.test(id))return ['一定量の理想気体を等温で体積の1/'+k+'に圧縮。圧力は？','PV が一定なので'+k+'倍。'];
@@ -158,8 +166,9 @@ const sims=[
 ];
 box.innerHTML='<label>テーマ　<select>'+sims.map(([t])=>'<option>'+t+'</option>').join('')+'</select></label><div class="graph43"><div></div><div><svg role="img" viewBox="0 0 310 165"></svg><output aria-live="polite"></output></div></div><p></p><a>本文で仕組みを読む →</a>';
 const choice=$('select',box);
-function render(){
- const [title,id,inputs,calc]=sims[choice.selectedIndex];
+function render(){drawLab(box,choice.selectedIndex)}
+function drawLab(box,index){
+ const [title,id,inputs,calc]=sims[index];
  const fields=$('.graph43>div',box);
  fields.innerHTML=inputs.map(([t,min,max,val,step=1])=>'<label>'+t+'　<b></b><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>').join('');
  $('a',box).href='#i=ch-'+id;
@@ -169,8 +178,32 @@ function render(){
  };fields.oninput()
 }
 choice.onchange=render;render();
-sims.forEach(([,id],i)=>{
- const a=ids('ch-'+id),link=el('a');link.textContent='図を動かす';link.href='#field-labs-'+i;$('.trail43',a).append('　/　',link)
+const prompts=[
+ ['水の量を2倍にすると、同じ温度で析出量はどう変わる？','溶解度は水100 gあたりの値です。冷却前後の差が一定なら析出量は水の量に比例します。'],
+ ['25 mLの少し前と少し後で、pHはどれほど違う？','強酸と強塩基の例です。当量点を境に過剰なイオンがH⁺からOH⁻に入れ替わります。'],
+ ['温度と体積をどちらも2倍にすると圧力は？','一定量では圧力は絶対温度に比例し体積に反比例するので、比が変わらなければ圧力は同じです。'],
+ ['体積を小さくすると、AとBのどちらの物質量が増える？','圧縮すると気体の粒子数が少ないB側へ移ります。Aの物質量が減っても濃度は別に確認します。'],
+ ['活性化障壁を低くすると、反応前後の差は変わる？','触媒は反応経路を変えます。出発点と終点の高さは同じままです。'],
+ ['電池と銅の電解精錬で、同じ電子量なら銅の析出量は？','どちらもCu²⁺に電子2個を渡すため、同じ電気量と電流効率なら銅の析出量も同じです。'],
+ ['同じ酸化条件で、第1級と第2級の生成物はどう違う？','OHのつく炭素上の水素の数を比較すると、第1級はアルデヒド、第2級はケトンに進む違いが読めます。'],
+ ['回転させると、分子の結合角も変わる？','投影した角度は変化しますが、モデル内の原子どうしの位置関係は保たれます。']
+];
+const extras={0:['matter-filter'],3:['equil-k'],7:['bond-polar']};
+sims.forEach(([title,id],i)=>{
+ for(const suffix of [id,...(extras[i]||[])]){
+ const a=ids('ch-'+suffix);if(!a)continue;
+ const d=el('details','lab45'),summary=el('summary'),panel=el('div','labPanel45');
+ summary.textContent='図を動かす　'+title;
+ panel.innerHTML='<p class="predict45"></p><div class="graph43"><div></div><div><svg role="img" viewBox="0 0 310 165"></svg><output aria-live="polite"></output></div></div><div class="caption45"></div><a hidden></a><details><summary>理由を確かめる</summary><p></p></details>';
+ $('.predict45',panel).textContent=prompts[i][0];
+ $('details p',panel).textContent=prompts[i][1];
+ const caption=$('.caption45',panel);
+ const model=el('div');model.append($('.graph43',panel),el('p'),$('a',panel));caption.replaceWith(model);
+ d.append(summary,panel);
+ const anchor=one(a,'.story45')||one(a,'.kz-pat')||one(a,'.item-head');
+ anchor.after(d);
+ d.ontoggle=()=>{if(d.open&&!$('input',model))drawLab(model,i)};
+ }
 });
 function route(){
  const hash=location.hash.slice(1),target=ids(hash.replace(/^i=/,''));

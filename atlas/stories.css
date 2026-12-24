@@ -23,3 +23,13 @@
 .episode45 .story45 h1{font-size:clamp(1.55rem,2.8vw,2.1rem);margin-top:.8em}
 .episode45 .trail45{margin-top:0}
 @media(max-width:560px){.story45 figure{padding:.9em .25em}.story45 td,.story45 th{padding:.5em .22em}.story45 aside{padding:.3em .7em}}
+
+.lab45{margin:1.2em 0;border-block:1px solid var(--line);padding:.6em 0}
+.lab45 summary{padding:.45em 0;cursor:pointer;color:var(--sea);font-size:.94rem;font-weight:600}
+.labPanel45{padding:.65em 0;line-height:1.85;font-size:.94rem}
+.labPanel45 .predict45{margin:0 0 1em;font-weight:650}
+.labPanel45 .graph43{padding:1em;background:var(--soft);align-items:center;gap:1rem;margin-bottom:1em}
+.labPanel45 .graph43>*{min-width:0}.labPanel45 label{display:block;margin:.65rem 0}
+.labPanel45 input{display:block;accent-color:var(--sea);width:100%;min-height:32px}
+.labPanel45 svg{color:var(--sea);width:100%;max-width:460px;display:block;margin:auto}
+.labPanel45 output{display:block;text-align:center;font-weight:600}

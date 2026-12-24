@@ -22,6 +22,16 @@ try{
   assert.equal(await story.locator('figure').count(),1);
   assert.equal(await story.locator('.source45 a[href^="topics/"]').count(),1);
  }
+ assert.equal(await p.locator('.lab45').count(),11);
+ for(const id of ['ch-acidbase-curve','ch-bond-polar','ch-equil-k','ch-matter-filter']){
+ await p.evaluate(id=>location.hash='i='+id,id);
+ await p.click('#'+id+' .lab45>summary');
+ await p.waitForSelector('#'+id+' .lab45 input');
+ const lab=p.locator('#'+id+' .lab45');
+ await lab.locator('input').first().evaluate(x=>{x.value=x.max;x.dispatchEvent(new Event('input'))});
+ assert((await lab.locator('output').textContent()).length>1);
+ assert(!/NaN|undefined|Infinity/.test(await lab.innerHTML()));
+ }
  await p.goto(root+'#i=principle-electrons');
  await p.click('#theme-toggle');
  await p.click('#principle-electrons .source45 a[href^="topics/"]');
