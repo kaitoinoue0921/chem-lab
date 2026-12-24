@@ -27,8 +27,8 @@ const variant=new Function(js.slice(js.indexOf('function variant('),js.indexOf('
 for(let i=0;i<100;i++)for(const id of ['ch-solution-solubility','ch-mol-conc','ch-gas-eos','ch-electro-daniell','ch-acidbase-ph','ch-mol-mol','ch-atom-config','ch-acidbase-curve','ch-equil-k']){const pair=variant(id);assert.equal(pair.length,2);assert(!/NaN|undefined|Infinity/.test(pair.join()))}
 const selection=new Function('questions','filter','due','memory','next','let queue=[];'+js.slice(js.indexOf('function start()'),js.indexOf('filter.onchange'))+';start();return queue');
 const list=Array.from(html.matchAll(/<article class="item knowledge-article" data-tier="(\w+)"[^>]*>([\s\S]*?)<\/article>/g)).flatMap(([,tier,body])=>[...body.matchAll(/data-kz="([^"]+)"/g)].map(([,kz])=>({dataset:{kz},closest:()=>({dataset:{tier}})})));
-assert.equal(list.length,632);
+assert.equal(list.length,664);
 const g=f=>selection(list,{value:f},q=>q===list[0],{[list[1].dataset.kz]:{grade:1}},()=>{});
-assert.equal(g('due')[0],list[0]);assert.equal(g('weak')[0],list[1]);assert.equal(g('all').length,632);
-assert.equal(['must','core','skip'].map(f=>g(f).length).reduce((a,b)=>a+b),632);
+assert.equal(g('due')[0],list[0]);assert.equal(g('weak')[0],list[1]);assert.equal(g('all').length,664);
+assert.equal(['must','core','skip'].map(f=>g(f).length).reduce((a,b)=>a+b),664);
 console.log('PASS 900 generated variants, review filters and 3 levels');

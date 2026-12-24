@@ -3,8 +3,14 @@ const fs=require('node:fs'),path=require('node:path');
 function generate(s){
  const files={},base="https://kaitoinoue0921.github.io/chem-lab/atlas/";
  const styles=[...s.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n');
- files['atlas/topics/frame.css']=styles;
+ // 記事ページには階層目次のスクリプトがないので、隠してある単元リンクを表示に戻す
+ files['atlas/topics/frame.css']=styles+'\n#unit-nav>a[data-unit]{display:flex}#unit-nav>.grp{display:block}\n';
  const shell=s.slice(s.indexOf('<body>'),s.indexOf('<div class="search-panel"')).replaceAll('href="#','href="../../#');
+ // 記事ページの単元一覧は、今の単元の見出しから作る
+ const units=[...s.matchAll(/<section class="unit"[^>]*id="u-([bc]\d\w)"[^>]*>[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(m=>[m[1],m[2].replace(/<(\w+)[^>]*>[\s\S]*?<\/\1>/g,'').replace(/<[^>]*>/g,'').trim()]);
+ if(units.length!==21||units.some(u=>!u[1]))throw Error('Check the unit titles');
+ const link=([id,t])=>`<a data-unit="${id}" href="../../#u=${id}">${t}</a>`,pick=k=>units.filter(u=>u[0][0]===k).map(link).join('');
+ const nav='<nav aria-label="単元一覧" class="side" id="unit-nav"><a href="../../#home">INDEX / 単元一覧</a><div class="grp">化学基礎</div>'+pick('b')+'<div class="grp">化学</div>'+pick('c')+'<div class="grp">原理・辞典（共通）</div>'+[['principles','化学の根本原理'],['inquiries','思考の問い'],['dictionary','化学横断辞典']].map(link).join('')+'</nav>';
  const controls=s.match(/<script id="r034-ui-controls-script">[\s\S]*?<\/script>/)[0];
  const data=[...s.matchAll(/<section class="story45" id="read-([^"]+)" data-topic="[^"]+" data-label="([^"]+)"><h4>(.*?)<\/h4>([\s\S]*?)<\/section><!--story-end-->/g)];
  const ids=new Set(data.map(d=>d[1]));
@@ -15,14 +21,14 @@ function generate(s){
  links.push(url);
  const text=fragment.match(/<p>(.*?)<\/p>/)[1].replace(/<[^>]*>/g,'').replaceAll('"','&quot;');
  const unit=s.match(new RegExp('<article class="item knowledge-article"[^>]+data-unit="([^"]+)" id="'+id+'">'))[1];
- const shared=shell.replace('href="../../#u='+unit+'"','aria-current="page" href="../../#u='+unit+'"');
+ const shared=shell.replace(/<nav [^>]*id="unit-nav">[\s\S]*?<\/nav>/,()=>nav).replace('href="../../#u='+unit+'"','aria-current="page" href="../../#u='+unit+'"');
  const body=fragment.replace(/　·　<a href="topics\/[^"]+">この記事のURL<\/a>/,'').replaceAll('<h5>','<h2>').replaceAll('</h5>','</h2>');
  const html=`<!doctype html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b">
 <title>${label}｜${title}｜Chemistry Atlas</title>
 <meta name="description" content="${text}"><link rel="canonical" href="${url}">
 <script>try{if(localStorage.getItem("chem-atlas-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
-<link rel="stylesheet" href="../frame.css?v=45"><link rel="stylesheet" href="../../read.css?v=43"><link rel="stylesheet" href="../../stories.css?v=45">
+<link rel="stylesheet" href="../frame.css?v=53"><link rel="stylesheet" href="../../read.css?v=43"><link rel="stylesheet" href="../../stories.css?v=45">
 </head>${shared}
 <form class="search-panel" id="search-panel" action="../../" hidden><input type="search" aria-label="知識検索" name="q" id="q" placeholder="用語・化学式を入力してEnter" required></form>
 <div class="episode45"><nav class="trail45"><a href="../../#field-atlas">全体マップ</a>　/　<a href="../../#i=read-${id}">${label}</a></nav>

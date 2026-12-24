@@ -14,7 +14,7 @@ try{
  assert.equal(await p.locator('.story45').count(),10);
  assert.equal(await p.locator('#ch-atom-config .ref45 a[href="#i=principle-electrons"]').count(),1);
  assert.equal(await p.locator('#principle-electrons .story45 svg circle[transform]').count(),30);
- assert.equal(await p.locator('article.item [data-kz]').count(),632);
+ assert.equal(await p.locator('article.item [data-kz]').count(),664);
  assert.equal(await p.locator('.story45').count(),10);
  for(const id of ids){
   await p.evaluate(id=>location.hash='i=read-'+id,id);
