@@ -10,7 +10,7 @@ const {chromium}=require("playwright"),assert=require("node:assert");
  const run=f=>p.evaluate(f);
  assert.equal(await p.locator('article.item').count(),228);
  assert.equal(await p.locator('.quiz43').count(),228);
- assert.equal(await p.locator('.quiz43 [data-kz]').count(),742);
+ assert.equal(await p.locator('.quiz43 [data-kz]').count(),780);
  assert.equal(await p.locator('#field-atlas a[href^="#u="]').count(),21);
  assert(await run(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await p.click('a[href="#i=principle-electrons"]');
