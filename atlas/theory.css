@@ -33,6 +33,7 @@
 .nt-warn b,.nt-same b,.nt-q b{display:block;font-size:12.5px;color:#ff9d8d}
 .nt-same{border-color:#7b6aa3}.nt-same b{color:#c5a8ff}
 .nt-q{border:0;background:var(--raised);font-size:16px}.nt-q b{color:var(--nt)}
+.nt-st>div b{color:var(--nt)}.nt-r>p:not([class]){font-size:14px;color:var(--sub);margin-top:8px}
 .nt-back{margin-top:12px!important;font-size:13px;color:var(--sub)}.nt-back a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .nt-tip{font-size:13.5px;color:var(--sub)}
 .nt-ck{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:12px!important;font-size:14.5px;font-weight:650;cursor:pointer}.nt-ck input{width:20px;height:20px;accent-color:var(--nt)}
@@ -43,6 +44,7 @@
 .nt-x{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.nt-xh{grid-column:1/-1}
 .nt-x>div+div{padding-left:28px;border-left:1px solid var(--line)}.nt-x>.nt-xh+div{padding-right:28px}
 }
+@media(max-width:999px){.nt-x>div+div{margin-top:22px}}
 @media(max-width:600px){.nt-two{grid-template-columns:minmax(0,1fr)}}
 .nt-r .tx[data-d="0"],.nt-l .tx[data-d="0"],.nt-x .tx[data-d="0"]{overflow:visible}
 @media print{.nt-f{--red:#b3261e;--blue:#1c4f8f;--amb:#8a5a00;--grn:#1c6b50;--pur:#5b3f9a;--body:#e8eaf0;--figbg:#fff;--paper:#fff;--ac:#7a4a20}}
