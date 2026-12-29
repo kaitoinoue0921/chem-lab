@@ -3,9 +3,9 @@
 import importlib, re, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'src/figs'))
+sys.path[:0] = [str(ROOT / 'src/figs'), str(ROOT / 'src/theory')]
 import kit
-CO = dict(red='#c2412d', blue='#2563a8', amb='#b06a00', grn='#2c7a4b', pur='#6b4aa3', ink='#1d2b3a', sub='#6d7b88', line='#d9dfe3', body='#e3ebf3', soft='#eef1ee', figbg='#ffffff')
+CO = dict(red='#c2412d', blue='#2563a8', amb='#b06a00', grn='#2c7a4b', pur='#6b4aa3', ink='#1d2b3a', sub='#6d7b88', line='#d9dfe3', body='#e3ebf3', soft='#eef1ee', figbg='#ffffff', ac='#7d3a22', paper='#ffffff')
 mod, out = sys.argv[1], Path(sys.argv[2]); only = sys.argv[3:]
 importlib.import_module(mod); out.mkdir(parents=True, exist_ok=True)
 fs = []

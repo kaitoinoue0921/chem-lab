@@ -162,6 +162,9 @@ class Fig:
     def pill(self, x, y, s, c=B, z=13):
         w = tw(s, z) + 16; self.r(x - w / 2, y - 12, w, 22, c, None, rx=11)
         return self.t(x, y + 4, s, BG, z=z, b=True, halo=False)
+    def num(self, x, y, k):
+        """図の下の説明 ①②③ と同じ番号の丸。(x,y) は丸の中心"""
+        self.c(x, y, 9.5, 'ac', BG, 1.6); return self.t(x, y + 4.8, str(k), 'paper', z=13, b=True, halo=False)
     def note(self, x, y, s, c=G, z=14, a='m'): return self.t(x, y, s, c, a, z, True)
     # --- 書き出し
     def lint(self):
