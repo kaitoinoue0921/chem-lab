@@ -67,3 +67,8 @@ def benz(F, x, y, r=24, c=INK, ring=True, w=2.2):
     F.pg(q, BG, c, w)
     if ring: F.c(x, y, r * .55, 'none', c, w * .75)
     return q
+def sub(F, x, y, r, i, s, c=INK, L=13, z=14):
+    """benz(F,x,y,r) の頂点 i（上から時計回り）に基 s を付ける"""
+    a = i * math.pi / 3; ux, uy = sin(a), -cos(a); F.l(x + r * ux, y + r * uy, x + (r + L) * ux, y + (r + L) * uy, INK, 2.2, chk=False)
+    if i % 3 == 0: return F.t(x, y + uy * (r + L) + (-5 if i == 0 else 15), s, c, 'm', z, True, ok=True)
+    return F.t(x + ux * (r + L) + (3 if ux > 0 else -3), y + uy * (r + L) + 5, s, c, 's' if ux > 0 else 'e', z, True, ok=True)
