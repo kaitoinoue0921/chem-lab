@@ -27,6 +27,7 @@ def put(body, id):
         if not any('kz-more' in k[3] for k in kids(body)):   # くわしい解説がない項目には、前の図の置き場を作る
             at = next(k for k in kids(body) if 'kz-next' in k[3])[1]; body = body[:at] + '<details class="kz-more"><summary></summary></details>' + body[at:]
         body, n = re.subn(r'(<details class="kz-more"(?: open)?><summary>)[^<]*(</summary>)', lambda m: f'{m[1]}{"くわしい解説・" if len(m[0]) != 44 else ""}これまでの図{"・思考の問い" if len(m[0]) != 44 else ""}{m[2]}<!--old--><div class="nt-old">{old}</div><!--/old-->', body, count=1); assert n == 1, id
+    if id == 'ch-atom-table': body = body.replace('くわしい解説・これまでの図・思考の問い</summary>', 'くわしい解説・118元素の周期表・これまでの図</summary>', 1)   # 周期表の置き場がわかる見出しを残す
     L, R = dsl.TH[id]; set_ = next(k for k in kids(body) if 'kz-set' in k[3])
     if id in dsl.EX: at = next(k for k in kids(body) if 'kz-more' in k[3])[0]; body = body[:at] + '<!--ntx-->' + dsl.EX[id] + '<!--/ntx-->' + body[at:]
     top = max(k[1] for k in kids(body) if 'item-head' in k[3] or 'nx-top' in k[3])   # 写真などより先に、図と説明を置く

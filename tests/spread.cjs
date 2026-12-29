@@ -16,7 +16,7 @@ const {chromium}=require("playwright"),assert=require("node:assert");
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(width>1000)assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.sp-now .sp-l svg')].filter(s=>s.clientWidth&&s.getBoundingClientRect().right>s.closest('.sp-l').getBoundingClientRect().right+1).length),0);
  }
- assert.equal(new Set([...seen].map(x=>x.split(':')[0])).size,12);assert.equal(seen.size,16);
+ assert.equal(new Set([...seen].map(x=>x.split(':')[0])).size,12);assert.deepEqual(['main','drill','extra'].map(k=>[...seen].filter(x=>x.endsWith(':'+k)).length),[12,6,2]);
  assert(await p.locator('.sp-exam.sp-now .nx-l a').first().isVisible());assert(await p.locator('#u-b2a .sp-next').isDisabled());
  await p.click('#u-b2a .sp-exam .topic-group a');await p.waitForFunction(()=>document.querySelector('.unit:not([hidden]) .sp-now').id==='ch-atom-isotope'||document.querySelector('.unit:not([hidden]) .sp-now').id==='ch-atom-config');
  await p.goto('http://localhost:8123/atlas/#i=ch-atom-ion');
