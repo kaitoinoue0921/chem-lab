@@ -19,7 +19,7 @@ const OUT=process.env.OUT||'shots',SHOT=(process.env.SHOT||'').split(',').filter
    for(;;){
     const s=await p.evaluate(U=>{
      const W=document.documentElement.clientWidth,a=document.querySelector(U+' article.sp-now'),vis=e=>e.offsetParent!==null;
-     const over=[...document.querySelectorAll(U+' *')].filter(x=>vis(x)&&!x.closest('svg,.katex,.nt-eq,.nt-tbl,.sp-ticks,.knowledge-table,.atlas-viewport,.kz-scroll,.tx,.r24-figure')&&x.getBoundingClientRect().right>W+1).slice(0,2).map(x=>x.className||x.tagName);
+     const over=[...document.querySelectorAll(U+' *')].filter(x=>vis(x)&&!x.closest('svg,.katex,.nt-eq,.nt-tbl,.sp-ticks,.knowledge-table,.atlas-viewport,.kz-scroll,.pt-scroll,.tx,.r24-figure')&&x.getBoundingClientRect().right>W+1).slice(0,2).map(x=>x.className||x.tagName);
      const nt=a&&[...a.querySelectorAll('.nt-l,.nt-r,.nt-x')].filter(vis);
      return {id:a?a.id+'-'+a.dataset.part:document.querySelector(U+' .sp-exam.sp-now')?'exam':'top',nt:nt?nt.map(x=>x.className).join():'',over:document.documentElement.scrollWidth>W+1||over.length?over.join()||'?':'',err:a?a.querySelectorAll('.katex-error').length:0,raw:nt?nt.some(x=>/\\[a-z]{2,}|\$/.test([...x.querySelectorAll('*')].filter(e=>!e.closest('.katex')).map(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join('')).join(' '))):false,
       num:nt?nt.filter(x=>x.matches('.nt-l')).every(x=>x.querySelectorAll('.nt-num li').length===[...x.querySelectorAll('.nt-f text')].filter(t=>/--paper/.test(t.getAttribute('style'))).length):true,H:document.documentElement.scrollHeight}
