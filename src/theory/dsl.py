@@ -22,7 +22,11 @@ def adv(t, b): return more('高校の先：' + t, b)
 def two(k, *a): return f'<div class="nt-two"><b>{k}</b><ul>' + ''.join(f'<li>{x}</li>' for x in a) + '</ul></div>'
 def scope(*a): return two('成り立つ範囲', *a)
 def lim(*a): return two('極端な場合', *a)
-def tbl(head, *rows): return '<div class="nt-tbl"><table><tr><td></td>' + ''.join(f'<th scope="col">{x}</th>' for x in head) + '</tr>' + ''.join('<tr><th scope="row">' + r[0] + '</th>' + ''.join(f'<td>{x}</td>' for x in r[1:]) + '</tr>' for r in rows) + '</table></div>'
+def tbl(head, *rows):
+    """head は、行の名前の列を除いた見出し。行と同じ数だけ書けば、先頭が左上の見出しになる"""
+    n_ = {len(r) for r in rows}; assert n_ in ({len(head)}, {len(head) + 1}), ('表の列の数が合わない', head)
+    top = f'<th scope="col">{head[0]}</th>' if n_ == {len(head)} else '<td></td>'; cols = head[1:] if n_ == {len(head)} else head
+    return '<div class="nt-tbl"><table><tr>' + top + ''.join(f'<th scope="col">{x}</th>' for x in cols) + '</tr>' + ''.join('<tr><th scope="row">' + r[0] + '</th>' + ''.join(f'<td>{x}</td>' for x in r[1:]) + '</tr>' for r in rows) + '</table></div>'
 def _goal(g): return f'<p class="nt-goal"><b>できるようになること</b>{g}</p>'
 def T(id, focus, goal, nums, right, back=None):
     """id＝図鑑の項目。back＝(項目, 名前) 先に読む項目"""
