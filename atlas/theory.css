@@ -1,0 +1,50 @@
+/* 図と短い説明（.nt-l 左・.nt-r 右）と、段階を追って解く演習（.nt-x）。中身は src/theory から tools/theory.py が入れる */
+.nt-l,.nt-r,.nt-x{--nt:#c6b18d;font-size:15.5px;line-height:1.75}
+.nt-l>*,.nt-r>*,.nt-x>*{margin:0}
+.nt-focus{border-left:3px solid var(--ink);padding:2px 0 2px 14px;font-size:17px;font-weight:650;line-height:1.7}
+.nt-goal{margin-top:10px!important;font-size:13.5px;color:var(--sub)}.nt-goal b{color:var(--nt);font-size:12.5px;margin-right:10px}
+.nt-f{--red:#ff8d7c;--blue:#7fb2ff;--amb:#e8b552;--grn:#7fd1a4;--pur:#c5a8ff;--body:#2b3040;--figbg:#09090b;--paper:#111;--ac:#c6b18d;margin:16px 0 8px!important}
+.nt-f svg{display:block;width:100%;max-width:470px;height:auto;margin:0 auto;font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.nt-f .i{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}
+.nt-f .h{paint-order:stroke;stroke:var(--figbg);stroke-width:4px;stroke-linejoin:round}
+.sp-zoom .nt-f svg{max-width:none}
+.nt-num{list-style:none;padding:0;counter-reset:n}
+.nt-num li{counter-increment:n;position:relative;padding:5px 0 5px 34px;font-size:16px}
+.nt-num li::before,.nt-st>summary i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--nt);color:#111;font:700 13px/1 system-ui,sans-serif}
+.nt-num li::before{content:counter(n);position:absolute;left:1px;top:8px}
+.nt-r h4,.nt-x h4{font-size:15px;color:var(--nt);margin:0 0 8px}
+.nt-eq{background:var(--raised);border-radius:8px;padding:10px 14px;text-align:center;overflow-x:auto}
+.nt-eq .katex-display{margin:4px 0;padding:0}
+.nt-tbl{overflow-x:auto;margin-top:12px!important}
+.unit .nt-tbl table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;margin:0}
+.unit .nt-tbl :is(th,td){border:1px solid var(--line);padding:6px 10px;text-align:left;font-weight:400;background:none}
+.unit .nt-tbl th{font-weight:700;background:var(--raised)}
+.nt-why,.nt-st{border:1px solid var(--line);border-radius:8px;margin-top:9px!important}
+.nt-why>summary,.nt-st>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:42px;padding:7px 14px;font-weight:650;font-size:14.5px;line-height:1.6}
+:is(.nt-why,.nt-st)>summary::-webkit-details-marker{display:none}
+:is(.nt-why,.nt-st)>summary::after{content:"＋";margin-left:auto;color:var(--nt);flex:none}
+:is(.nt-why,.nt-st)[open]>summary::after{content:"−"}
+.nt-st>summary i{flex:none}
+:is(.nt-why,.nt-st)>div{background:var(--raised);border-radius:0 0 7px 7px;padding:10px 16px}
+.nt-why ol{margin:0;padding-left:1.4em}.nt-why li{margin:5px 0;line-height:1.9}.nt-why p{margin:0}
+.nt-two{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0 10px;margin-top:12px!important;font-size:14.5px}
+.nt-two>b{color:var(--nt);font-size:13px;line-height:1.95}.nt-two ul{margin:0;padding-left:1.1em}
+.nt-warn,.nt-same,.nt-q{margin-top:12px!important;border:1px solid #a86a5f;border-radius:8px;padding:8px 14px;font-size:14.5px}
+.nt-warn b,.nt-same b,.nt-q b{display:block;font-size:12.5px;color:#ff9d8d}
+.nt-same{border-color:#7b6aa3}.nt-same b{color:#c5a8ff}
+.nt-q{border:0;background:var(--raised);font-size:16px}.nt-q b{color:var(--nt)}
+.nt-st>div b{color:var(--nt)}.nt-r>p:not([class]){font-size:14px;color:var(--sub);margin-top:8px}
+.nt-back{margin-top:12px!important;font-size:13px;color:var(--sub)}.nt-back a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.nt-tip{font-size:13.5px;color:var(--sub)}
+.nt-ck{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:12px!important;font-size:14.5px;font-weight:650;cursor:pointer}.nt-ck input{width:20px;height:20px;accent-color:var(--nt)}
+.nt-x>.nt-xh{font-family:var(--serif-ja);font-size:20px;color:var(--ink);padding-bottom:8px;margin-bottom:14px}
+.nt-old{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.unit.sp .sp-r .nt-r+.quiz43{margin-top:22px}
+@media(min-width:1000px){
+.nt-x{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.nt-xh{grid-column:1/-1}
+.nt-x>div+div{padding-left:28px;border-left:1px solid var(--line)}.nt-x>.nt-xh+div{padding-right:28px}
+}
+@media(max-width:999px){.nt-x>div+div{margin-top:22px}}
+@media(max-width:600px){.nt-two{grid-template-columns:minmax(0,1fr)}}
+.nt-r .tx[data-d="0"],.nt-l .tx[data-d="0"],.nt-x .tx[data-d="0"]{overflow:visible}
+@media print{.nt-f{--red:#b3261e;--blue:#1c4f8f;--amb:#8a5a00;--grn:#1c6b50;--pur:#5b3f9a;--body:#e8eaf0;--figbg:#fff;--paper:#fff;--ac:#7a4a20}}

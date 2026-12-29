@@ -2,12 +2,13 @@
 (()=>{
 'use strict';
 const ON=[...document.querySelectorAll('.unit:has(>article.item)')].map(u=>u.dataset.unit).filter(u=>/^[bc]\d/.test(u)),KEY='chem-atlas-view';
-const HEAD='.trail43,.item-head,.pz-go,.nx-top',RIGHT='.quiz43,.exam46';
+const HEAD='.trail43,.item-head,.pz-go,.nx-top',RIGHT='.quiz43,.exam46,.nt-r';
 // 幅の要る読み物・周期表・比較表は、それぞれ別の見開きにする
 const small=t=>{const r=t.querySelectorAll('tr');return r.length<=2||r.length<=5&&r[0]?.children.length<=3}; // 小さい表は左ページに置く
 const VIS='.atlas-figure,.knowledge-visual',MAP='.org-map,.inorg-figure';
-// main＝左右の本文、extra＝読み物・周期表、table＝資料（主な図のほかにある表と図）
+// main＝左右の本文、drill＝段階を追って解く演習、extra＝読み物・周期表、table＝資料（主な図のほかにある表と図）
 const partOf=(c,kids)=>{
+ if(c.matches('.nt-x'))return 'drill';
  if(c.matches('.pz,.story45'))return 'extra';
  const fig=kids.some(k=>k.matches('figure:not(.atlas-figure)'));
  if(c.matches(VIS))return fig||c.matches(MAP)?'table':'main';
@@ -33,8 +34,8 @@ function make(unit){
  for(const c of unit.children){if(c.matches('h3.sec'))s=c;else if(arts.includes(c))sec.set(c,s)}
  const pages=[{art:null,part:null}];
  for(const a of arts){
-  const has=new Set(['main'].concat(orig.get(a).map(c=>partOf(c,orig.get(a))))),parts=['main','extra','table'].filter(x=>has.has(x));
-  if(a.querySelector(':scope>.pz'))parts.unshift(...parts.splice(1,1)); // 周期表は表そのものを先に見せる
+  const has=new Set(['main'].concat(orig.get(a).map(c=>partOf(c,orig.get(a))))),parts=['main','drill','extra','table'].filter(x=>has.has(x));
+  if(a.querySelector(':scope>.pz'))parts.unshift(...parts.splice(parts.indexOf('extra'),1)); // 周期表は表そのものを先に見せる
   parts.forEach(part=>pages.push({art:a,part}));
  }
  const exam=examPage(unit,arts),examId=unit.id.slice(2)+'-exam';
@@ -161,6 +162,13 @@ document.addEventListener('keydown',e=>{
  const b=books.find(b=>!b.unit.hidden);if(b){e.preventDefault();b.step(e.key==='ArrowRight'?1:-1)}
 });
 sync();
+
+// 段階を追って解く演習の「自力で解けた」
+{const K='chem-atlas-drill-v1',read=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch{return {}}},st=read();
+for(const c of document.querySelectorAll('.nt-ck input')){
+ c.checked=!!st[c.dataset.nt];
+ c.addEventListener('change',()=>{const v=read();if(c.checked)v[c.dataset.nt]=Date.now();else delete v[c.dataset.nt];try{localStorage.setItem(K,JSON.stringify(v))}catch{}});
+}}
 
 // 図を押すと拡大する
 const dlg=document.createElement('dialog');dlg.className='sp-zoom';dlg.setAttribute('aria-label','図の拡大');

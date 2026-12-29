@@ -16,7 +16,7 @@
 .main:has(>.unit.sp:not([hidden])){padding-top:8px}
 .unit.sp:not(.sp-on-cover)>:not(.sp-bar):not(.sp-now),.unit.sp.sp-on-cover>:is(article.item,h3.sec,.sp-exam),.unit.sp .item>.trail43{display:none}
 .unit.sp article.item{max-width:none;border:0;padding:.4rem 0 2rem}
-.unit.sp .item:not([data-part=main])>.sp-pair,.unit.sp .item:not([data-part=extra])>.sp-x[data-p=extra],.unit.sp .item:not([data-part=table])>.sp-x[data-p=table]{display:none}
+.unit.sp .item:not([data-part=main])>.sp-pair,.unit.sp .item:not([data-part=extra])>.sp-x[data-p=extra],.unit.sp .item:not([data-part=table])>.sp-x[data-p=table],.unit.sp .item:not([data-part=drill])>.sp-x[data-p=drill]{display:none}
 }
 .sp .item .item-head{margin-bottom:14px;padding-bottom:10px}
 .sp-l>*,.sp-r>*{max-width:none}

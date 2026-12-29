@@ -1,0 +1,21 @@
+name: 画面の確認
+on:
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: kaitoinoue0921/kaitoinoue0921.github.io, path: _site, sparse-checkout: assets/katex }
+      - run: ln -s _site/assets assets # 数式の見た目（/assets/katex）は個人サイトのものを使う
+      - name: src から作り直しても差が出ないか
+        run: python3 tools/theory.py --check && node tools/build-readers.cjs --check
+      - run: npm init -y >/dev/null && npm i --no-save playwright@1.63.0 && sudo apt-get install -y fonts-noto-cjk >/dev/null
+      - name: 画面の検査
+        env: { CHROME_BIN: /usr/bin/google-chrome }
+        run: |
+          python3 -m http.server 8123 >/dev/null 2>&1 & sleep 1
+          ls tests/*.cjs | xargs -P 4 -I{} sh -c 'node {} > /tmp/$(basename {}).log 2>&1; r=$?; echo "== {} 終了 $r"; tail -n 30 /tmp/$(basename {}).log; exit $r'
