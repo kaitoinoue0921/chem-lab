@@ -47,4 +47,5 @@ h3{font:500 14px/1.5 var(--g);color:var(--sub);margin:20px 0 4px}.qh{color:var(-
 .none{font:400 15px/1.8 var(--g);color:var(--sub);padding:28px 0}.none[hidden]{display:none}.go{display:none;font:400 14px/1.4 var(--g);min-height:44px;align-items:center;text-underline-offset:4px;color:var(--sub)}
 .ag .sp,.ag .sp.cur{display:none}.ag .sp.has{display:block;flex:none;max-width:820px;padding-top:26px}.ag .has .p{display:block}.ag .has .p>*,.ag .got,.ag #pv,.ag #nx,.ag #ps{display:none}.ag .has .p>.ti{display:flex;margin:0;border-bottom:1px solid var(--ln)}.ag .ti h2{font-size:22px}.ag .go{display:flex}.ag .has .p>.q.keep,.ag .has .p>.qq{display:block}.js:not(:has(.ag)) #bk{display:none}
 .ft{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:26px;border-top:1px solid var(--ln);padding-top:6px;font:400 13px/1.4 var(--g);color:var(--sub)}.ft a,.ft span{min-height:44px;display:flex;align-items:center;text-decoration:none}.ft a:hover{color:var(--ink)}.ft span{margin-left:auto}
+@media(max-width:359px){.nw{white-space:normal}}
 @media print{.co,.hd,.no,.pg,.ft,.mk,.got{display:none!important}.js .sp{display:grid;break-inside:avoid;margin-bottom:30px}body{font-size:14px}}
