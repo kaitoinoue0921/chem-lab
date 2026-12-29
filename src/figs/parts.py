@@ -31,3 +31,16 @@ def flow(F, x, y, w, h, s, c=INK, z=14, sub='', fill=BODY):
     F.r(x - w / 2, y - h / 2, w, h, fill, c, 1.8, rx=5)
     F.t(x, y + (5 if not sub else -3), s, INK, z=z, b=True, halo=False)
     return F.t(x, y + 15, sub, c, z=13, halo=False) if sub else F
+def lev(F, x1, x2, y, s='', c=INK, side='t', z=13, b=False, lc=None):
+    """エネルギー図の段。side：文字を 上 t・下 b・右 r・左 l に置く"""
+    F.l(x1, y, x2, y, c, 3.2)
+    if not s: return F
+    P_ = {'t': ((x1 + x2) / 2, y - 8, 'm'), 'b': ((x1 + x2) / 2, y + 18, 'm'), 'r': (x2 + 7, y + 5, 's'), 'l': (x1 - 7, y + 5, 'e')}[side]
+    return F.t(P_[0], P_[1], s, lc or INK, P_[2], z, b)
+def ups(F, x, y1, y2, s='', c=R, dx=9, an='s', z=14, dy=0, w=3):
+    """段と段をつなぐ矢印。y1 から y2 へ"""
+    k = 3 if y2 > y1 else -3; F.a(x, y1 + k, x, y2 - k, c, w)
+    return F.t(x + dx, (y1 + y2) / 2 + 5 + dy, s, c, an, z, True) if s else F
+def thermo(F, x, y, h, lv, c=R):
+    """温度計。(x,y) は球の中心、lv は液柱の高さ"""
+    F.r(x - 4.5, y - h, 9, h, BG, INK, 1.6, rx=4).c(x, y, 8, c, INK, 1.6); return F.r(x - 2, y - lv, 4, lv, c, None, rx=0)

@@ -28,18 +28,17 @@ def _(F):
 def _(F):
     for i, (x, l, k, t) in enumerate(((70, 'グルコース', 1, '−0.19'), (200, 'NaCl', 2, '−0.37'), (330, 'CaCl₂', 3, '−0.56'))):
         F.t(x + 8, 28, l, b=True); F.num(x - 48, 23, i + 1); F.r(x - 44, 40, 88, 62, B, INK, 2, op=.16, rx=0)
-        for j, (a, b) in enumerate(((.2, .3), (.55, .68), (.82, .25), (.18, .75), (.5, .2), (.8, .72))):
-            q = [(R,), (R, P), (R, P, P)][k - 1]
+        q = [(R,), (R, P), (R, P, P)][k - 1]
         for g in range(2):
-            for j, c in enumerate(q): F.c(x - 27 + 27 * j + (0 if k == 3 else 14 if k == 2 else 27) + 0 * g, 58 + g * 28, 8, c, None, op=.95)
+            for j, c in enumerate(q): F.c(x - 27 + 27 * j + (0 if k == 3 else 14 if k == 2 else 27), 58 + g * 28, 8, c, None, op=.95)
         F.r(x - 20, 122, 40, 62 * k / 3, R, None, op=.5, rx=0); F.t(x, 122 + 62 * k / 3 + 18, t + ' ℃', R, b=True)
     F.l(22, 122, 378, 122, INK, 2); F.t(16, 117, '0 ℃', a='s', z=13); F.t(200, 234, '凝固点の下がり方は、粒の数で決まる', G, b=True)
 
 @fig('ch-solution-molar', 236, cap='非電解質 3.6 g を水 100 g に溶かすと、凝固点が 0.37 K 下がった場合。1段ずつ進めると分子量に着く。')
 def _(F):
     X4 = (56, 152, 248, 344)
-    for x, s, t in zip(X4, ('0.37 K', '0.20 mol/kg', '0.020 mol', '180'), ('下がった温度', '質量モル濃度', '物質量', '分子量')): flow(F, x, 92, 84, 44, s, G if s == '180' else INK, 13 if 'kg' in s else 14); F.t(x, 60, t, z=13)
-    for k, (a, b) in enumerate(zip(X4, X4[1:]), 1): F.a(a + 43, 92, b - 43, 92, R, 2.4, s=6); F.num((a + b) / 2, 128, k)
+    for x, s, u_, t in zip(X4, ('0.37', '0.20', '0.020', '180'), ('K', 'mol/kg', 'mol', 'g/mol'), ('下がった温度', '質量モル濃度', '物質量', '分子量')): flow(F, x, 92, 72, 46, s, G if s == '180' else INK, 15, u_); F.t(x, 58, t, z=13)
+    for k, (a, b) in enumerate(zip(X4, X4[1:]), 1): F.a(a + 37, 92, b - 37, 92, R, 2.4, s=6); F.num((a + b) / 2, 128, k)
     for x, s in ((104, '÷1.85'), (200, '×0.100 kg'), (296, '3.6 g ÷')): F.t(x, 156, s, R, b=True, z=13)
     F.r(20, 176, 360, 44, 'soft', None, rx=6)
     for x in (62, 88): F.c(x, 198, 10, P, None)
@@ -52,9 +51,8 @@ def _(F):
         f = 112 + 14 * sl; F.pl([(x0, 58), (x0 + 48, f + 26)], c, 3); F.path(f'M{x0+48} {f+26}Q{x0+56} {f+36} {x0+62} {f+14}Q{x0+66} {f+2+4*sl} {x0+76} {f+1+5*sl}', c, 3); F.pl([(x0 + 76, f + 1 + 5 * sl), (x0 + 140, f + 1 + 30 * sl)], c, 3)
         if sl:
             k = 25 / 64; yy = lambda x: f + 6 + k * (x - x0 - 76); xi = x0 + 34; F.d(x0 + 76, yy(x0 + 76), xi, yy(xi), G); F.d(x0, yy(xi), xi, yy(xi)); F.dot(xi, yy(xi), G, 5); F.num(xi + 18, yy(xi) - 12, 3)
-            F.t(x0 + 8, yy(xi) - 8, '', a='s') if 0 else None
         else: F.d(x0, f + 1, x0 + 76, f + 1); F.num(x0 + 40, f + 46, 1); F.num(x0 + 78, f + 24, 2); F.t(x0 + 106, f - 8, '凝固点', G, b=True)
-    F.t(256, 100, '凝固点', G, 's', b=True) if 0 else F.t(300, 94, '延長して読む', G, 's', 13, True); F.t(200, 250, '最低点は過冷却。凝固点ではない', INK, z=13)
+    F.t(300, 94, '延長して読む', G, 's', 13, True); F.t(200, 250, '最低点は過冷却。凝固点ではない', INK, z=13)
 
 @fig('ch-solution-osmotic', 256, cap='左：水だけが膜を通り、溶液の側へ移る。右：溶液の側に浸透圧 Π を加えると、移動が止まる。')
 def _(F):
@@ -64,7 +62,7 @@ def _(F):
         for u, v in ((92, 128), (122, 142), (98, 168), (128, 178), (112, 116)): F.c(x + u, v, 7, R, None)
         F.t(x + 36, 214, '水', B, b=True).t(x + 108, 214, '溶液', R, b=True)
     F.a(66, 152, 120, 152, B, 3.4); F.num(106, 40, 1); F.t(120, 45, '半透膜', A, 's', b=True) ; F.num(46, 152, 2); F.dim(170, 85, 170, 115, ''); F.t(178, 105, 'Δ$h$', a='s')
-    F.r(295, 88, 70, 12, SUB, None, op=.6, rx=1); F.a(330, 34, 330, 84, G, 3.6); F.t(344, 54, 'Π', G, 's', b=True, z=17); F.num(312, 50, 3); F.a(272, 146, 296, 146, B, 2.4, s=6).a(314, 156, 290, 156, B, 2.4, s=6) if 0 else None
+    F.r(295, 88, 70, 12, SUB, None, op=.6, rx=1); F.a(330, 34, 330, 84, G, 3.6); F.t(344, 54, 'Π', G, 's', b=True, z=17); F.num(312, 50, 3)
     F.t(294, 240, '移動が止まる', G, b=True).t(92, 240, '薄いほう → 濃いほう', INK, z=13)
 
 @fig('ch-solution-raoult', 236, cap='水面にいる粒のうち、飛び出せるのは溶媒だけ。溶媒が 8/10 なら、飛び出す数も蒸気圧も 8/10 になる。')
