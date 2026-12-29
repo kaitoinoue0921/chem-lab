@@ -54,3 +54,16 @@ def cell(F, x, y, w, h, lv, a, b, ca=B, cb=A, liq=(B, B), sep='', ew=14, top=26,
     if ec: F.pl([(xa, y - 8), (xa, y - top), (xb, y - top), (xb, y - 8)], INK, 2, chk=False)
     for X_, s, c in ((xa, a, ca), (xb, b, cb)): F.r(X_ - ew / 2, y - 8, ew, h - 12, c, INK, 1.4, op=.75, rx=1)
     return xa, xb
+def bd(F, x1, y1, x2, y2, k=1, c=INK, r1=11, r2=11, w=2.2, g=5):
+    """原子 (x1,y1)・(x2,y2) をつなぐ k 本の結合。r1・r2＝原子の文字にかからないよう空ける長さ"""
+    L = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / L, (y2 - y1) / L
+    for i in range(k):
+        o = (i - (k - 1) / 2) * g; F.l(x1 + ux * r1 - uy * o, y1 + uy * r1 + ux * o, x2 - ux * r2 - uy * o, y2 - uy * r2 + ux * o, c, w, chk=False)
+    return F
+def at(F, x, y, s, c=INK, z=14, a='m'): return F.t(x, y + 5, s, c, a, z, True, ok=True)
+def benz(F, x, y, r=24, c=INK, ring=True, w=2.2):
+    """ベンゼン環。頂点は上から時計回りに 0〜5。頂点の座標を返す"""
+    q = [(x + r * sin(i * math.pi / 3), y - r * cos(i * math.pi / 3)) for i in range(6)]
+    F.pg(q, BG, c, w)
+    if ring: F.c(x, y, r * .55, 'none', c, w * .75)
+    return q

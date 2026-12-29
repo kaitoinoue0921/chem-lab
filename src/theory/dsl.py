@@ -6,7 +6,9 @@ from kit import *
 TH, EX, META = {}, {}, {}
 SUP = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
 def use(ch): META['ch'] = ch; TH.clear(); EX.clear()
-def m(s): return re.sub(r'\$(.+?)\$|\\\((.+?)\\\)', lambda k: f'<span class="tx" data-d="0">{k[1] or k[2]}</span>', re.sub(r'\$\$(.+?)\$\$', r'<span class="tx" data-d="1">\1</span>', s, flags=re.S))
+def m(s):
+    s = re.sub(r'(?<!\{0pt\}\{1\.15em\})\\text\{(?=[^}]*[ぁ-んァ-ヶ一-龠])', lambda _: r'\rule[-.3em]{0pt}{1.15em}\text{', s)  # 日本語の分数が線に付かないよう高さを取る
+    return re.sub(r'\$(.+?)\$|\\\((.+?)\\\)', lambda k: f'<span class="tx" data-d="0">{k[1] or k[2]}</span>', re.sub(r'\$\$(.+?)\$\$', r'<span class="tx" data-d="1">\1</span>', s, flags=re.S))
 def pic(k):
     F, _ = FIGS[k][0]; F.label = re.sub(r'\^(\d+)', lambda x: x[1].translate(SUP), F.label.replace('\\times', '×').replace('$', '')).replace('\\', '')
     return f'<figure class="nt-f">{F.svg()}</figure>'.replace(' class="fig"', '')
@@ -14,7 +16,7 @@ def h(t): return f'<h4>{t}</h4>'
 def eq(*a): return '<div class="nt-eq">' + ''.join(f'$${x}$$' for x in a) + '</div>'
 def p(t): return f'<p>{t}</p>'
 def warn(t): return f'<p class="nt-warn"><b>まちがえやすい所</b>{t}</p>'
-def more(t, b): return f'<details class="nt-why"><summary>{t}</summary><div>{b}</div></details>'
+def more(t, b): return f'<details class="nt-why"><summary><span>{t}</span></summary><div>{b}</div></details>'
 def steps(t, *a): return more(t, '<ol>' + ''.join(f'<li>{x}</li>' for x in a) + '</ol>')
 def adv(t, b): return more('高校の先：' + t, b)
 def two(k, *a): return f'<div class="nt-two"><b>{k}</b><ul>' + ''.join(f'<li>{x}</li>' for x in a) + '</ul></div>'
@@ -30,6 +32,6 @@ def T(id, focus, goal, nums, right, back=None):
 def X(item, key, title, goal, q, same, guess, step, more_=None):
     """item＝入れる項目、key＝記録の鍵（変えない）、more_＝同じ型のページ"""
     L = _goal(goal) + f'<div class="nt-q"><b>問題</b>{q}</div>' + pic('x-' + key) + f'<p class="nt-same"><b>変わらないもの</b>{same}</p>' + more('予想する：' + guess[0], f'<p>{guess[1]}</p>')
-    R_ = '<h4>段階を追って解く</h4><p class="nt-tip">先に自分で解き、詰まった段だけ開く。</p>' + ''.join(f'<details class="nt-st"><summary><i>{i}</i>{a}</summary><div>{b}</div></details>' for i, (a, b) in enumerate(step, 1)) + f'<label class="nt-ck"><input type="checkbox" data-nt="{META["ch"]}-{key}">自力で解けた</label>'
+    R_ = '<h4>段階を追って解く</h4><p class="nt-tip">先に自分で解き、詰まった段だけ開く。</p>' + ''.join(f'<details class="nt-st"><summary><i>{i}</i><span>{a}</span></summary><div>{b}</div></details>' for i, (a, b) in enumerate(step, 1)) + f'<label class="nt-ck"><input type="checkbox" data-nt="{META["ch"]}-{key}">自力で解けた</label>'
     if more_: R_ += f'<p class="nt-back">同じ型のほかの問題と見分け方 → <a href="../patterns/{more_[0]}?from={item}#{more_[1]}">{more_[2]}</a></p>'
     assert item not in EX; EX[item] = m(f'<div class="nt-x" id="x-{META["ch"]}-{key}"><h4 class="nt-xh">演習　{title}</h4><div>{L}</div><div>{R_}</div></div>')
