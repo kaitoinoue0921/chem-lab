@@ -40,7 +40,7 @@ T('ch-electro-lead', 'どちらの極も硫酸鉛(Ⅱ)に変わって重くな�
   ['<b>負極</b>：Pb が PbSO₄ になる。電子 1 mol で 48 g 増える。', '<b>正極</b>：PbO₂ が PbSO₄ になる。電子 1 mol で 32 g 増える。', '<b>溶液</b>：両極が増えた分、80 g 減る。密度も下がる。'],
   [eq(r'\mathrm{Pb}+\mathrm{SO_4^{2-}}\to\mathrm{PbSO_4}+2e^-', r'\mathrm{PbO_2}+4\mathrm{H^+}+\mathrm{SO_4^{2-}}+2e^-\to\mathrm{PbSO_4}+2\mathrm{H_2O}'),
    steps('48 g と 32 g を出す', '負極：SO₄ が1個つく。96 g 増えるのに電子 2 mol。1 mol なら 48 g。', '正極：PbO₂ が PbSO₄ になる。増えるのは SO₂ の分で 64 g。1 mol なら 32 g。'),
-   steps('溶液の変化を出す', '2つの式を足すと $\\mathrm{Pb+PbO_2+2H_2SO_4\\to2PbSO_4+2H_2O}$', '電子 2 mol で、硫酸が 2 mol 減り、水が 2 mol 増える。', '電子 1 mol なら $-98+18=-80$ g'),
+   steps('溶液の変化を出す', '2つの式を足すと Pb ＋ PbO₂ ＋ 2H₂SO₄ → 2PbSO₄ ＋ 2H₂O', '電子 2 mol で、硫酸が 2 mol 減り、水が 2 mol 増える。', '電子 1 mol なら $-98+18=-80$ g'),
    lim('充電すると、すべて逆になる。両極は軽くなり、硫酸は濃くなる。'),
    scope('できた PbSO₄ が水に溶けず、極についたまま残るとき。だから充電で元に戻せる。'), warn('減る硫酸は、電子 2 mol で 2 mol。両方の極で使う。')], ('ch-electro-basic', '負極・正極'))
 
