@@ -12,7 +12,7 @@ jobs:
         with: { repository: kaitoinoue0921/kaitoinoue0921.github.io, path: _site, sparse-checkout: assets/katex }
       - run: ln -s _site/assets assets # 数式の見た目（/assets/katex）は個人サイトのものを使う
       - name: src から作り直しても差が出ないか
-        run: python3 tools/theory.py --check && node tools/build-readers.cjs --check
+        run: python3 tools/theory.py --check && python3 tools/home.py --check && node tools/build-readers.cjs --check
       - run: npm init -y >/dev/null && npm i --no-save playwright@1.63.0 && sudo apt-get install -y fonts-noto-cjk >/dev/null
       - name: 画面の検査
         env: { CHROME_BIN: /usr/bin/google-chrome }
