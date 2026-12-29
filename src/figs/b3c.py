@@ -68,10 +68,10 @@ def _(F):
 
 @fig('ch-redox-series', 252, cap='左ほど、電子を離してイオンになりやすい。')
 def _(F):
-    L = 'Li K Ca Na Mg Al Zn Fe Ni Sn Pb H₂ Cu Hg Ag Pt Au'.split(); X = lambda i: 20 + i * 22.4
+    L = 'Li K Ca Na Mg Al Zn Fe Ni Sn Pb H₂ Cu Hg Ag Pt Au'.split(); X = lambda i: 16 + i * 23.1
     for i, s in enumerate(L): F.t(X(i), 40, s, SUB if s == 'H₂' else (R if i < 4 else INK), b=True, z=13)
     F.a(372, 58, 26, 58, R, 2.6); F.t(200, 76, 'イオンになりやすい', R, b=True, z=13)
-    for y, k, a, b, t, c in ((104, 1, 0, 3, '冷たい水', B), (134, 2, 0, 7, '高温の水蒸気（Mg は熱水も）', A), (164, 3, 0, 10, '塩酸・希硫酸', G), (194, 4, 0, 14, '硝酸・熱濃硫酸', P), (224, 5, 0, 16, '王水', R)): F.r(X(a) - 8, y - 11, X(b) - X(a) + 18, 22, c, None, op=.38, rx=2); F.num(X(b) + (24 if k < 5 else 0), y, k); F.t(X(a), y + 5, t, a='s', b=True, z=13)
+    for y, k, a, b, t, c in ((104, 1, 0, 3, '冷たい水', B), (134, 2, 0, 7, '高温の水蒸気', A), (164, 3, 0, 10, '塩酸・希硫酸', G), (194, 4, 0, 14, '硝酸・熱濃硫酸', P), (224, 5, 0, 16, '王水', R)): F.r(X(a) - 8, y - 11, X(b) - X(a) + 18, 22, c, None, op=.38, rx=2); F.num(X(b) + (24 if k < 5 else 0), y, k); F.t(X(a), y + 5, t, a='s', b=True, z=13)
 
 @fig('ch-redox-displace', 238, cap='入れた金属のほうが、イオンになりやすければ進む。')
 def _(F):
