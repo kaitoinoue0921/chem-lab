@@ -1,16 +1,7 @@
 """「気体と固体の構造」の図。横400で描く。色の約束：青＝1つ目の気体・液体、赤＝2つ目の気体・強調、橙＝分子の結びつき、緑＝答え"""
 from kit import *
+from parts import box, dots
 
-DOTS = [(.2, .22), (.55, .16), (.82, .34), (.32, .52), (.68, .6), (.16, .8), (.48, .84), (.86, .84), (.42, .34), (.76, .1), (.1, .46), (.6, .4)]
-def dots(F, x, y, w, h, k, c=B, r=5, off=0, mv=False):
-    """箱 (x,y,w,h) に粒を k 個"""
-    for i in range(k):
-        a, b = DOTS[(i + off) % len(DOTS)]; px, py = x + r + 3 + a * (w - 2 * r - 6), y + r + 3 + b * (h - 2 * r - 6)
-        if mv:
-            t = i * 2.4 + 1; F.a(px, py, px + 17 * cos(t), py + 17 * sin(t), SUB, 1.3, s=5)
-        F.c(px, py, r, c, None)
-    return F
-def box(F, x, y, w, h, fill=BG): return F.r(x, y, w, h, fill, INK, 2.2)
 def vp_(T, Tb, dH): return exp(-dH * 1000 / 8.314 * (1 / (T + 273) - 1 / (Tb + 273)))   # 1.013×10^5 Pa を 1 とする
 
 @fig('ch-gas-phase', 204, cap='水 1 mol（18 g）を温めたとき。横の長さは、加えた熱の量に合わせてある。蒸発の水平部分は、融解の約7倍も長い。')
