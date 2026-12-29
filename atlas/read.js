@@ -218,7 +218,7 @@ sims.forEach(([title,id],i)=>{
  const caption=$('.caption45',panel);
  const model=el('div');model.append($('.graph43',panel),el('p'),$('a',panel));caption.replaceWith(model);
  d.append(summary,panel);
- const anchor=one(a,'.story45')||one(a,'.kz-pat')||one(a,'.item-head');
+ const anchor=one(a,'.story45')||one(a,'.nt-l')||one(a,'.kz-pat')||one(a,'.item-head');
  anchor.after(d);
  d.ontoggle=()=>{if(d.open&&!$('input',model))drawLab(model,i)};
  }
