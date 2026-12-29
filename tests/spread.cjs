@@ -1,60 +1,24 @@
-// 見開き表示（物質の構成粒子）：全項目に届く・戻る・一覧へ切り替え・元の並びに戻る
-const {chromium}=require("playwright"),assert=require("node:assert");
-(async()=>{
- const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
- try{for(const width of [390,1352]){
- const p=await b.newPage({viewport:{width,height:1000}}),err=[];p.on('pageerror',e=>err.push(e.message));p.setDefaultTimeout(5000);
- await p.goto('http://localhost:8123/atlas/#u=b2a');
- const now=()=>p.evaluate(()=>[...document.querySelectorAll('#u-b2a article.item')].filter(x=>x.offsetHeight).map(x=>x.id+':'+x.dataset.part));
- assert.deepEqual(await now(),[]);
- const seen=new Set();
- while(await p.locator('#u-b2a .sp-next').isEnabled()){
-  const before=await p.locator('#u-b2a .sp-where').innerText();
-  await p.click('#u-b2a .sp-next');await p.waitForFunction(t=>document.querySelector('#u-b2a .sp-where').textContent.trim()!==t.trim()||document.querySelector('#u-b2a .sp-next').disabled,before);
-  if(await p.locator('.sp-exam.sp-now').count()){assert.equal(await p.evaluate(()=>location.hash),'#b2a-exam');break}
-  const n=await now();assert.equal(n.length,1);seen.add(n[0]);
-  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  if(width>1000)assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.sp-now .sp-l svg')].filter(s=>s.clientWidth&&s.getBoundingClientRect().right>s.closest('.sp-l').getBoundingClientRect().right+1).length),0);
- }
- assert.equal(new Set([...seen].map(x=>x.split(':')[0])).size,12);assert.deepEqual(['main','drill','extra'].map(k=>[...seen].filter(x=>x.endsWith(':'+k)).length),[12,6,2]);
- assert(await p.locator('.sp-exam.sp-now .nx-l a').first().isVisible());assert(await p.locator('#u-b2a .sp-next').isDisabled());
- await p.click('#u-b2a .sp-exam .topic-group a');await p.waitForFunction(()=>document.querySelector('.unit:not([hidden]) .sp-now').id==='ch-atom-isotope'||document.querySelector('.unit:not([hidden]) .sp-now').id==='ch-atom-config');
- await p.goto('http://localhost:8123/atlas/#i=ch-atom-ion');
- await p.waitForFunction(()=>document.querySelector('.unit:not([hidden]) .sp-now')?.id==='ch-atom-ion');
- await p.locator('.sp-now .kz-q summary').first().click();
- await p.locator('.sp-now .kz-q input').first().check();
- await p.keyboard.press('ArrowRight');await p.waitForFunction(()=>document.querySelector('.unit:not([hidden]) .sp-now').id==='ch-atom-orbital');
- await p.goBack();await p.waitForFunction(()=>document.querySelector('.unit:not([hidden]) .sp-now').id==='ch-atom-ion');
- await p.evaluate(()=>location.hash='b2a-sec-3');await p.waitForFunction(()=>document.querySelector('.unit:not([hidden]) .sp-now').id==='ch-atom-table');
- await p.evaluate(()=>location.hash='i=question-029');await p.waitForFunction(()=>document.querySelector('.unit:not([hidden]) .sp-now').id==='ch-atom-struct'&&document.querySelector('#question-029').offsetHeight);
- await p.click('#u-b2a .sp-view');
- assert.equal((await now()).length,12);assert.equal(await p.locator('#u-b2a .sp-pair').count(),0);
- assert.equal(await p.evaluate(()=>document.querySelector('#ch-atom-config').children[0].className),'trail43');
- await p.reload();assert.equal((await now()).length,12);
- await p.evaluate(()=>location.hash='i=ch-atom-orbital');await p.waitForFunction(()=>{const y=document.querySelector('#ch-atom-orbital').getBoundingClientRect().top;return y>-5&&y<200});
- await p.click('#u-b2a .sp-view');assert.deepEqual(await now(),['ch-atom-orbital:main']);
- await p.evaluate(()=>location.hash='u=b2a');await p.waitForFunction(()=>document.querySelector('#u-b2a').classList.contains('sp-on-cover'));
- await p.click('#u-b2a .paths43>summary');await p.click('#u-b2a [data-kz-act=only]');
- assert.equal((await now()).length,12);
- await p.click('#u-b2a .sp-view');
- for(const u of await p.evaluate(()=>[...document.querySelectorAll('.exam-box[id]')].map(x=>x.id))){
-  await p.evaluate(u=>location.hash=u,u);await p.waitForFunction(u=>document.getElementById(u).offsetHeight&&document.querySelector('#shido-nav a[aria-current]')?.getAttribute('href')==='#'+u,u);
- }
- // 理解度・復習・苦手だけめくる・拡大
- await p.evaluate(()=>location.hash='i=ch-mol-mol');await p.waitForFunction(()=>document.querySelector('.unit:not([hidden]) .sp-now')?.id==='ch-mol-mol');
- const q=p.locator('#ch-mol-mol .kz-q').first(),mem=()=>p.evaluate(()=>{const id=document.querySelector('#ch-mol-mol .kz-q').dataset.kz;return JSON.parse(localStorage.getItem('chem-atlas-review-43'))[id]});
- await q.locator(':scope>label input').check();assert.equal((await mem()).grade,2);
- await q.locator(':scope>label input').uncheck();assert.equal(await mem(),undefined);
- await q.locator('summary').first().click();await q.locator('.row43 [data-g="3"]').first().click();assert(await q.locator(':scope>label input').isChecked());
- await q.locator('.row43 [data-g="0"]').first().click();assert(!(await q.locator(':scope>label input').isChecked()));
- assert.equal((await mem()).count,1);assert.equal(await q.locator('details>.follow43').count(),1);
- if(width>1000){await p.click('#ch-mol-mol .sp-l svg');assert(await p.locator('dialog[open] svg').count());await p.keyboard.press('Escape');assert.equal(await p.locator('dialog[open]').count(),0)}
- await p.click('#u-b3a .sp-cover');await p.waitForFunction(()=>document.querySelector('#u-b3a').classList.contains('sp-on-cover'));
- assert.equal(await p.locator('#u-b3a .sp-badge').innerText(),'苦手');
- await p.click('#u-b3a .sp-pick');await p.waitForFunction(()=>document.querySelector('#u-b3a .sp-now')?.id==='ch-mol-mol');
- while(await p.locator('#u-b3a .sp-next').isEnabled()){await p.click('#u-b3a .sp-next');assert.equal(await p.evaluate(()=>document.querySelector('#u-b3a .sp-now').id),'ch-mol-mol')}
- await p.click('#u-b3a .sp-cover');await p.waitForFunction(()=>document.querySelector('#u-b3a').classList.contains('sp-on-cover'));await p.click('#u-b3a .sp-pick');
- assert(await p.locator('#u-b3a .sp-pick').innerText().then(t=>t.startsWith('苦手・復習')));
- assert.deepEqual(err,[]);console.log('PASS spread',width,seen.size);await p.close()
- }}finally{await b.close()}
-})().catch(e=>{console.error(e);process.exitCode=1});
+// 数学の見開きのページを、PC幅とスマホ幅で開いて確かめる。UNITS=trigratio,… SHOT=1 で画像を残す（OUT）。http://localhost:8123/ でリポジトリを配信しておく
+const {chromium}=require('playwright'),fs=require('fs'),OUT=process.env.OUT||'shots',U=(process.env.UNITS||'').split(',').filter(Boolean),SHOT=!!process.env.SHOT,H='http://localhost:8123';
+(async()=>{const b=await chromium.launch(),bad=[],tall=[];fs.mkdirSync(OUT,{recursive:true});
+ async function one([w,h,t,all]){for(const u of U){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:w<500?2:1}),p=await c.newPage(),B=x=>bad.push(`${w}${t[0]} ${u} ${x}`);p.on('pageerror',e=>B('エラー '+e.message));p.setDefaultTimeout(9000);
+  await c.route('**/count.js',r=>r.abort());const url=`${H}/math/${u}/`;await p.goto(url);const src=await p.evaluate(()=>{const s=[...document.querySelectorAll('.sp[data-f]')];return{f:s[0].dataset,q:document.querySelector('.q[data-q]:not([data-q^="x:"])').dataset.q}});
+  // 前からある記録が、そのまま出るか
+  await p.evaluate(([t,u,s])=>{localStorage.setItem('look-theme',t);const d={};s.f.f.split(' ').filter(Boolean).forEach(x=>d[x]=1);localStorage.setItem('sci-sheet-v1-math',JSON.stringify({done:d}));if(s.f.n)localStorage.setItem('math:done',JSON.stringify({[s.f.n]:1}));if(s.f.p)localStorage.setItem('math-pat-'+document.body.dataset.pat,JSON.stringify({[s.f.p]:true}));localStorage.setItem('math-unit-v1',JSON.stringify({[u]:{[s.q]:['ng',1]},other:{a:['ok',1]}}))},[t,u,src]);
+  await p.reload();await p.evaluate(()=>document.fonts.ready);if(await p.evaluate(()=>document.querySelector('.got').getAttribute('aria-pressed'))!=='true')B('前の「覚えた」が出ない');if(!/1/.test(await p.locator('#again').innerText()))B('前の「もう一度」が数えられない');
+  const ids=await p.evaluate(()=>[...document.querySelectorAll('.sp')].map(x=>x.id));let k=0;
+  for(;;){const s=await p.evaluate(()=>{const W=document.documentElement.clientWidth,a=document.querySelector('.sp.cur');return{id:a.id,over:(document.documentElement.scrollWidth>W+1?'ページ ':'')+[...document.querySelectorAll('main *')].filter(x=>x.offsetParent&&!x.closest('svg,.katex,.fx,.tb,.no,.qt,.an,.st details>div')&&x.getBoundingClientRect().right>W+1).map(x=>x.className||x.tagName).slice(0,3).join(),err:a.querySelectorAll('.katex-error').length,H:document.documentElement.scrollHeight,
+     num:a.dataset.x||a.id==='top'||a.querySelectorAll('.tx li').length>=2,clip:[...a.querySelectorAll('.fx,.tb,.qt')].filter(x=>x.offsetParent&&x.scrollWidth>x.clientWidth+1).map(x=>x.className+(x.scrollWidth-x.clientWidth)).join()}});
+   if(s.over)B(s.id+' はみ出し '+s.over);if(s.err)B(s.id+' 数式');if(!s.num)B(s.id+' 番号の説明がない');if(s.clip)tall.push(`${w} ${u} ${s.id} 横送り ${s.clip}`);tall.push(`${w}${t[0]} ${u} ${s.id} 高さ${s.H}`);
+   const shot=x=>SHOT&&p.screenshot({type:'jpeg',quality:82,path:`${OUT}/${u}-${String(k).padStart(2,'0')}-${s.id}-${w}${t[0]}${x}.jpg`,fullPage:true});if(all)await shot('');
+   await p.evaluate(()=>document.querySelectorAll('.sp.cur details').forEach(d=>d.open=true));if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1))B(s.id+' 開くとはみ出し');if(all)await shot('-open');
+   const ok=p.locator('.sp.cur .mk button[data-r=ok]').first();if(k>1&&await ok.count()){await ok.click();if(await ok.getAttribute('aria-pressed')!=='true')B(s.id+' 印が付かない')}const g=p.locator('.sp.cur .got');if(k>1&&await g.count())await g.click();
+   if(await p.locator('#nx').isDisabled())break;await p.click('#nx');k++;await p.waitForFunction(x=>document.querySelector('.sp.cur').id===x,ids[k])}
+  if(k+1!==ids.length)B('枚数 '+k);
+  await p.goBack();if(await p.evaluate(()=>document.querySelector('.sp.cur').id)!==ids[k-1])B('戻るで前の項目に戻らない');
+  await p.goto(url+'#again');await p.reload();const ag=await p.evaluate(()=>[...document.querySelectorAll('.q.keep')].filter(x=>x.offsetParent).length);if(ag!==1)B('もう一度だけの数 '+ag);if(all&&SHOT)await p.screenshot({type:'jpeg',quality:82,path:`${OUT}/${u}-98-again-${w}${t[0]}.jpg`,fullPage:true});
+  await p.click('#bk');if(await p.evaluate(()=>document.querySelector('.sp.cur').id)!=='top')B('戻るボタン');
+  if(src.f.f){await p.goto('about:blank');await p.goto(url+'#'+src.f.f.split(' ').pop());if(await p.evaluate(()=>document.querySelector('.sp.cur').id)==='top')B('公式の番地で開かない')}
+  await p.goto('about:blank');await p.goto(url);const n=await p.evaluate(()=>[[...document.querySelectorAll('.got')].filter(x=>x.getAttribute('aria-pressed')==='true').length,document.querySelectorAll('.got').length,JSON.parse(localStorage.getItem('math-unit-v1')).other]);if(n[0]!==n[1])B('覚えたの数 '+n);if(!n[2])B('ほかの単元の記録が消えた');if(all&&SHOT)await p.screenshot({type:'jpeg',quality:82,path:`${OUT}/${u}-99-top-${w}${t[0]}.jpg`,fullPage:true});await c.close()}}
+ try{await Promise.all([[1440,900,'light',1],[390,844,'light',1],[1440,900,'dark',0],[1024,768,'light',0],[320,640,'dark',0]].map(one))}finally{await b.close()}
+ const r=(bad.length?bad.join('\n'):'問題なし')+'\n\n'+tall.join('\n');fs.writeFileSync(OUT+'/report.txt',r);console.log(r);process.exitCode=bad.length?1:0})().catch(e=>{fs.writeFileSync(OUT+'/report.txt','途中で止まった '+e.stack);process.exitCode=1});
