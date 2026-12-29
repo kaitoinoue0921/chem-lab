@@ -26,3 +26,8 @@ def bar(F, x, y0, w, v, k, c=B, lab='', op=.45, lc=INK, dy=-6, z=13):
     """棒。y0＝底、v×k＝高さ"""
     F.r(x, y0 - v * k, w, v * k, c, None, op=op, rx=0)
     return F.t(x + w / 2, y0 - v * k + dy, lab, lc, z=z, b=True) if lab else F
+def flow(F, x, y, w, h, s, c=INK, z=14, sub='', fill=BODY):
+    """流れ図の箱。(x,y) は箱の中心"""
+    F.r(x - w / 2, y - h / 2, w, h, fill, c, 1.8, rx=5)
+    F.t(x, y + (5 if not sub else -3), s, INK, z=z, b=True, halo=False)
+    return F.t(x, y + 15, sub, c, z=13, halo=False) if sub else F
