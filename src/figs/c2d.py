@@ -7,13 +7,13 @@ def _(F):
     k = math.log(.5 / .38) / 60; c = lambda t: .5 * exp(-k * t); p = Plot(F, (58, 34, 372, 200), (0, 330), (0, .56), '時間〔秒〕', '[H₂O₂]〔mol/L〕', xt=[(60, '60'), (120, '120'), (240, '240'), (300, '300')], yt=[(.5, '0.50'), (c(60), '0.38')], xly=34)
     p.f(c, 0, 320, B, 3)
     for a, b, col_, l, n_ in ((0, 60, R, '0.12 減る', 1), (240, 300, G, '0.04 減る', 2)):
-        F.d(p.X(a), p.Y(c(a)), p.X(b), p.Y(c(a))); F.a(p.X(b), p.Y(c(a)), p.X(b), p.Y(c(b)), col_, 3, s=7); p.dot(a, c(a), col_, 4.5).dot(b, c(b), col_, 4.5); F.t(p.X(b) + 12 if a == 0 else p.X(b) - 22, p.Y(c(a)) + (12 if a == 0 else -10), l, col_, 's' if a == 0 else 'm', b=True); F.num(p.X(b) + 88 if a == 0 else p.X(b) + 26, p.Y(c(a)) + (7 if a == 0 else -15), n_)
+        F.d(p.X(a), p.Y(c(a)), p.X(b), p.Y(c(a))); F.a(p.X(b), p.Y(c(a)), p.X(b), p.Y(c(b)), col_, 3, s=7); p.dot(a, c(a), col_, 4.5).dot(b, c(b), col_, 4.5); F.t(p.X(b) + 12 if a == 0 else p.X(b) - 22, p.Y(c(a)) + (12 if a == 0 else -10), l, col_, 's' if a == 0 else 'm', b=True); F.num(p.X(b) + 98 if a == 0 else p.X(b) + 26, p.Y(c(a)) + (7 if a == 0 else -15), n_)
 
 @fig('ch-equil-rlaw', 252, cap='A（青）と B（赤）の濃度を、1つずつ2倍にした3つの実験。速さは、実験1を 1 とした値。')
 def _(F):
     for x, k, a, b, v in ((14, 1, 4, 4, 1), (140, 2, 8, 4, 2), (266, 3, 4, 8, 4)):
         F.num(x + 10, 25, k); F.t(x + 26, 30, f'実験{k}', a='s', b=True); box(F, x, 42, 96, 76); dots(F, x, 42, 96, 76, a, B, 5); dots(F, x, 42, 96, 76, min(b, 12 - a) if a == 8 else b, R, 5, a)
-        F.l(x, 214, x + 96, 214, INK, 2); F.r(x + 34, 214 - 14 * v, 28, 14 * v, G, None, op=.5, rx=0); F.t(x + 48, 214 - 14 * v - 7, f'{v}', G, b=True, z=16)
+        F.l(x, 214, x + 96, 214, INK, 2); F.r(x + 34, 214 - 12 * v, 28, 12 * v, G, None, op=.5, rx=0); F.t(x + 48, 214 - 12 * v - 7, f'{v}', G, b=True, z=16)
     F.t(188, 136, 'A だけ2倍', B, b=True, z=13); F.t(314, 136, 'B だけ2倍', R, b=True, z=13); F.t(62, 136, 'もとの濃度', z=13); F.t(200, 240, 'A は1乗、B は2乗で効く', G, b=True)
 
 @fig('ch-equil-ea', 252, cap='山の高さは、反応のしやすさ。段の差は、出入りする熱。触媒は山だけを低くする。')
