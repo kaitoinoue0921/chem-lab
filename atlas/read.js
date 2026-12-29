@@ -14,6 +14,8 @@ const key='chem-atlas-review-43';
 let memory={},volatile=false;
 function load(){try{const v=JSON.parse(localStorage.getItem(key));if(v&&typeof v==='object')memory=v}catch{}}
 load();
+// ほかのタブや、ほかの端末から届いた記録を読み直す（いま読んでいる位置はこのタブのものを残す）
+addEventListener('storage',()=>{if(volatile)return;const last=memory.last;memory={};load();if(last)memory.last=last;stats()});
 function save(){try{localStorage.setItem(key,JSON.stringify(memory))}catch{volatile=true}}
 const marks=['わからない','解説で理解','自力で解ける','説明できる'];
 const due=q=>memory[q.dataset.kz]?.next<=Date.now();

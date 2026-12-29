@@ -426,6 +426,7 @@ function save(id,right){
  try{localStorage.setItem(key,JSON.stringify(mem))}catch{writable=false}
  totals()
 }
+addEventListener('storage',()=>{if(!writable)return;mem={};read();totals()});
 function paper(row,where,batch=false){
  const [id,title,source,old,change,stem,grid,original,keyIndex,why,trap,challenge,answer]=row;
  const permutation=[0,1,2,3];

@@ -164,9 +164,9 @@ document.addEventListener('keydown',e=>{
 sync();
 
 // 段階を追って解く演習の「自力で解けた」
-{const K='chem-atlas-drill-v1',read=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch{return {}}},st=read();
-for(const c of document.querySelectorAll('.nt-ck input')){
- c.checked=!!st[c.dataset.nt];
+{const K='chem-atlas-drill-v1',read=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch{return {}}},boxes=[...document.querySelectorAll('.nt-ck input')],paint=()=>{const v=read();for(const c of boxes)c.checked=!!v[c.dataset.nt]};
+paint();addEventListener('storage',paint);
+for(const c of boxes){
  c.addEventListener('change',()=>{const v=read();if(c.checked)v[c.dataset.nt]=Date.now();else delete v[c.dataset.nt];try{localStorage.setItem(K,JSON.stringify(v))}catch{}});
 }}
 

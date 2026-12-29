@@ -535,7 +535,7 @@ body.traps .sit{padding-bottom:18px}
 <div class="footer">
 <p>数値は 25 ℃、高校の教科書で一般に使われる値にそろえています（指示薬の変色域：フェノールフタレイン 8.0〜9.8、メチルオレンジ 3.1〜4.4）。滴定曲線の図は、0.10 mol/L どうしの組み合わせで電離定数（酢酸・アンモニア 1.8 × 10<sup>−5</sup>、炭酸 4.5 × 10<sup>−7</sup> と 4.7 × 10<sup>−11</sup>）から計算して描いたもので、CO<sub>2</sub> が抜ける影響は入れていません。</p>
 <p>ビーカーの図の粒の数は、しくみを見せるための模式です。水溶液中の H<sup>+</sup> は、実際には水分子と結びついたオキソニウムイオン H<sub>3</sub>O<sup>+</sup> として存在します。</p>
-<p>「覚えた」の印と表示の明暗は、このブラウザにだけ保存されます。</p>
+<p>「覚えた」の印と表示の明暗は、このブラウザに保存されます。<a href="/juken/sync/">印をほかの端末とそろえる</a></p>
 </div>
 </main></div>
 
@@ -597,8 +597,8 @@ tk('p4ticks',20,5);tk('p5ticks',25,5);
 /* 覚えた */
 let got={};try{got=JSON.parse(localStorage.getItem('chem-pat-ab')||'{}')}catch(e){}
 const sync=()=>{document.querySelectorAll('.tile').forEach(a=>{a.classList.toggle('done',!!got[a.dataset.id]);a.querySelector('.card-top span:last-child').textContent=got[a.dataset.id]?'覚えた':''});document.querySelectorAll('#sidelist a').forEach(a=>a.classList.toggle('done',!!got[a.dataset.id]))};
-document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{got[c.dataset.id]=c.checked;try{localStorage.setItem('chem-pat-ab',JSON.stringify(got))}catch(e){}sync()})});
-sync();
+document.querySelectorAll('.got input').forEach(c=>{c.checked=!!got[c.dataset.id];c.addEventListener('change',()=>{const on=c.checked;try{got=JSON.parse(localStorage.getItem('chem-pat-ab')||'{}')}catch(e){}got[c.dataset.id]=on;try{localStorage.setItem('chem-pat-ab',JSON.stringify(got))}catch(e){}sync()})});
+sync();addEventListener('storage',()=>{try{got=JSON.parse(localStorage.getItem('chem-pat-ab')||'{}')}catch(e){}document.querySelectorAll('.got input').forEach(c=>c.checked=!!got[c.dataset.id]);sync()});
 /* 合言葉だけ */
 const qb=document.getElementById('quick');
 qb.addEventListener('click',()=>{const on=qb.getAttribute('aria-pressed')!=='true';qb.setAttribute('aria-pressed',on);document.body.classList.toggle('quick',on)});
@@ -630,5 +630,6 @@ fb.addEventListener('click',e=>{if(e.target.closest('.cq-next')){k++;show()}});
 st.addEventListener('click',()=>{order=shuf(C.filter(c=>T[c.id]));k=0;ok=0;st.hidden=true;show()});}}
 </script>
 <script src="links.js"></script><script src="know.js"></script><script src="spread.js"></script>
+<script>try{if(/^http/.test(location.protocol)&&localStorage.getItem('marks-sync:v1')){const s=document.createElement('script');s.src='/assets/marks.js';document.head.append(s)}}catch(e){}</script>
 </body>
 </html>
