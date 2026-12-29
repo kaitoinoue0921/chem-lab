@@ -23,12 +23,12 @@ function generate(s){
  const unit=s.match(new RegExp('<article class="item knowledge-article"[^>]+data-unit="([^"]+)" id="'+id+'">'))[1];
  const shared=shell.replace(/<nav [^>]*id="unit-nav">[\s\S]*?<\/nav>/,()=>nav).replace('href="../../#u='+unit+'"','aria-current="page" href="../../#u='+unit+'"');
  const body=fragment.replace(/　·　<a href="topics\/[^"]+">この記事のURL<\/a>/,'').replaceAll('<h5>','<h2>').replaceAll('</h5>','</h2>');
- const html=`<!doctype html><html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b">
+ const html=`<!doctype html><html lang="ja" data-look="atlas" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
 <title>${label}｜${title}｜Chemistry Atlas</title>
 <meta name="description" content="${text}"><link rel="canonical" href="${url}">
-<script>try{if(localStorage.getItem("chem-atlas-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
-<link rel="stylesheet" href="../frame.css?v=53"><link rel="stylesheet" href="../../read.css?v=43"><link rel="stylesheet" href="../../stories.css?v=45">
+<script>try{if(localStorage.getItem("chem-atlas-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+<link rel="stylesheet" href="../frame.css?v=54"><link rel="stylesheet" href="../../read.css?v=43"><link rel="stylesheet" href="../../stories.css?v=46"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&amp;family=Shippori+Mincho:wght@500;600;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="../../../look.css?v=1">
 </head>${shared}
 <form class="search-panel" id="search-panel" action="../../" hidden><input type="search" aria-label="知識検索" name="q" id="q" placeholder="用語・化学式を入力してEnter" required></form>
 <div class="episode45"><nav class="trail45"><a href="../../#field-atlas">全体マップ</a>　/　<a href="../../#i=read-${id}">${label}</a></nav>
