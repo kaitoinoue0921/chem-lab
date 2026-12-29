@@ -112,6 +112,7 @@ html[data-theme="light"] .main iframe{filter:invert(1) hue-rotate(180deg)}
 .kz-only .item>:not(.item-head):not(.kz-set),.kz-only .p-unit-links,.kz-only .topic-toc,.kz-only .all-topics{display:none}
 .kz-todo .kz-q.done,.kz-todo .item.kz-alldone{display:none}
 @media(max-width:650px){.kz-q{grid-template-columns:minmax(0,1fr);gap:0}.kz-q label{padding-left:44px}.kz-fig::before{content:"図は横に動かせます →";display:block;font-size:12px;color:var(--muted);margin-bottom:6px}}
+.nx-kn{display:inline-block;margin-right:10px;padding:0 9px;border:1px solid var(--line);border-radius:4px;font-size:12px;line-height:1.9;color:var(--ink)}.nx-dup{font-size:13.5px;line-height:1.9;color:var(--sub);margin:12px 0;padding-left:12px;border-left:2px solid var(--line)}.nx-dup a{text-decoration:underline;text-underline-offset:4px}
 .home-news{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:18px 0;font-size:14px;line-height:1.8}.home-news b{margin-right:10px}.home-news time{color:var(--muted);margin-right:10px}.home-news a{text-decoration:underline;text-underline-offset:4px}
 
 
