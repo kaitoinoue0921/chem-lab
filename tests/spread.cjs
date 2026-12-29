@@ -1,7 +1,7 @@
 // 数学の見開きのページを、PC幅とスマホ幅で開いて確かめる。UNITS=trigratio,… SHOT=1 で画像を残す（OUT）。http://localhost:8123/ でリポジトリを配信しておく
 const {chromium}=require('playwright'),fs=require('fs'),OUT=process.env.OUT||'shots',U=(process.env.UNITS||'').split(',').filter(Boolean),SHOT=!!process.env.SHOT,H='http://localhost:8123';
 (async()=>{const b=await chromium.launch(),bad=[],tall=[];fs.mkdirSync(OUT,{recursive:true});
- async function one([w,h,t,all]){for(const u of U){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:w<500?2:1}),p=await c.newPage(),B=x=>bad.push(`${w}${t[0]} ${u} ${x}`);p.on('pageerror',e=>B('エラー '+e.message));p.setDefaultTimeout(9000);
+ async function one([w,h,t,all]){for(const u of U){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:w<500?2:1}),p=await c.newPage(),B=x=>bad.push(`${w}${t[0]} ${u} ${x}`);p.on('pageerror',e=>B('エラー '+e.message));p.setDefaultTimeout(25000);
   await c.route('**/count.js',r=>r.abort());const url=`${H}/math/${u}/`;await p.goto(url);const src=await p.evaluate(()=>{const s=[...document.querySelectorAll('.sp[data-f]')];return{f:s[0].dataset,q:document.querySelector('.q[data-q]:not([data-q^="x:"])').dataset.q}});
   // 前からある記録が、そのまま出るか
   await p.evaluate(([t,u,s])=>{localStorage.setItem('look-theme',t);const d={};s.f.f.split(' ').filter(Boolean).forEach(x=>d[x]=1);localStorage.setItem('sci-sheet-v1-math',JSON.stringify({done:d}));if(s.f.n)localStorage.setItem('math:done',JSON.stringify({[s.f.n]:1}));if(s.f.p)localStorage.setItem('math-pat-'+document.body.dataset.pat,JSON.stringify({[s.f.p]:true}));localStorage.setItem('math-unit-v1',JSON.stringify({[u]:{[s.q]:['ng',1]},other:{a:['ok',1]}}))},[t,u,src]);

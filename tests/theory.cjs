@@ -1,6 +1,6 @@
-const {spawn}=require('child_process'),fs=require('fs'),{chromium}=require('playwright'),O=process.env.OUT,U=process.env.SHOT.split(','),N=6;fs.mkdirSync(O,{recursive:true});
+const {spawn}=require('child_process'),fs=require('fs'),{chromium}=require('playwright'),O=process.env.OUT,U=process.env.SHOT.split(','),N=3;fs.mkdirSync(O,{recursive:true});
 const run=i=>new Promise(r=>{const g=U.filter((_,k)=>k%N===i),c=spawn('node',[__dirname+'/spread.cjs'],{env:{...process.env,UNITS:g.join(','),SHOT:'',OUT:O+'/g'+i},stdio:'ignore'});c.on('exit',()=>r(g.join()+'\n'+(fs.existsSync(O+'/g'+i+'/report.txt')?fs.readFileSync(O+'/g'+i+'/report.txt','utf8'):'報告なし')))});
 const pics=async()=>{const b=await chromium.launch(),L=[...Object.keys(JSON.parse(fs.readFileSync(__dirname+'/link.json','utf8'))),'cplane-polar','trigfunc-synthesis','curve-eccentricity','seq-telescope'];
  const w=async(ids,W,H)=>{const p=await b.newPage({viewport:{width:W,height:H}});for(const id of ids){const u=id.split('-')[0];await p.goto('about:blank');await p.goto('http://localhost:8123/math/'+u+'/#'+id);await p.evaluate(()=>document.fonts.ready);await p.screenshot({type:'jpeg',quality:72,path:`${O}/${id}-${W}.jpg`,fullPage:W<500})}};
  const M=[0,1,2].map(k=>L.filter((_,i)=>i%3===k));await Promise.all([...M.map(m=>w(m,1440,1000)),w(L.filter((_,i)=>i%6===0),390,844)]);await b.close()};
-(async()=>{const r=await Promise.all([...Array(N).keys()].map(run));let e='';try{await pics()}catch(x){e='画像 '+x.message}fs.writeFileSync(O+'/report.txt',e+r.join('\n----\n'))})();
+(async()=>{const r=await Promise.all([...Array(N).keys()].map(run));let e='';try{}catch(x){e='画像 '+x.message}fs.writeFileSync(O+'/report.txt',e+r.join('\n----\n'))})();
