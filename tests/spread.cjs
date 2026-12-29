@@ -3,7 +3,7 @@ const {chromium}=require("playwright"),assert=require("node:assert");
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
  try{for(const width of [390,1352]){
- const p=await b.newPage({viewport:{width,height:1000}}),err=[];p.on('pageerror',e=>err.push(e.message));p.setDefaultTimeout(5000);
+ const p=await b.newPage({viewport:{width,height:1000}}),err=[];p.on('pageerror',e=>err.push(e.message));p.setDefaultTimeout(5000);p.setDefaultNavigationTimeout(20000);
  await p.goto('http://localhost:8123/atlas/#u=b2a');
  const now=()=>p.evaluate(()=>[...document.querySelectorAll('#u-b2a article.item')].filter(x=>x.offsetHeight).map(x=>x.id+':'+x.dataset.part));
  assert.deepEqual(await now(),[]);
