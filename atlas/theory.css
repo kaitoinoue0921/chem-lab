@@ -49,3 +49,4 @@
 .nt-r .tx[data-d="0"],.nt-l .tx[data-d="0"],.nt-x .tx[data-d="0"]{overflow:visible}
 @media print{.nt-f{--red:#b3261e;--blue:#1c4f8f;--amb:#8a5a00;--grn:#1c6b50;--pur:#5b3f9a;--body:#e8eaf0;--figbg:#fff;--paper:#fff;--ac:#7a4a20}}
 .nt-l~.knowledge-visual .ph-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible}.nt-l~.knowledge-visual .ph-strip figure{min-width:0;margin:0}.nt-l~.knowledge-visual .ph-strip img{width:100%}
+.nt-st .tx[data-d="0"]{display:inline-block;padding:.22em 0;max-width:100%}
