@@ -38,7 +38,7 @@ try{
  await p.click('#theme-toggle');
  await p.click('#principle-electrons .source45 a[href^="topics/"]');
  await p.waitForSelector('.episode45 h1');
- assert.equal(await p.getAttribute('html','data-theme'),'light');
+ assert.equal(await p.getAttribute('html','data-theme'),'dark');
  assert.equal(await p.locator('#unit-nav a').count(),25);
  assert.equal(await p.locator('.story45 svg circle[transform]').count(),30);
  await p.click('#menu-toggle');await p.click('#menu-toggle');
