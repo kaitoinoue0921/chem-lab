@@ -85,7 +85,7 @@ T('ch-ion-buffer-add', '先に反応させて、残った物質量で比を作�
 T('ch-equil-hydrolysis', '弱酸の塩は、水から H⁺ を取り戻す。残った OH⁻ で塩基性になる。', '塩の水溶液の液性を、もとの酸と塩基から予想する',
   ['<b>酢酸イオン</b>が、水から H⁺ を受け取る。', '残った <b>OH⁻</b> が増えて、塩基性になる。', '酢酸イオンを<b>弱い塩基</b>とみなして計算する。'],
   [tbl(['液性', '例'], ('弱酸 ＋ 強塩基', '塩基性', 'CH₃COONa、Na₂CO₃'), ('強酸 ＋ 弱塩基', '酸性', 'NH₄Cl'), ('強酸 ＋ 強塩基', '中性', 'NaCl')),
-   steps('$K_\\mathrm h$ を導く', '$\\mathrm{CH_3COO^-+H_2O\\rightleftarrows CH_3COOH+OH^-}$', '$K_\\mathrm h=\\dfrac{[\\mathrm{CH_3COOH}][\\mathrm{OH^-}]}{[\\mathrm{CH_3COO^-}]}$。上下に [H⁺] を掛ける。', '$K_\\mathrm h=\\dfrac{K_\\mathrm w}{K_\\mathrm a}$。前の $K_\\mathrm b$ と同じもの。'),
+   steps('$K_\\mathrm h$ を導く', 'CH₃COO⁻ ＋ H₂O ⇄ CH₃COOH ＋ OH⁻', '$K_\\mathrm h=\\dfrac{[\\mathrm{CH_3COOH}][\\mathrm{OH^-}]}{[\\mathrm{CH_3COO^-}]}$。上下に [H⁺] を掛ける。', '$K_\\mathrm h=\\dfrac{K_\\mathrm w}{K_\\mathrm a}$。前の $K_\\mathrm b$ と同じもの。'),
    steps('0.10 mol/L の酢酸ナトリウムなら', '$K_\\mathrm h=1.0\\times10^{-14}\\div(2.0\\times10^{-5})=5.0\\times10^{-10}$', '$[\\mathrm{OH^-}]=\\sqrt{0.10\\times5.0\\times10^{-10}}=7.1\\times10^{-6}$', 'pOH 5.15 なので、pH は 8.85'),
    lim('もとの酸が強くなって $K_\\mathrm a$ が大きいほど、$K_\\mathrm h$ は 0 に近づき、中性になる。'), warn('NaHSO₄ は例外。強酸と強塩基の塩だが、H⁺ が残っていて酸性。')], ('ch-ion-kakb', '共役な酸と塩基'))
 
