@@ -44,3 +44,13 @@ def ups(F, x, y1, y2, s='', c=R, dx=9, an='s', z=14, dy=0, w=3):
 def thermo(F, x, y, h, lv, c=R):
     """温度計。(x,y) は球の中心、lv は液柱の高さ"""
     F.r(x - 4.5, y - h, 9, h, BG, INK, 1.6, rx=4).c(x, y, 8, c, INK, 1.6); return F.r(x - 2, y - lv, 4, lv, c, None, rx=0)
+def cell(F, x, y, w, h, lv, a, b, ca=B, cb=A, liq=(B, B), sep='', ew=14, top=26, ec=True):
+    """電極2本の水そう。a・b＝電極の名前、lv＝液の深さ、sep＝仕切りの色。上に導線を引く。電極の中心の x を返す"""
+    xa, xb = x + w * .2, x + w * .8
+    for i, c in enumerate(liq): F.r(x + i * w / 2, y + h - lv, w / 2, lv, c, None, op=.17, rx=0)
+    F.l(x, y + h - lv, x + w, y + h - lv, B, 1.4, chk=False)
+    if sep: F.l(x + w / 2, y + 4, x + w / 2, y + h, sep, 5, '5 3', chk=False)
+    F.pl([(x, y), (x, y + h), (x + w, y + h), (x + w, y)], INK, 2.4)
+    if ec: F.pl([(xa, y - 8), (xa, y - top), (xb, y - top), (xb, y - 8)], INK, 2, chk=False)
+    for X_, s, c in ((xa, a, ca), (xb, b, cb)): F.r(X_ - ew / 2, y - 8, ew, h - 12, c, INK, 1.4, op=.75, rx=1)
+    return xa, xb
