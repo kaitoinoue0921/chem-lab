@@ -11,6 +11,7 @@ const OUT=process.env.OUT||'shots',SHOT=(process.env.SHOT||'').split(',').filter
   await p.goto('http://localhost:8123/atlas/');
   await p.evaluate(t=>{localStorage.setItem('chem-atlas-theme',t);localStorage.setItem('chem-atlas-quiz-v1',JSON.stringify({'ch-gas-eos-1':1}))},theme);await p.reload();
   assert(await p.evaluate(()=>document.querySelector('[data-kz="ch-gas-eos-1"] input').checked),'前の「できた」が出ない');
+  assert.equal((await p.request.get('http://localhost:8123/assets/katex/katex.css')).status(),200,'数式の見た目（assets/katex）がない');
   const units=await p.evaluate(()=>[...new Set([...document.querySelectorAll('.nt-l')].map(x=>x.closest('.unit').id.slice(2)))]);
   for(const u of units){
    await p.evaluate(u=>location.hash='u='+u,u);await p.waitForFunction(u=>!document.getElementById('u-'+u).hidden,u);

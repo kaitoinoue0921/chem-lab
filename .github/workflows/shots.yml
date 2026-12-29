@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: kaitoinoue0921/kaitoinoue0921.github.io, path: _site, sparse-checkout: assets/katex }
+      - run: ln -s _site/assets assets # 数式の見た目（/assets/katex）は個人サイトのものを使う
       - id: m
         run: |
           echo "shot=$(git log -1 --format=%B | sed -n 's/^SHOT: *//p' | tr -cd 'A-Za-z0-9,_-')" >> "$GITHUB_OUTPUT"
