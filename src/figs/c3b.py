@@ -104,5 +104,5 @@ def _(F):
 @fig('x-sepa', 210, cap='5種類のイオンを、4つの操作で分ける')
 def _(F):
     F.t(200, 28, 'Ag⁺　Cu²⁺　Fe³⁺　Zn²⁺　Ba²⁺', b=True)
-    for i, (t, s) in enumerate((('希塩酸', 'ア'), ('H₂S', 'イ'), ('硝酸、NH₃', 'ウ'), ('H₂S', 'エ'))): x = 52 + i * 88; F.r(x - 34, 60, 68, 34, BODY, INK, 1.8); F.t(x, 82, t, b=True, z=13, halo=False, ok=True); F.a(x, 98, x, 132, G, 2.4); F.t(x, 152, '沈殿' + s, G, b=True, z=13); F.a(x + 37, 77, x + 51, 77, INK, 2.2, s=7)
+    for i, (t, s) in enumerate((('希塩酸', 'ア'), ('H₂S', 'イ'), ('NH₃ 過剰', 'ウ'), ('H₂S', 'エ'))): x = 52 + i * 88; F.r(x - 34, 60, 68, 34, BODY, INK, 1.8); F.t(x, 82, t, b=True, z=13, halo=False, ok=True); F.a(x, 98, x, 132, G, 2.4); F.t(x, 152, '沈殿' + s, G, b=True, z=13); F.a(x + 37, 77, x + 51, 77, INK, 2.2, s=7)
     F.t(384, 82, 'オ', G, b=True); F.t(200, 190, '残った液 オ には何があるか', z=13)
