@@ -71,7 +71,7 @@ def _(F):
         F.c(x, 82, 13, R if el == 'O' else (B if el == 'N' else INK), None).t(x, 87, el, BG, b=True, halo=False, ok=True); F.t(x, 138, s, b=True).t(x, 158, t, G, z=13, b=True).t(x, 176, d, z=13)
     F.num(318, 52, 2); F.t(332, 57, '方向が', a='s', b=True, z=13).t(332, 74, '2つ', a='s', b=True, z=13); F.t(312, 112, 'O', b=True, z=17, ok=True).t(346, 112, 'C', b=True, z=17, ok=True).t(380, 112, 'O', b=True, z=17, ok=True)
     for x in (321, 355): F.l(x, 103, x + 15, 103, INK, 2.2, chk=False).l(x, 109, x + 15, 109, INK, 2.2, chk=False)
-    F.t(346, 138, 'CO₂', b=True).t(346, 158, '直線形', G, z=13, b=True).t(346, 176, '180°', z=13); F.num(18, 214, 3); F.t(34, 219, '対は広がりたがる。だから角度が、109.5° より少し狭くなる', a='s', b=True, z=13)
+    F.t(346, 138, 'CO₂', b=True).t(346, 158, '直線形', G, z=13, b=True).t(346, 176, '180°', z=13); F.num(18, 214, 3); F.t(34, 219, '対は広がりたがる。だから 109.5° より狭い', a='s', b=True, z=13)
 
 @fig('ch-bond-polar', 222, cap='矢印は、電子が引かれる向き。')
 def _(F):
