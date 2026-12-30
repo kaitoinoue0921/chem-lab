@@ -1,5 +1,5 @@
 /* 見た目の決まり「見開き」（2026-12-29）。公開サイトのトップ「小さな実験室」の書体・線・余白にそろえる。
-   白と墨だけ、明朝の題と本文、1pxの線、角丸と影なし。図・写真・構造式の色は変えない。
+   ベージュの地（#f6f3ec。2026-12-30 本人「公開サイトも同じ色に」）と墨だけ、明朝の題と本文、1pxの線、角丸と影なし。図・写真・構造式の色は変えない。
    data-look="atlas"（知識ノートと記事）／"pat"（パターン図鑑）／"top"（入口と出題マップ） */
 :root[data-look]{--serif-ja:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--serif-en:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;font-family:var(--sans)}
@@ -11,11 +11,11 @@
   --c:rgba(18,18,18,.35);background:linear-gradient(var(--c),var(--c)) 0 100%/18px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 18px,linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px;background-repeat:no-repeat}
 :root[data-look][data-theme=dark] body::after{--c:rgba(255,255,255,.35)}}
 
-/* ── 知識ノート（atlas）：明るい表示は .main などを反転して作るので、ここでは反転前の色を書く */
+/* ── 知識ノート（atlas）：明るい表示は .main などを反転して作るので、ここでは反転前の色を書く（#0f0c05 が画面では #f6f3ec になる） */
 :root[data-look=atlas]{--bg:#131313;--surface:#131313;--raised:#1b1b1b;--soft:transparent;--line:#3c3c3c;--ink:#f1f1ef;--sub:#c9c9c6;--muted:#a6a6a3;--sea:var(--ink)}
-:root[data-look=atlas][data-theme=light]{--bg:#000;--surface:#000;--raised:#0b0b0b;--line:#262626;--ink:#ededed;--sub:#b8b8b8;--muted:#9d9d9d;--sea:var(--ink)}
-html[data-look=atlas][data-theme=light] body{background:#fff}
-:root[data-look=atlas][data-theme=light] .sp-bar{background:#000}
+:root[data-look=atlas][data-theme=light]{--bg:#0f0c05;--surface:#0f0c05;--raised:#1e190d;--line:#353025;--ink:#ededed;--sub:#b8b8b8;--muted:#9d9d9d;--sea:var(--ink)}
+html[data-look=atlas][data-theme=light] body{background:#f6f3ec}
+:root[data-look=atlas][data-theme=light] .sp-bar{background:var(--bg)}
 [data-look=atlas] header.top{background:var(--bg);backdrop-filter:none;border-bottom:1px solid var(--line)}
 [data-look=atlas] .brand{font-size:16px;letter-spacing:.06em}[data-look=atlas] .brand small{font-family:var(--mono);color:var(--muted);letter-spacing:.06em}
 [data-look=atlas] .side a[aria-current]{background:none;box-shadow:inset 3px 0 var(--ink);color:var(--ink);font-weight:700}
@@ -55,7 +55,7 @@ html[data-look=atlas][data-theme=light] body{background:#fff}
 
 /* ── パターン図鑑（patterns） */
 :root[data-look=pat]{--bg:#131313;--surface:#131313;--raised:#1c1c1c;--line:rgba(255,255,255,.2);--ink:#f1f1ef;--sub:#c9c9c6;--mute:#a6a6a3;--gold:var(--mute);--hl:rgba(255,255,255,.14);--figbg:#131313;--soft:transparent;--card:#131313}
-:root[data-look=pat][data-theme=light]{--bg:#fff;--surface:#fff;--raised:#f4f4f3;--line:rgba(18,18,18,.14);--ink:#121212;--sub:#4a4a4a;--mute:#626262;--gold:var(--mute);--hl:rgba(18,18,18,.08);--figbg:#fff;--soft:transparent;--card:#fff}
+:root[data-look=pat][data-theme=light]{--bg:#f6f3ec;--surface:#f6f3ec;--raised:#ebe6da;--line:rgba(18,18,18,.14);--ink:#121212;--sub:#4a4a4a;--mute:#626262;--gold:var(--mute);--hl:rgba(18,18,18,.08);--figbg:#f6f3ec;--soft:transparent;--card:#f6f3ec}
 [data-look=pat] header.top{background:var(--bg);backdrop-filter:none}
 [data-look=pat] :is(.tbtn,.sp-nav a,.sp-tabs button)[aria-pressed=true],[data-look=pat] .sp-nav a[aria-current],[data-look=pat] .sp-tabs button[aria-selected=true]{background:none;color:var(--ink);border-color:var(--ink);box-shadow:inset 0 3px var(--ink)!important}
 [data-look=pat] .hero h1{font:600 clamp(28px,3.2vw,44px)/1.4 var(--serif-ja);letter-spacing:.02em}
@@ -71,7 +71,7 @@ html[data-look=atlas][data-theme=light] body{background:#fff}
 [data-look=pat] .side a.cur{background:none;box-shadow:inset 3px 0 var(--ink)!important}
 
 /* ── 入口と出題マップ（明るい・暗いは知識ノートの設定に合わせる） */
-:root[data-look=top]{--bg:#fff;--fg:#121212;--mut:#626262;--line:rgba(18,18,18,.14);--card:#fff;--ac:#121212;color-scheme:light}
+:root[data-look=top]{--bg:#f6f3ec;--fg:#121212;--mut:#626262;--line:rgba(18,18,18,.14);--card:#f6f3ec;--ac:#121212;color-scheme:light}
 :root[data-look=top][data-theme=dark]{--bg:#131313;--fg:#f1f1ef;--mut:#a6a6a3;--line:rgba(255,255,255,.2);--card:#131313;--ac:#f1f1ef;color-scheme:dark}
 [data-look=top] main{max-width:1080px;padding:44px max(4vw,16px) 90px}
 [data-look=top] h1{font-size:clamp(28px,3.4vw,44px)}[data-look=top] h2{font:400 14px/1.7 var(--sans);letter-spacing:.04em}
