@@ -24,7 +24,7 @@ function generate(s){
  const shared=shell.replace(/<nav [^>]*id="unit-nav">[\s\S]*?<\/nav>/,()=>nav).replace('href="../../#u='+unit+'"','aria-current="page" href="../../#u='+unit+'"');
  const body=fragment.replace(/　·　<a href="topics\/[^"]+">この記事のURL<\/a>/,'').replaceAll('<h5>','<h2>').replaceAll('</h5>','</h2>');
  const html=`<!doctype html><html lang="ja" data-look="atlas" data-theme="light"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3ec">
 <title>${label}｜${title}｜Chemistry Atlas</title>
 <meta name="description" content="${text}"><link rel="canonical" href="${url}">
 <script>try{if(localStorage.getItem("chem-atlas-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
